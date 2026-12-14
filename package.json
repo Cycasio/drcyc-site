@@ -8,7 +8,7 @@
     "check:terms": "node scripts/check-taiwan-terms.mjs",
     "check:schema-dates": "node scripts/check-structured-dates.mjs dist",
     "prebuild": "npm run check:terms",
-    "postbuild": "node scripts/check-taiwan-terms.mjs dist && npm run check:schema-dates && npm run check:geo && npm run check:security",
+    "postbuild": "node scripts/check-taiwan-terms.mjs dist && npm run check:schema-dates && npm run check:geo && npm run check:security && node scripts/pages-routes.mjs",
     "build": "astro build",
     "preview": "astro preview --host 127.0.0.1",
     "astro": "astro",
