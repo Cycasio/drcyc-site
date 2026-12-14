@@ -1,7 +1,7 @@
 // 預設只在目前頁面記憶體運算；明確同意後才保存，期限不自動延長。
 
 import type { ActivityLevel, Comorbidities, Sex } from './calculators.ts';
-import { EMPTY_COMORBIDITIES } from './calculators.ts';
+import { EMPTY_COMORBIDITIES, isAdult } from './calculators.ts';
 
 export const METRICS_STORAGE_KEY = 'drcyc-tools-metrics';
 export const REMEMBER_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -51,14 +51,30 @@ type StoragePort = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 const copy = (m: PatientMetrics): PatientMetrics => ({ ...m, comorbidities: { ...m.comorbidities }, weightHistory: { ...m.weightHistory } });
 const record = (v: unknown): Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, unknown> : {};
 const number = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+// The same bounds apply to typed input, memory and opt-in storage.
+export const bounds = {
+  age: [18, 120],
+  heightCm: [50, 250],
+  weightKg: [20, 300],
+  waistCm: [40, 200],
+  hipCm: [40, 200],
+} as const;
+
+function measurement(key: keyof typeof bounds, raw: unknown): number | null {
+  const n = number(raw);
+  if (key === 'age') return isAdult(n) ? n : null;
+  const [min, max] = bounds[key];
+  return n !== null && n >= min && n <= max && Number.isInteger(n * 10) ? n : null;
+}
+
 function sanitize(value: unknown): PatientMetrics {
   const v = record(value); const m = copy(EMPTY_METRICS);
   m.sex = v.sex === 'male' || v.sex === 'female' ? v.sex : null;
-  for (const key of ['age', 'heightCm', 'weightKg', 'waistCm', 'hipCm'] as const) m[key] = number(v[key]);
+  for (const key of ['age', 'heightCm', 'weightKg', 'waistCm', 'hipCm'] as const) m[key] = measurement(key, v[key]);
   m.activityLevel = [1.2, 1.375, 1.55, 1.725, 1.9].includes(v.activityLevel as number) ? v.activityLevel as ActivityLevel : null;
   for (const key of Object.keys(m.comorbidities) as (keyof Comorbidities)[]) m.comorbidities[key] = record(v.comorbidities)[key] === true;
-  m.weightHistory.startWeightKg = number(record(v.weightHistory).startWeightKg);
-  m.weightHistory.targetWeightKg = number(record(v.weightHistory).targetWeightKg);
+  m.weightHistory.startWeightKg = measurement('weightKg', record(v.weightHistory).startWeightKg);
+  m.weightHistory.targetWeightKg = measurement('weightKg', record(v.weightHistory).targetWeightKg);
   m.updatedAt = number(v.updatedAt) ?? 0;
   return m;
 }

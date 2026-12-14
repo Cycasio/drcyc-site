@@ -75,7 +75,7 @@ export const EDAH: ClinicLocation = {
       focus: '家庭醫學・慢性病追蹤',
     },
     {
-      label: '週五下午・減重中心',
+      label: '週五下午・減重中心（內科減重）',
       session: '下午',
       day: 'Friday',
       dayLabel: '週五',
