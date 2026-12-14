@@ -69,3 +69,17 @@ for (const route of ['/blog/mounjaro-weight-loss/', '/blog/glp1-medications-comp
   assert.ok(read(route).includes(`href="${glp1Route}"`), route + ' contextual GLP-1 link');
 }
 console.log('GLP-1 checks passed: preserved title, both TOCs, five references/backlinks, summary, clinical guidance and four inbound links.');
+
+const report = read('/checkup-report/');
+for (const phrase of ['健檢報告有紅字', '週五上午家醫科', '須由健診中心安排', '轉 5708', 'data-site-target="checkup_phone"']) {
+  assert.ok(report.includes(phrase), 'report guide must explain both appointment routes: ' + phrase);
+}
+for (const route of ['/health-checkup/', '/services/', '/blog/lpa-apob-health-checkup/', '/blog/hyperlipidemia-ldl-lower-better/', '/blog/health-tools/cardiovascular-risk-estimator/']) {
+  assert.ok(read(route).includes('href="/checkup-report/"'), 'missing report link on ' + route);
+}
+assert.deepEqual([clinic.geo.latitude, clinic.geo.longitude], [22.7659067, 120.3643555]);
+assert.equal(new URL(clinic.hasMap).searchParams.get('query'), '義大醫院,高雄市燕巢區義大路1號');
+assert.ok(read('/weight-loss/').includes('義大減重中心醫師團隊與專長'));
+assert.ok(read('/speaking/').includes('data-site-target="speaking_email"'));
+assert.ok(read('/workplace-health/').includes('data-site-target="workplace_email"'));
+assert.ok(read('/blog/health-tools/tdee-calculator/').includes('href="/weight-loss/" data-site-target="weight_clinic"'));

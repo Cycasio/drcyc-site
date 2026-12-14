@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { EDAH } from '../data/clinic';
+import { BOOKING_PHONE } from '../data/checkup';
+
+const title = '高雄健檢報告解讀｜血脂異常與心血管風險該掛哪科？陳昱彰醫師';
+const description = '拿到健檢紅字，可先由家醫科評估。高雄義大醫院陳昱彰醫師說明血脂異常如何追蹤、看診要帶什麼，以及健診中心報告解說與一般門診的預約方式。';
+const site = 'https://www.drcyc.io';
+const url = site + '/checkup-report/';
+const page = {
+  '@type': 'MedicalWebPage', '@id': url + '#webpage', url, name: title, description,
+  inLanguage: 'zh-Hant-TW', dateModified: '2026-12-15T00:00:00+08:00',
+  author: { '@id': site + '/#person' }, isPartOf: { '@id': site + '/#website' },
+  about: [{ '@id': site + '/#edah-checkup-service' }, { '@type': 'MedicalCondition', name: '血脂異常' }],
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: ['首頁', '健檢指南', '健檢報告解讀'].map((name, i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: [site + '/', site + '/health-checkup/', url][i],
+    })),
+  },
+};
+---
+<Layout title={title} description={description} jsonLd={[page]}>
+  <main class="mx-auto max-w-5xl px-5 py-10 md:px-10 md:py-14 text-slate-700">
+    <nav aria-label="麵包屑" class="mb-7 text-sm">
+      <a href="/">首頁</a> ／ <a href="/health-checkup/">健檢指南</a> ／ 健檢報告解讀
+    </nav>
+    <header class="max-w-4xl">
+      <p class="mb-3 font-bold text-teal-800">高雄義大醫院　家庭醫學科・<a href="/about/" class="underline">陳昱彰醫師</a></p>
+      <h1 class="text-3xl font-extrabold leading-snug text-blue-950 md:text-5xl">健檢報告有紅字，該掛哪一科？</h1>
+      <p class="mt-5 text-lg leading-relaxed">如果血脂偏高，或同時有好幾項紅字、拿不準該先看哪一科，可以先掛<strong>家庭醫學科</strong>。我會和你一起看歷年的變化，評估心血管風險，再討論哪些項目需要複檢、治療或轉診。</p>
+    </header>
+    <section class="my-9" aria-labelledby="booking">
+      <h2 id="booking" class="scroll-mt-24 mb-4 text-2xl font-bold text-blue-950">想追蹤異常值，還是預約整份報告解說？</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="flex flex-col rounded-2xl bg-blue-950 p-6 text-white">
+          <h3 class="text-xl font-bold">追蹤紅字或慢性病</h3>
+          <p class="mt-2 font-semibold text-teal-200">義大醫院・週五上午家醫科</p>
+          <p class="my-4 leading-relaxed">想討論膽固醇、血壓或血糖，請選陳昱彰醫師的「家醫科」。實際看診日期與名額以當週班表為準。</p>
+          <a href={EDAH.bookingUrl} class="mt-auto self-start rounded-full bg-white px-5 py-3 font-bold text-blue-950 no-underline">查詢家醫科門診與掛號 →</a>
+        </article>
+        <article class="flex flex-col rounded-2xl border border-teal-200 bg-teal-50 p-6">
+          <h3 class="text-xl font-bold text-blue-950">義大高階健檢報告解說</h3>
+          <p class="mt-2 font-semibold text-teal-800">週一、週二上午・須由健診中心安排</p>
+          <p class="my-4 leading-relaxed">請撥總機轉分機 <strong>5708</strong>，詢問能否安排陳昱彰醫師解說。這兩個時段不開放一般門診掛號。</p>
+          <a data-site-target="checkup_phone" href={'tel:' + EDAH.telephone.replace(/-/g, '')} class="mt-auto self-start rounded-full bg-teal-800 px-5 py-3 font-bold text-white no-underline">撥 {BOOKING_PHONE} 轉 5708</a>
+        </article>
+      </div>
+      <p class="mt-4 leading-relaxed"><strong>在其他院所做的健檢呢？</strong>請先向義大醫院確認外院報告的受理及掛號方式。若報告註明需儘速回診或轉診，請依原院所通知就醫，別等固定解說時段。</p>
+    </section>
+    <section class="border-t border-slate-200 py-7">
+      <h2 class="text-2xl font-bold text-blue-950">看診前，先準備三樣資料</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-6">
+        <li><strong>完整報告和歷年紀錄。</strong>保留檢查日期、單位與參考範圍，方便比較趨勢。</li>
+        <li><strong>目前的藥物與保健品清單。</strong>帶藥袋或處方，並記下最近有沒有調整用藥。</li>
+        <li><strong>家族病史與平日紀錄。</strong>例如家人發生心肌梗塞或中風的年齡，以及自己在家量的血壓。</li>
+      </ol>
+    </section>
+    <section class="rounded-2xl bg-slate-50 p-6 md:p-8">
+      <h2 class="text-2xl font-bold text-blue-950">血脂報告怎麼看？為什麼同樣的 LDL，處理方式會不同？</h2>
+      <p class="my-4 leading-relaxed">報告上的紅字表示數值超出檢驗單的參考範圍。個人的治療目標還要看年齡、血壓、是否吸菸、有沒有糖尿病或曾經發生心血管疾病。有人需要討論用藥，有人可以先調整飲食和運動，再依約追蹤。</p>
+      <p>如果已經驗了 Lp(a) 或 ApoB，請連同檢驗單位一起帶來。沒有這兩項結果，也可以先看診。</p>
+      <ul class="mt-4 space-y-3 font-semibold text-teal-800 underline underline-offset-4">
+        <li><a href="/blog/hyperlipidemia-ldl-lower-better/">LDL 膽固醇的目標值怎麼訂？</a></li>
+        <li><a href="/blog/lpa-apob-health-checkup/">需要加驗 Lp(a) 或 ApoB 嗎？</a></li>
+        <li><a href="/blog/health-tools/cardiovascular-risk-estimator/">認識 PREVENT 心血管風險估算與適用限制</a></li>
+      </ul>
+      <p class="mt-5 text-sm text-slate-600">衛教參考依據　<a class="underline" href="https://professional.heart.org/en/science-news/2026-guideline-on-the-management-of-dyslipidemia/top-things-to-know">美國心臟協會 2026 年血脂異常管理指引重點</a></p>
+    </section>
+    <p class="mt-7">還在選健檢項目？<a class="font-bold text-teal-800 underline" href="/health-checkup/">比較健檢方案</a>　<a class="font-bold text-teal-800 underline" href="/services/#booking">看診地點與交通</a></p>
+  </main>
+</Layout>

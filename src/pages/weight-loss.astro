@@ -1,8 +1,9 @@
 ---
+import { EDAH_TEAM_URL } from '../data/clinic';
 import Layout from '../layouts/Layout.astro';
 
 const SITE = 'https://www.drcyc.io';
-const title = '高雄減重門診｜義大與旗山｜陳昱彰醫師';
+const title = '高雄減重門診｜陳昱彰醫師・義大醫院與旗山大政診所';
 const description = '高雄與旗山減重門診：由義大醫院家醫科主治醫師陳昱彰（具台灣肥胖醫學會認證）評估，整合飲食、運動、睡眠、壓力、行為科學與適當藥物治療。';
 
 const faqs = [
@@ -82,16 +83,18 @@ const schemas = [
           <span>減重門診</span>
         </nav>
         <div class="max-w-3xl">
-          <p class="mb-4 text-sm font-bold tracking-[0.18em] text-teal-200">高雄・燕巢・旗山</p>
-          <h1 class="mb-6 text-4xl font-extrabold leading-tight md:text-6xl">減重不是只靠意志力<br/><span class="text-teal-200">先找出真正卡住你的地方</span></h1>
+          <p class="mb-4 text-sm font-bold tracking-[0.18em] text-teal-200">非手術體重管理</p>
+          <h1 class="mb-5 text-3xl font-extrabold leading-snug md:text-5xl">高雄減重門診｜陳昱彰醫師<span class="mt-2 block text-xl text-teal-200 md:text-3xl">義大醫院與旗山大政診所</span></h1>
+          <p class="mb-2 text-lg font-bold">減重不是只靠意志力，先找出真正卡住你的地方。</p>
           <p class="mb-8 text-lg leading-relaxed text-blue-50 md:text-xl">
-            由家庭醫學科專科醫師陳昱彰（具台灣肥胖醫學會認證）整合飲食、活動、睡眠、壓力、行為科學與適當的藥物選項，和你一起制定能執行、能追蹤的體重管理計畫。
+            我是義大醫院家庭醫學科專科醫師陳昱彰。我會先了解你的飲食、睡眠、壓力與三高病史，再運用行為科學，和你訂出做得到的飲食與運動計畫，必要時討論藥物治療。
           </p>
+          <p class="mb-4 text-blue-50">義大醫院週五下午請選「內科減重」，依院方當週班表為準。旗山大政診所週五 18:00–21:00，出發前請先電話確認。</p>
           <div class="flex flex-col gap-3 sm:flex-row">
             <a href="https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675" target="_blank" rel="noopener" class="rounded-full bg-teal-700 px-7 py-3.5 text-center font-bold text-white no-underline">義大掛號（請選內科減重）</a>
             <a href="/qishan-clinic/" class="rounded-full border border-white/40 px-7 py-3.5 text-center font-bold text-white no-underline">旗山週五夜診</a>
           </div>
-          <p class="mt-5 text-sm leading-relaxed text-blue-100">本頁為服務與就診資訊，不取代個別診療；實際治療與用藥須經醫師評估。</p>
+          <p class="mt-5 text-sm leading-relaxed text-blue-100"><a class="underline text-white" href={EDAH_TEAM_URL}>義大減重中心醫師團隊與專長</a>　<a class="underline text-white" href="/about/">陳昱彰醫師學經歷與學會認證</a>。實際治療與用藥須經醫師評估。</p>
         </div>
       </div>
     </section>
