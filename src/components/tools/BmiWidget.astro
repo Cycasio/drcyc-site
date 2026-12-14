@@ -45,7 +45,7 @@ const dotClass: Record<string, string> = {
   )}
 
   <div data-state="empty" class="text-sm text-slate-500 italic">
-    請先輸入身高與體重。
+    請先輸入年齡、身高與體重。
   </div>
 
   <div data-state="result" class="hidden" role="status" aria-live="polite" aria-atomic="true">
@@ -80,7 +80,7 @@ const dotClass: Record<string, string> = {
 <script>
   import { loadMetrics, onMetricsChange, type PatientMetrics } from '../../scripts/tools/metrics-store';
   import {
-    calcBmi, bmiCategory, BMI_CATEGORY_INFO, fmtNumber,
+    calcBmi, formatBmi, bmiCategory, BMI_CATEGORY_INFO,
     type BmiCategory,
   } from '../../scripts/tools/calculators';
 
@@ -88,7 +88,7 @@ const dotClass: Record<string, string> = {
     underweight: '體重過輕不見得健康。年輕女生若刻意維持過低 BMI，長期可能影響月經與骨密度；年長者則要特別留意肌少症與營養不良。建議檢查飲食是否足夠、是否有阻力訓練習慣。',
     normal: '在台灣國健署的健康範圍內。但 BMI 正常不等於代謝健康，腰圍、體脂率、血壓血糖血脂仍要看，特別是「瘦胖子」（BMI 正常但內臟脂肪高）的族群。',
     overweight: '離健康只差一點。臨床上若加上腰圍偏大或代謝指標異常，就值得開始介入；先從飲食記錄、增加日常活動度做起。離 BMI 27 以上的「肥胖」診斷不遠，這時介入最有效。',
-    obeseI: '在台灣這個區間（27–30）已符合「肥胖症」診斷。若同時有第二型糖尿病、高血壓、高血脂、脂肪肝等任一項共病，就符合 GLP-1 減重藥物適應症，建議至減重門診評估。',
+    obeseI: '依台灣成人標準屬於輕度肥胖。若有體重相關共病，可與醫師討論是否適合藥物治療。',
     obeseII: 'BMI 30 以上單靠意志力的成功率明顯較低。建議結合行為治療、營養師、運動處方與藥物。臨床上 5–10% 的體重下降即可顯著改善血糖、血壓、脂肪肝與睡眠呼吸中止。',
     obeseIII: 'BMI 35 以上的減重，通常需要多管齊下：在 GLP-1 等藥物之外，也應評估代謝手術（bariatric surgery）。若同時有糖尿病等代謝共病，手術效益更高，五年代謝改善率優於單純藥物。',
   };
@@ -99,7 +99,7 @@ const dotClass: Record<string, string> = {
     widgets.forEach((root) => {
       const empty = root.querySelector('[data-state="empty"]') as HTMLElement;
       const result = root.querySelector('[data-state="result"]') as HTMLElement;
-      if (!m.heightCm || !m.weightKg) {
+      if (!m.age || !m.heightCm || !m.weightKg) {
         empty.classList.remove('hidden');
         result.classList.add('hidden');
         return;
@@ -111,7 +111,7 @@ const dotClass: Record<string, string> = {
       const cat = bmiCategory(bmi);
       const info = BMI_CATEGORY_INFO[cat];
 
-      (root.querySelector('[data-bmi]') as HTMLElement).textContent = fmtNumber(bmi, 1);
+      (root.querySelector('[data-bmi]') as HTMLElement).textContent = formatBmi(bmi);
 
       const badge = root.querySelector('[data-category-badge]') as HTMLElement;
       badge.textContent = `${info.label}（${info.range}）`;

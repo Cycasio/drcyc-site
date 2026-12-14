@@ -2,7 +2,7 @@
 title: "膽固醇正常，還需要驗 Lp(a) 和 ApoB 嗎？"
 description: "Lp(a)、ApoB、ApoA1 有什麼不同？陳昱彰醫師依實證醫學整理誰適合加驗、報告如何判讀，以及義大健檢加選項目與抽血前準備，避免花錢做不必要的檢查。"
 pubDate: 2026-09-15
-updatedDate: 2026-10-19
+updatedDate: 2026-12-14
 author: "陳昱彰醫師"
 category: "預防保健"
 tags: ["Lp(a)", "ApoB", "ApoA1", "膽固醇", "心血管風險", "健檢", "義大醫院", "實證醫學"]
@@ -80,7 +80,9 @@ Lp(a) 常見單位有 **mg/dL** 和 **nmol/L**。臨床常把 **≥50 mg/dL** �
 
 健康生活未必能明顯降低遺傳主導的 Lp(a)，但仍有助於整體心血管健康；也不要因為某種降血脂藥沒有降低 Lp(a)，就自行停藥。是否調整治療，應與醫師討論。[AHA：Lp(a) 與心血管風險](https://www.heart.org/en/health-topics/cholesterol/genetic-conditions/lipoprotein-a-risks)
 
-**新藥研究提醒（2026 年 9 月核對）：** Novartis 在 2026 年 9 月 4 日公布 pelacarsen 的 Lp(a)HORIZON 第三期試驗初步結果，表示雖然降低 Lp(a)，但未達主要心血管複合終點。這是藥廠公布的初步結果，完整資料仍待後續發表；不能解讀成「所有降低 Lp(a) 的治療都沒有用」。它提醒我們：**抽血數字下降，不等於已證實能減少心肌梗塞或腦中風。**[Novartis 原始公告](https://www.novartis.com/news/media-releases/novartis-announces-lpahorizon-phase-iii-topline-results-pelacarsen-patients-elevated-lpa-and-established-cardiovascular-disease-cvd)
+**降低 Lp(a)，能減少心肌梗塞或中風嗎？** 2026 年 11 月 7 日發表的 [Lp(a)HORIZON 隨機試驗（NEJM）](https://doi.org/10.1056/NEJMoa2610159) 納入已有心血管疾病、Lp(a) 至少 70 mg/dL 的患者。追蹤時間中位數為 4.7 年。雖然 pelacarsen 可降低 Lp(a)，主要心血管複合事件的發生率與安慰劑組相比，差異未達統計顯著（12.3% 對 12.1%，HR 1.02，95% CI 0.90–1.15）。
+
+這項研究評估的是特定藥物在這群患者的效果，不能推論所有降低 Lp(a) 的治療都無效。檢驗結果仍可協助評估風險，並與醫師討論血脂、血壓及其他危險因子的控制。
 
 ## 義大健檢有這些項目嗎？
 

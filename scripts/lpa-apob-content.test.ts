@@ -13,7 +13,7 @@ test('Lp(a)/ApoB article and health-checkup section link to each other', () => {
 });
 
 test('content preserves clinical and hospital-offering limits', () => {
-  for (const phrase of ['不是 ApoA1', '不要拿網路上的固定係數', '不是人人每年', '藥廠公布的初步結果', '不代表每種套餐', '不要自行停藥']) {
+  for (const phrase of ['不是 ApoA1', '不要拿網路上的固定係數', '不是人人每年', 'Lp(a)HORIZON 隨機試驗', '不能推論所有降低 Lp(a) 的治療都無效', '不代表每種套餐', '不要自行停藥']) {
     assert.ok(article.includes(phrase), `missing safety context: ${phrase}`);
   }
   assert.doesNotMatch(article, /\$350|\$700|350 元|700 元/);

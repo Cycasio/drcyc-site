@@ -22,8 +22,22 @@ export const ACTIVITY_LEVELS: readonly ActivityOption[] = [
 // BMI（國民健康署 成人肥胖分級）
 // ─────────────────────────────────────────────
 export function calcBmi(heightCm: number, weightKg: number): number {
-  const m = heightCm / 100;
-  return weightKg / (m * m);
+  // Reduce binary floating point error at exact cutoffs (160 cm, 76.8 kg).
+  return (weightKg * 10000) / (heightCm * heightCm);
+}
+
+export function isAdult(age: number | null): age is number {
+  return age !== null && Number.isInteger(age) && age >= 18 && age <= 120;
+}
+
+// Classify before rounding. Only show extra precision when rounding crosses a boundary.
+export function formatBmi(bmi: number): string {
+  if (!Number.isFinite(bmi)) return '—';
+  for (const digits of [1, 2, 3]) {
+    const value = bmi.toFixed(digits);
+    if (bmiCategory(Number(value)) === bmiCategory(bmi)) return value;
+  }
+  return '< ' + bmi.toFixed(1);
 }
 
 export type BmiCategory =
@@ -129,14 +143,15 @@ export function calcDeficit(
   sex: Sex,
   perWeekKg: DeficitGoal,
 ): CalorieDeficitPlan {
-  const deficitKcal = Math.round((perWeekKg * 7700) / 7);
-  const rawTargetKcal = Math.round(tdee - deficitKcal);
+  const expenditure = Math.round(tdee);
+  const rawTargetKcal = expenditure - Math.round((perWeekKg * 7700) / 7);
   const safetyFloorKcal = sex === 'male' ? 1500 : 1200;
+  const safeTargetKcal = Math.max(safetyFloorKcal, rawTargetKcal);
   return {
     perWeekKg,
-    deficitKcal,
+    deficitKcal: Math.max(0, expenditure - safeTargetKcal),
     rawTargetKcal,
-    safeTargetKcal: Math.max(safetyFloorKcal, rawTargetKcal),
+    safeTargetKcal,
     belowSafetyFloor: rawTargetKcal < safetyFloorKcal,
     safetyFloorKcal,
   };
@@ -257,7 +272,7 @@ export interface Glp1Eligibility {
 }
 
 const COMMON_DRUGS = [
-  'Semaglutide（Wegovy / Ozempic）',
+  'Semaglutide（Wegovy）',
   'Tirzepatide（Mounjaro）',
   'Liraglutide（Saxenda）',
 ];
@@ -265,7 +280,9 @@ const COMMON_DRUGS = [
 export function evalGlp1Eligibility(
   bmi: number,
   c: Comorbidities,
-): Glp1Eligibility {
+  age: number | null,
+): Glp1Eligibility | null {
+  if (!isAdult(age) || !Number.isFinite(bmi) || bmi <= 0) return null;
   const comorbidityCount = Object.values(c).filter(Boolean).length;
   if (bmi >= 30) {
     return {

@@ -13,7 +13,7 @@ const { heading = '理想體重結果', showHeading = true } = Astro.props as Pr
   {showHeading && <h2 class="text-lg font-bold text-blue-950 font-headline mb-4">{heading}</h2>}
 
   <div data-state="empty" class="text-sm text-slate-500 italic">
-    請先輸入性別與身高。
+    請先輸入年齡、性別與身高。
   </div>
 
   <div data-state="result" class="hidden" role="status" aria-live="polite" aria-atomic="true">
@@ -50,7 +50,7 @@ const { heading = '理想體重結果', showHeading = true } = Astro.props as Pr
 
 <script>
   import { loadMetrics, onMetricsChange, type PatientMetrics } from '../../scripts/tools/metrics-store';
-  import { calcIdealWeight, calcBmi, fmtKg } from '../../scripts/tools/calculators';
+  import { calcIdealWeight, calcBmi, formatBmi, fmtKg } from '../../scripts/tools/calculators';
 
   const widgets = document.querySelectorAll('[data-ideal-weight-widget]') as NodeListOf<HTMLElement>;
   if (widgets.length > 0) {
@@ -62,7 +62,7 @@ const { heading = '理想體重結果', showHeading = true } = Astro.props as Pr
     widgets.forEach((root) => {
       const empty = root.querySelector('[data-state="empty"]') as HTMLElement;
       const result = root.querySelector('[data-state="result"]') as HTMLElement;
-      if (!m.sex || !m.heightCm) {
+      if (!m.age || !m.sex || !m.heightCm) {
         empty.classList.remove('hidden');
         result.classList.add('hidden');
         return;
@@ -84,11 +84,11 @@ const { heading = '理想體重結果', showHeading = true } = Astro.props as Pr
         const diff = m.weightKg - ideal.bmi22Kg;
         const distEl = root.querySelector('[data-distance]') as HTMLElement;
         if (Math.abs(diff) < 1) {
-          distEl.textContent = `已在健康體重附近（BMI ${bmi.toFixed(1)}）。`;
+          distEl.textContent = `已在健康體重附近（BMI ${formatBmi(bmi)}）。`;
         } else if (diff > 0) {
-          distEl.textContent = `距離 BMI 22 健康體重還有 ${diff.toFixed(1)} kg，目前 BMI ${bmi.toFixed(1)}。`;
+          distEl.textContent = `距離 BMI 22 健康體重還有 ${diff.toFixed(1)} kg，目前 BMI ${formatBmi(bmi)}。`;
         } else {
-          distEl.textContent = `已低於 BMI 22 約 ${Math.abs(diff).toFixed(1)} kg，目前 BMI ${bmi.toFixed(1)}。`;
+          distEl.textContent = `已低於 BMI 22 約 ${Math.abs(diff).toFixed(1)} kg，目前 BMI ${formatBmi(bmi)}。`;
         }
       } else {
         currentBlock.classList.add('hidden');

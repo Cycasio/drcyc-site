@@ -13,7 +13,7 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
   {showHeading && <h2 class="text-lg font-bold text-blue-950 font-headline mb-4">{heading}</h2>}
 
   <div data-state="empty" class="text-sm text-slate-500 italic">
-    請先輸入性別、身高、腰圍（臀圍選填）。
+    請先輸入年齡、性別、身高、腰圍（臀圍選填）。
   </div>
 
   <div data-state="result" class="hidden" role="status" aria-live="polite" aria-atomic="true">
@@ -70,7 +70,7 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
     widgets.forEach((root) => {
       const empty = root.querySelector('[data-state="empty"]') as HTMLElement;
       const result = root.querySelector('[data-state="result"]') as HTMLElement;
-      if (!m.sex || !m.heightCm || !m.waistCm) {
+      if (!m.age || !m.sex || !m.heightCm || !m.waistCm) {
         empty.classList.remove('hidden');
         result.classList.add('hidden');
         return;

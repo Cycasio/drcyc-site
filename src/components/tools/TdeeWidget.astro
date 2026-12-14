@@ -26,34 +26,36 @@ const { heading = 'TDEE 與減重熱量', showHeading = true } = Astro.props as 
       <div class="rounded-xl bg-primary text-on-primary p-4">
         <p class="text-xs font-bold uppercase tracking-wider mb-1">TDEE 每日總消耗</p>
         <p class="text-3xl font-bold font-headline tabular-nums" data-tdee>—</p>
-        <p class="text-xs mt-1 opacity-80">維持體重的攝取上限</p>
+        <p class="text-xs mt-1 opacity-80">估計維持體重所需熱量</p>
       </div>
     </div>
 
-    <h3 class="text-sm font-bold text-blue-950 mb-3">減重熱量目標</h3>
-    <div class="space-y-3 mb-5">
-      <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-4">
-        <div class="flex items-baseline justify-between gap-2 mb-1">
-          <p class="text-sm font-bold text-emerald-900">每週減 0.5 kg（緩和）</p>
-          <p class="text-2xl font-bold text-emerald-900 font-headline tabular-nums" data-mild-target>—</p>
+    <p data-no-deficit class="hidden mb-4 text-sm text-amber-900">估計消耗量已達或低於工具設定的攝取下限，暫不提供減重熱量目標，請諮詢醫師或營養師。</p>
+    <div data-plans>
+      <h3 class="text-sm font-bold text-blue-950 mb-3">減重熱量目標</h3>
+      <div class="space-y-3 mb-5">
+        <div class="rounded-xl border border-emerald-300 bg-emerald-50 p-4">
+          <div class="flex items-baseline justify-between gap-2 mb-1">
+            <p class="text-sm font-bold text-emerald-900">原目標每週減 0.5 kg</p>
+            <p class="text-2xl font-bold text-emerald-900 font-headline tabular-nums" data-mild-target>—</p>
+          </div>
+          <p class="text-xs text-emerald-800">調整後每日缺口 <span data-mild-deficit>—</span></p>
+          <p class="text-xs text-rose-700 mt-1 hidden" data-mild-warning>已調整至工具設定的攝取下限，無法達到原定缺口。</p>
         </div>
-        <p class="text-xs text-emerald-800">每日缺口 <span data-mild-deficit>—</span>，每月約減 2 kg</p>
-        <p class="text-xs text-rose-700 mt-1 hidden" data-mild-warning>⚠️ 此攝取已低於安全下限，已自動調整為下限值</p>
-      </div>
-      <div class="rounded-xl border border-amber-300 bg-amber-50 p-4">
-        <div class="flex items-baseline justify-between gap-2 mb-1">
-          <p class="text-sm font-bold text-amber-900">每週減 1 kg（積極）</p>
-          <p class="text-2xl font-bold text-amber-900 font-headline tabular-nums" data-mod-target>—</p>
+        <div class="rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <div class="flex items-baseline justify-between gap-2 mb-1">
+            <p class="text-sm font-bold text-amber-900">原目標每週減 1 kg</p>
+            <p class="text-2xl font-bold text-amber-900 font-headline tabular-nums" data-mod-target>—</p>
+          </div>
+          <p class="text-xs text-amber-800">調整後每日缺口 <span data-mod-deficit>—</span></p>
+          <p class="text-xs text-rose-700 mt-1 hidden" data-mod-warning>已調整至工具設定的攝取下限，無法達到原定缺口。</p>
         </div>
-        <p class="text-xs text-amber-800">每日缺口 <span data-mod-deficit>—</span>，每月約減 4 kg</p>
-        <p class="text-xs text-rose-700 mt-1 hidden" data-mod-warning>⚠️ 此攝取已低於安全下限，已自動調整為下限值</p>
       </div>
     </div>
-
     <div class="bg-surface-container rounded-xl p-4 print:bg-slate-50 print:border print:border-slate-200">
       <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">陳醫師臨床點評</p>
       <p class="text-sm text-slate-700 chinese-line-height">
-        每週減 0.5–1 kg 是相對能維持的速率。減太快肌肉流失大、復胖風險高。建議搭配阻力訓練與每日蛋白質 1.2–1.6 g/kg，可顯著降低肌肉流失。若 TDEE 已減去 1100 kcal 仍超過安全下限太多，代表你 TDEE 偏高，不需要極端節食。
+        熱量消耗是估計值。當兩種方案都觸及攝取下限，建議熱量會相同。實際體重變化因人而異，請與醫師或營養師討論合適的目標。
       </p>
     </div>
   </div>
@@ -87,6 +89,10 @@ const { heading = 'TDEE 與減重熱量', showHeading = true } = Astro.props as 
       (root.querySelector('[data-tdee]') as HTMLElement).textContent = String(Math.round(tdee));
 
       const mild = calcDeficit(tdee, m.sex, 0.5);
+      const noDeficit = mild.deficitKcal === 0;
+      root.querySelector('[data-no-deficit]')!.classList.toggle('hidden', !noDeficit);
+      root.querySelector('[data-plans]')!.classList.toggle('hidden', noDeficit);
+      if (noDeficit) return;
       (root.querySelector('[data-mild-target]') as HTMLElement).textContent = fmtKcal(mild.safeTargetKcal);
       (root.querySelector('[data-mild-deficit]') as HTMLElement).textContent = fmtKcal(mild.deficitKcal);
       (root.querySelector('[data-mild-warning]') as HTMLElement).classList.toggle('hidden', !mild.belowSafetyFloor);
