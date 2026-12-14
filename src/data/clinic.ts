@@ -1,5 +1,5 @@
 // 陳昱彰醫師門診地點資訊
-// 最後更新:2026-04-14
+// 最後更新:2026-12-15
 
 export interface ClinicLocation {
   id: string;
@@ -30,6 +30,9 @@ export interface ClinicLocation {
   radiusNote: string;
 }
 
+export const EDAH_TEAM_URL = 'https://exdep.edah.org.tw/bmi/index.php/2021-03-15-01-33-58/2021-03-15-01-34-57';
+export const EDAH_TRAFFIC_URL = 'https://webreg.edah.org.tw/Other/Traffic';
+
 export const EDAH: ClinicLocation = {
   id: 'edah',
   name: '義大醫院 家庭暨社區醫學部 / 減重中心',
@@ -42,9 +45,10 @@ export const EDAH: ClinicLocation = {
     postalCode: '82445',
     addressCountry: 'TW',
   },
-  geo: { lat: 22.7345, lng: 120.3882 },
+  // 院方交通頁指向的燕巢本院地標，非特定門診入口。
+  geo: { lat: 22.7659067, lng: 120.3643555 },
   telephone: '+886-7-615-0011',
-  mapUrl: 'https://maps.app.goo.gl/Qf7E1ZuDcFaAQBhW6',
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('義大醫院,高雄市燕巢區義大路1號'),
   bookingUrl: 'https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675',
   hours: [
     {

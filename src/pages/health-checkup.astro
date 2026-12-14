@@ -29,7 +29,7 @@ import {
 const SITE = 'https://www.drcyc.io';
 const pageUrl = `${SITE}/health-checkup/`;
 // 頁面內容更新與套餐、USPSTF 資料核對日期分開，避免暗示全部資訊均重新查核。
-const PAGE_UPDATED = '2026-11-03';
+const PAGE_UPDATED = '2026-12-15';
 
 const publicPackages = PACKAGES.filter((p) => p.group === '公教人員專案');
 const premiumPackages = PACKAGES.filter((p) => p.group === '健診中心精選');
@@ -191,6 +191,7 @@ const description =
         年度的 <strong>{PACKAGE_COUNT} 個參考方案</strong>放在一起比較。
         先確認<strong>台灣公費篩檢</strong>，再看符合個人風險的建議，最後才決定是否加選自費檢查。
       </p>
+      <a href="/checkup-report/" class="mt-5 inline-flex min-h-11 items-center rounded-xl bg-teal-50 px-5 py-3 font-bold text-teal-900 underline underline-offset-4">已拿到健檢報告？看紅字判讀、血脂評估與預約方式 →</a>
     </header>
 
     <section id="fees" aria-labelledby="fees-title" class="scroll-mt-24 rounded-2xl border border-teal-200 bg-teal-50/60 p-5 md:p-7 mb-8">
@@ -544,7 +545,7 @@ const description =
         <div>
           <h3 class="font-bold text-blue-950 mb-2">已有報告，想討論異常值</h3>
           <p>準備完整報告（含單位與日期）、歷次紀錄、藥物清單與家族病史。一般異常值及慢性病追蹤可先確認適合的門診；高階健檢報告解說仍由健診中心安排。</p>
-          <a href="/services/" class="inline-flex min-h-11 items-center text-teal-800 font-bold underline">瀏覽門診服務與就診方式 →</a>
+          <a href="/checkup-report/" class="inline-flex min-h-11 items-center text-teal-800 font-bold underline">看報告解讀與掛號方式 →</a>
         </div>
       </div>
     </section>
@@ -561,6 +562,7 @@ const description =
       </p>
       <div class="flex flex-wrap gap-3 justify-center text-sm">
         <a
+          data-site-target="checkup_phone"
           href={`tel:+886${BOOKING_PHONE.replace(/-/g, '').substring(1)}`}
           class="inline-block bg-white text-blue-950 px-6 py-3 rounded-full font-bold hover:opacity-90 no-underline"
         >

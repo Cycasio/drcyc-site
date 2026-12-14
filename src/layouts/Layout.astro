@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { EDAH } from '../data/clinic';
 import SiteEvents from '../components/SiteEvents.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -137,7 +138,7 @@ const edahClinicSchema = {
   url: `${SITE}/services/#booking`,
   description: '陳昱彰醫師週五上午家庭醫學門診、週五下午減重中心門診；實際開診與掛號以院方公告為準。週一、週二上午的高階健檢須由健診中心另行安排，不屬於一般門診掛號時段。',
   telephone: '+886-7-615-0011',
-  hasMap: 'https://maps.app.goo.gl/Qf7E1ZuDcFaAQBhW6',
+  hasMap: EDAH.mapUrl,
   medicalSpecialty: ['https://schema.org/PrimaryCare'],
   employee: { '@id': `${SITE}/#person` },
   availableService: [
@@ -155,7 +156,7 @@ const edahClinicSchema = {
     postalCode: '82445',
     addressCountry: 'TW',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 22.7345, longitude: 120.3882 },
+  geo: { '@type': 'GeoCoordinates', latitude: EDAH.geo.lat, longitude: EDAH.geo.lng },
   areaServed: [
     { '@type': 'AdministrativeArea', name: '高雄市燕巢區' },
     { '@type': 'AdministrativeArea', name: '高雄市楠梓區' },

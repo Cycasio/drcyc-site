@@ -26,7 +26,7 @@ function run(overrides = {}, clientCode = code) {
   let click;
   const requests = [];
   class Element {
-    constructor(href) { this.href = href; }
+    constructor(href, siteTarget) { this.href = href; this.dataset = { siteTarget }; }
     closest() { return this; }
   }
   runInNewContext(clientCode, {
@@ -36,8 +36,17 @@ function run(overrides = {}, clientCode = code) {
     document: { referrer: 'https://chatgpt.com/c/private-conversation?secret=never-send', addEventListener: (type, handler) => { if (type === 'click') click = handler; } },
     fetch: (url, options) => { requests.push({ url, options }); return Promise.resolve(); },
   });
-  return { requests, hasClickHandler: !!click, click: (href, trusted = true) => click?.({ isTrusted: trusted, target: new Element(href) }) };
+  return { requests, hasClickHandler: !!click, click: (href, trusted = true, marker) => click?.({ isTrusted: trusted, target: new Element(href, marker) }) };
 }
+const inquiry = run({ location: { pathname: '/speaking/' } });
+inquiry.click('mailto:cyc@edfm.org');
+inquiry.click('mailto:other@example.org', true, 'speaking_email');
+assert.equal(inquiry.requests.length, 0);
+inquiry.click('mailto:cyc@edfm.org?subject=never-send', true, 'speaking_email');
+assert.deepEqual(JSON.parse(inquiry.requests[0].options.body), {
+  event: 'inquiry_click', page: 'speaking', target: 'speaking_email', source: 'chatgpt',
+});
+assert.ok(!JSON.stringify(inquiry.requests).includes('never-send'));
 const active = run();
 active.click('https://unapproved.example/');
 active.click('tel:+88676622588', false);

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { CLIENTS, TOPICS, FORMATS, FAQ, CONTACT } from '../data/speaking';
 
+const inviteUrl = `mailto:${CONTACT.email}?subject=%E6%BC%94%E8%AC%9B%E9%82%80%E7%B4%84%20-%20%E9%99%B3%E6%98%B1%E5%BD%B0%E9%86%AB%E5%B8%AB`;
 const SITE = 'https://www.drcyc.io';
 const pageUrl = `${SITE}/speaking/`;
 
@@ -51,9 +52,9 @@ const breadcrumbSchema = {
   ],
 };
 
-const title = '企業衛教講座 / 健康演講|家醫科陳昱彰醫師・南部演講邀約';
+const title = '高雄企業健康講座｜員工健檢解讀、三高與職場健康｜陳昱彰醫師';
 const description =
-  '陳昱彰醫師提供企業健康講座與衛教演講，主題涵蓋減重、三高、骨質疏鬆、行為科學與職場健康；服務高雄、台南、屏東、嘉義及線上場次，頁面附講題、合作經歷與邀約方式。';
+  '高雄義大醫院家醫科陳昱彰醫師提供企業健康講座與衛教演講，主題涵蓋員工健檢解讀、減重、三高、骨質疏鬆、行為科學與職場健康；服務高雄、台南、屏東、嘉義及線上場次，頁面附講題、合作經歷與邀約方式。';
 ---
 
 <Layout title={title} description={description} jsonLd={[serviceSchema, faqSchema, breadcrumbSchema]}>
@@ -67,37 +68,18 @@ const description =
 
     <!-- Hero -->
     <header class="mb-12">
-      <p class="text-xs font-bold tracking-widest text-teal-700 uppercase mb-3">Health Education Speaking · Keynote</p>
-      <h1 class="text-3xl md:text-5xl font-extrabold text-blue-950 leading-tight mb-5">
-        衛教演講 ·<br />企業健康講座
+      <p class="mb-3 text-sm font-bold text-teal-800">義大醫院家庭醫學科主治醫師・陳昱彰</p>
+      <h1 class="mb-5 text-3xl font-extrabold leading-snug text-blue-950 md:text-5xl">
+        高雄企業健康講座<span class="mt-2 block text-xl text-teal-800 md:text-3xl">員工健檢解讀、三高與職場健康</span>
       </h1>
-      <p class="text-lg text-slate-700 leading-relaxed max-w-3xl chinese-line-height">
-        我是義大醫院家醫科主治醫師<strong>陳昱彰</strong>,國家醫療品質獎實證醫學類臨床組銀獎、
-        <strong>家庭醫學科專科醫師，具肥胖與骨鬆學會認證</strong>,過去在<strong
-          >大學、上市櫃企業、政府機關、中小學、社區衛生所</strong
-        >都有過不少演講經驗。主題從減重新藥、三高慢性病、骨鬆肌少,到職場健康與行為改變都有。
-      </p>
-      <p class="text-base text-slate-600 mt-4 leading-relaxed chinese-line-height max-w-3xl">
-        演講結合<strong>實證資料、常見健康情境與行為科學工具</strong>，
-        把健康知識整理成聽眾能理解、能嘗試的行動。可依單位需求與聽眾背景討論內容，歡迎來信邀約。
-      </p>
+      <p class="max-w-3xl text-lg leading-relaxed text-slate-700">員工拿到健檢報告，哪些紅字要先追蹤？輪班、外食時，怎麼照顧血壓、血糖和血脂？我會用工作現場常見的情境，帶大家讀懂報告，找出下班後也做得到的改變。</p>
+      <p class="mt-3 text-slate-700">可依產業、班別和聽眾需求安排實體或線上講座。來信請附單位、日期、地點、聽眾人數與希望討論的主題。</p>
+      <div class="mt-5 flex flex-wrap items-center gap-4">
+        <!--email_off--><a href={inviteUrl} data-site-target="speaking_email" class="rounded-full bg-teal-800 px-6 py-3 font-bold text-white no-underline">來信邀約講座</a><!--/email_off-->
+        <a class="font-bold text-teal-800 underline" href="#topics">瀏覽講題</a>
+        <a class="font-bold text-teal-800 underline" href="/about/">講師學經歷</a>
+      </div>
     </header>
-
-    <!-- Quick facts -->
-    <section class="grid sm:grid-cols-3 gap-4 mb-14">
-      <div class="rounded-xl border border-slate-200 bg-white p-5 text-center">
-        <div class="text-xl font-extrabold text-teal-700">企業・校園・社區</div>
-        <p class="text-xs text-slate-600 mt-1">演講與健康教育經驗</p>
-      </div>
-      <div class="rounded-xl border border-slate-200 bg-white p-5 text-center">
-        <div class="text-3xl font-extrabold text-teal-700">6</div>
-        <p class="text-xs text-slate-600 mt-1">核心講題</p>
-      </div>
-      <div class="rounded-xl border border-slate-200 bg-white p-5 text-center">
-        <div class="text-3xl font-extrabold text-teal-700">南部 + 線上</div>
-        <p class="text-xs text-slate-600 mt-1">服務範圍</p>
-      </div>
-    </section>
 
     <section id="public-records" class="scroll-mt-24 mb-14" aria-labelledby="public-records-title">
       <h2 id="public-records-title" class="text-2xl font-bold text-blue-950 mb-2">公開演講紀錄</h2>
@@ -115,6 +97,22 @@ const description =
           <p class="text-sm text-slate-700 leading-relaxed mb-4">應可爾茲（Curves）加盟主協會邀請，陳昱彰醫師與義大減重中心團隊分享飲食、習慣、運動及減重治療相關知識。院方報導未列確切活動日期。</p>
           <a href="https://exdep.edah.org.tw/bmi/images/2021-06.pdf#page=2" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-sm text-teal-700 font-bold underline">檢視院方報導（PDF 第 2 頁）</a>
         </article>
+      </div>
+    </section>
+
+    <!-- Quick facts -->
+    <section class="grid sm:grid-cols-3 gap-4 mb-14">
+      <div class="rounded-xl border border-slate-200 bg-white p-5 text-center">
+        <div class="text-xl font-extrabold text-teal-700">企業・校園・社區</div>
+        <p class="text-xs text-slate-600 mt-1">演講與健康教育經驗</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-5 text-center">
+        <div class="text-3xl font-extrabold text-teal-700">6</div>
+        <p class="text-xs text-slate-600 mt-1">核心講題</p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-white p-5 text-center">
+        <div class="text-3xl font-extrabold text-teal-700">南部 + 線上</div>
+        <p class="text-xs text-slate-600 mt-1">服務範圍</p>
       </div>
     </section>
 
@@ -210,20 +208,20 @@ const description =
 
     <!-- CTA -->
     <section class="rounded-2xl bg-linear-to-br/srgb from-blue-950 to-teal-700 text-white p-10 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">想邀請陳醫師到貴單位演講?</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">想邀請陳醫師到貴單位演講？</h2>
       <p class="text-white/80 mb-6 max-w-2xl mx-auto leading-relaxed chinese-line-height">
-        請來信告訴我:<strong>貴單位名稱 / 預定時段 / 主題方向 / 聽眾人數 / 地點或線上</strong>。我會在 1–2 個工作天內回覆可行時段與報價。
+        來信請提供<strong>貴單位名稱 / 預定時段 / 主題方向 / 聽眾人數 / 地點或線上</strong>。我會在 1–2 個工作天內回覆可行時段與報價。
       </p>
       <div class="flex flex-wrap gap-3 justify-center text-sm">
         <!--email_off--><a
-          href={`mailto:${CONTACT.email}?subject=%E6%BC%94%E8%AC%9B%E9%82%80%E7%B4%84%20-%20%E9%99%B3%E6%98%B1%E5%BD%B0%E9%86%AB%E5%B8%AB`}
+          href={inviteUrl} data-site-target="speaking_email"
           class="inline-flex items-center gap-2 bg-white text-blue-950 px-6 py-3 rounded-full font-bold hover:opacity-90 no-underline"
         >
           <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">mail</span>
           {CONTACT.email}
         </a><!--/email_off-->
         <a
-          href={CONTACT.facebook}
+          href={CONTACT.facebook} data-site-target="speaking_social"
           target="_blank"
           rel="noopener"
           class="inline-flex items-center gap-2 bg-white/10 border border-white/40 text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 no-underline"

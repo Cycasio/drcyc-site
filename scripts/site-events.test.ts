@@ -86,3 +86,29 @@ test('lastmod uses content dates, not build dates', () => {
   assert.throws(() => contentDate('---\npubDate: 2025-02-31\n---\n'));
   assert.throws(() => contentDate('---\npubDate: 2099-01-01\n---\n'));
 });
+
+test('new sources and explicit action markers stay scoped and anonymous', async () => {
+  for (const [host, category] of [['gemini.google.com','gemini'], ['claude.ai','claude'],
+    ['copilot.microsoft.com','copilot'], ['copilot.com','copilot'], ['bing.com','other'], ['claude.ai.example','other']]) {
+    assert.equal(sourceClass('https://' + host + '/private?never-send'), category);
+  }
+  const { points, env } = mock();
+  for (const [route, href, target, event] of [
+    ['/checkup-report/', 'tel:+88676150011', 'checkup_phone', 'checkup_call_click'],
+    ['/speaking/', 'mailto:cyc@edfm.org?subject=private', 'speaking_email', 'inquiry_click'],
+    ['/workplace-health/', 'https://www.facebook.com/lazydr', 'workplace_social', 'inquiry_click'],
+    ['/tools/dashboard/', SITE_ORIGIN + '/weight-loss/', 'weight_clinic', 'clinic_link_click'],
+  ]) {
+    const page = pageId(route);
+    assert.equal(linkTarget(href, target, page), target);
+    assert.equal(linkTarget(href, target, 'home'), undefined);
+    assert.equal(linkTarget('https://example.org', target, page), undefined);
+    const item = { page, event, target, source: 'gemini' };
+    assert.equal((await handleSiteEvent(request(item), env)).status, 204);
+    assert.equal((await handleSiteEvent(request({ ...item, page: 'home' }), env)).status, 400);
+    assert.equal(validEvent({ ...item, event: 'booking_click' }), false);
+  }
+  assert.equal(points.length, 4);
+  assert.ok(!JSON.stringify(points).includes('private'));
+  assert.equal(validEvent({ ...sample, target: '__proto__' }), false);
+});
