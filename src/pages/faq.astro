@@ -101,7 +101,7 @@ const categories = [
     faqs: [
       {
         q: '義大醫院的健檢套餐怎麼挑最簡單？',
-        a: '先看三件事：年齡（50 歲以上優先考慮含大腸鏡的 H、舒適健檢）、是否吸菸（有吸菸史優先考慮含 LDCT 的 C、健康活力、菁采人生）、預算（公教人員專案 A–H 同等級最便宜）。若完全沒方向，建議從 C 或 H 開始評估。',
+        a: '可依年齡、吸菸史、過去做過的檢查及預算選擇。若打算做大腸鏡，可比較 H 方案與舒適健檢。有吸菸史的人，可先和醫師確認是否適合做低劑量電腦斷層（LDCT），再比較 C 方案、健康活力和菁采人生。符合公教人員專案資格者，也可比較 A 至 H 方案的費用。',
       },
       {
         q: '健檢前要空腹多久？藥可以繼續吃嗎？',
@@ -131,16 +131,33 @@ const categories = [
     link: '/workplace-health/',
     faqs: [
       {
+        q: '新公司剛滿 50 人，一定要安排職護和醫師嗎？',
+        a: '先核對有多少人從事特別危害健康作業。50–99 人的事業單位若沒有這類作業，一般無須強制配置醫護人員，仍要辦理適用的健康保護措施。若有 1–49 人從事這類作業，一般為醫師每年 1 次、職護每月 1 次。這類作業人數達 50 人時，另須核對專科醫師與護理人力要求。',
+        guide: 'workplace-health-50', label: '比較兩間同樣有 65 人的公司',
+      },
+      {
+        q: '公司從 99 人增至 100 人，臨場服務怎麼排？',
+        a: '先確認事業類別及特別危害健康作業人數。例如單一自主管理場所的第二類事業有 100 人，無特別危害健康作業，依附表四的一般安排，醫師每 4 個月 1 次，職護每月 3 次。多據點、特殊作業或不確定分類時，請職安人員先行核對。',
+        guide: 'workplace-health-100', label: '看 100–299 人的醫師與職護頻率表',
+      },
+      {
+        q: '公司已有職護，可以單獨洽詢臨場醫師嗎？',
+        a: '可以先檢查原合約是否已安排醫師。請備妥工作地點、人數、主要作業、既有職護安排與希望開始的月份。高雄、屏東企業可向陳昱彰醫師討論需求，正式特約與人員指派由符合規定的機構確認。',
+        guide: 'workplace-health-nurse', label: '確認醫師與職護的分工',
+      },
+      {
         q: '什麼是臨場健康服務？企業為什麼需要？',
         a: '依據《勞工健康保護規則》，企業須依勞工人數、特別危害健康作業與事業類別核對醫護配置。服務可包含健康諮詢、職業病預防與工作適性評估；實際方式及頻率應依最新條文與附表判定。',
       },
       {
         q: '職安法四大計畫是什麼？企業都要做嗎？',
-        a: '《職業安全衛生法》第 6 條第 2 項要求雇主依風險採取過勞預防、人因性危害預防、執行職務遭受不法侵害預防與母性健康保護等措施。相關計畫應依事業規模、工作風險與個案狀況，由事業單位會同具相應資格的醫護、職安衛及人資人員規劃執行；是否需特定醫師評估或簽署，應依計畫種類與現行法規判定，不能只靠套用範本或蓋章視為完成。',
+        a: '過勞、人因性危害與不法侵害預防主要見《職業安全衛生法》第 6 條第 2 項。母性健康保護另見第 30、31 條及《女性勞工母性健康保護實施辦法》。四項措施的適用條件和書面計畫門檻不同，須依事業規模、作業風險與人員配置逐項確認。',
+        guide: 'four-plans-occupational-health-overview', label: '檢視四大計畫的適用條件',
       },
       {
         q: '聽力保護計畫是什麼？哪些工廠需要？',
-        a: '勞工 8 小時日時量平均音壓級超過 85 dBA 或暴露劑量超過 50% 時，雇主應採取聽力保護措施；暴露勞工達 100 人以上者須訂定書面聽力保護計畫，未滿 100 人者得以執行紀錄或文件代替。內容涵蓋噪音監測、工程或行政控制、防護具、健康檢查、教育及成效改善。',
+        a: '勞工 8 小時日時量平均音壓級超過 85 dBA 或暴露劑量超過 50% 時，雇主應採取聽力保護措施；符合上述條件且事業單位勞工總人數達 100 人時，須訂定聽力保護計畫，未滿 100 人者得以執行紀錄或文件代替。內容涵蓋噪音監測、工程或行政控制、防護具、健康檢查、教育及成效改善。',
+        guide: 'hearing-conservation-program', label: '比較 80 人與 120 人工廠的聽力保護安排',
       },
       {
         q: '可以協助企業辦四大計畫或聽力保護的職場講座嗎？',
@@ -151,8 +168,9 @@ const categories = [
         a: '可先協助整理工作史、暴露資料與健康狀況，進行工作與健康相關性的初步評估，並提供復工與工作調整建議。若涉及正式職業病診斷、因果關係認定或特定證明文件，會依個案需求轉介職業醫學科專科醫師或職業傷病診治專責醫療機構。',
       },
       {
-        q: '臨場服務的範圍和費用？',
-        a: '主要服務高雄市、屏東縣企業。法定配置與頻率要依《勞工健康保護規則》最新條文及附表，綜合人數、危害作業與事業類別判斷；費用則依實際服務內容與頻率議定，歡迎來信 cyc@edfm.org 洽詢。',
+        q: '高雄、屏東的臨場服務費用怎麼估？',
+        a: '先分開算醫師和職護全年到場次數，再詢問每場時數、單價，以及交通、報告和額外服務是否另計。報價與檔期由承辦機構確認，第一次詢價不用寄員工名冊或健檢報告。',
+        guide: 'workplace-health-cost', label: '看年度預算範例與詢價清單',
       },
     ],
   },
@@ -273,15 +291,24 @@ const description = '陳昱彰醫師常見問題彙整：藥物減重（猛健�
             <a href={cat.link} class="faq-more-link">詳細說明 →</a>
           )}
         </div>
+        {cat.id === 'workplace' && (
+          <div class="flex flex-wrap gap-x-6 gap-y-2 py-3 text-teal-800 font-bold">
+            <a href="/workplace-health/estimator/" data-site-target="workplace_estimator">試算全年臨場場次 →</a>
+            <a href="/workplace-health/#contact" data-site-target="workplace_contact">企業合作洽詢 →</a>
+          </div>
+        )}
         <div class="space-y-4" style="margin-top: 1.5rem;">
           {cat.faqs.map(f => (
             <details class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs group">
-              <summary class="px-8 py-6 cursor-pointer font-bold text-primary text-lg list-none flex items-center justify-between">
+              <summary class="px-5 sm:px-8 py-5 gap-3 cursor-pointer font-bold text-primary text-lg list-none flex items-center justify-between">
                 {f.q}
                 <span class="text-secondary transition-transform group-open:rotate-180" aria-hidden="true">▼</span>
               </summary>
-              <div class="px-8 pb-6">
+              <div class="px-5 sm:px-8 pb-6">
                 <p class="text-on-surface-variant chinese-line-height">{f.a}</p>
+                {'guide' in f && f.guide && (
+                  <a href={`/blog/${f.guide}/`} class="inline-block mt-3 text-teal-800 font-bold underline underline-offset-4">{f.label} →</a>
+                )}
               </div>
             </details>
           ))}
@@ -307,6 +334,13 @@ const description = '陳昱彰醫師常見問題彙整：藥物減重（猛健�
 </Layout>
 
 <style>
+  .section, .page-hero { padding: 2rem 1.25rem; scroll-margin-top: 5rem; }
+  .container { max-width: 800px; margin-inline: auto; }
+  .page-hero { padding-top: 3rem; background: #eff6f8; }
+  .hero-badge { font-size: .85rem; font-weight: 700; color: #11645d; letter-spacing: .12em; }
+  h1, .section-title { font-weight: 800; color: #123453; line-height: 1.4; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: .5rem 0; }
+  .section-title { font-size: clamp(1.35rem, 3vw, 1.75rem); }
   .faq-nav {
     display: flex;
     flex-wrap: wrap;
@@ -340,7 +374,7 @@ const description = '陳昱彰醫師常見問題彙整：藥物減重（猛健�
 
   .faq-more-link {
     font-size: 0.9rem;
-    color: var(--md-sys-color-primary, #0d9488);
+    color: #0f645d;
     text-decoration: none;
     white-space: nowrap;
   }

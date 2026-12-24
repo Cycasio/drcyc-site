@@ -2,7 +2,15 @@
 import { EDAH, DAZHENG } from '../data/clinic';
 const pathname = Astro.url.pathname;
 
-const booking = pathname === '/qishan-clinic/'
+interface Props { workplaceArticle?: boolean }
+const enterprise = Astro.props.workplaceArticle || pathname.startsWith('/workplace-health/');
+const onEstimator = pathname === '/workplace-health/estimator/';
+const estimator = onEstimator ? '#estimator' : '/workplace-health/estimator/';
+const booking = enterprise ? {
+  href: onEstimator ? '#contact' : '/workplace-health/#contact',
+  label: '企業合作洽詢',
+  external: false
+} : pathname === '/qishan-clinic/'
   ? { href: 'tel:' + DAZHENG.telephone.replace(/-/g, ''), label: '旗山電話預約', external: false }
   : pathname === '/health-checkup/'
     ? { href: '/health-checkup/#booking', label: '健檢預約方式', external: false }
@@ -21,7 +29,7 @@ const primaryLinks = [
       { href: '/osteoporosis/', label: '骨質疏鬆門診' },
       { href: '/health-checkup/', label: '義大健檢指南' },
       { href: '/qishan-clinic/', label: '旗山夜診' },
-      { href: '/workplace-health/', label: '職場健康' },
+      { href: '/workplace-health/', label: '企業臨場服務' },
       { href: '/speaking/', label: '衛教演講' },
       { href: '/community-health/', label: '社區營造' },
     ],
@@ -57,14 +65,14 @@ function hasActiveChild(link: { href: string; children?: { href: string; label: 
 ---
 
 <header class="sticky top-0 w-full z-50 bg-slate-50/70 backdrop-blur-xl transition-all border-none">
-  <nav class="flex justify-between items-center max-w-7xl mx-auto px-8 py-4">
+  <nav class="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-8 py-4">
     <a href="/" class="whitespace-nowrap text-lg sm:text-xl font-bold tracking-tighter text-blue-950 hover:no-underline">
       <span class="sm:hidden">陳昱彰醫師 YC Chen, MD</span>
       <span class="hidden sm:inline">陳昱彰醫師 Chen, Yu-Chang, MD</span>
     </a>
 
     <!-- Desktop Links -->
-    <div class="hidden lg:flex items-center gap-7">
+    <div class="hidden lg:flex items-center gap-4 xl:gap-7">
       {primaryLinks.map(link => (
         link.children ? (
           <details class="relative group">
@@ -115,14 +123,19 @@ function hasActiveChild(link: { href: string; children?: { href: string; label: 
       ))}
     </div>
 
-    <a
-      href={booking.href}
-      target={booking.external ? "_blank" : undefined}
-      rel={booking.external ? "noopener" : undefined}
-      class="hidden lg:inline-block bg-linear-to-br/srgb from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-full font-bold text-sm tracking-tight hover:opacity-90 transition-all no-underline"
-    >
-      {booking.label}
-    </a>
+    <div class="hidden lg:flex items-center gap-4 whitespace-nowrap">
+      {enterprise && <a href={estimator} data-site-target={onEstimator ? undefined : 'workplace_estimator'}
+        class="font-bold text-sm text-teal-800 underline underline-offset-4">試算場次</a>}
+      <a
+        href={booking.href}
+        data-site-target={enterprise ? 'workplace_contact' : undefined}
+        target={booking.external ? "_blank" : undefined}
+        rel={booking.external ? "noopener" : undefined}
+        class="hidden lg:inline-block bg-linear-to-br/srgb from-primary to-primary-container text-on-primary px-6 py-2.5 rounded-full font-bold text-sm tracking-tight hover:opacity-90 transition-all no-underline"
+      >
+        {booking.label}
+      </a>
+    </div>
 
     <!-- Mobile Hamburger -->
     <button
@@ -141,8 +154,13 @@ function hasActiveChild(link: { href: string; children?: { href: string; label: 
   <!-- Mobile Menu -->
   <div id="mobile-menu" class="hidden max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain lg:hidden bg-white/95 backdrop-blur-xl border-t border-outline-variant/20 px-8 pb-6">
     <div class="grid grid-cols-2 gap-3 pt-4">
-      <a href={EDAH.bookingUrl} target="_blank" rel="noopener" class="min-h-11 flex items-center justify-center rounded-full bg-primary px-3 py-3 text-sm font-bold text-white no-underline">義大掛號</a>
-      <a href="/qishan-clinic/#visit-preparation" class="min-h-11 flex items-center justify-center rounded-full border border-teal-300 px-3 py-3 text-sm font-bold text-teal-800 no-underline">旗山夜診</a>
+      {enterprise ? <>
+        <a href={booking.href} data-site-target="workplace_contact" class="min-h-11 flex items-center justify-center rounded-full bg-primary px-2 py-3 text-sm font-bold text-white no-underline">企業洽詢</a>
+        <a href={estimator} data-site-target={onEstimator ? undefined : 'workplace_estimator'} class="min-h-11 flex items-center justify-center rounded-full border border-teal-300 px-2 py-3 text-sm font-bold text-teal-800 no-underline">試算場次</a>
+      </> : <>
+        <a href={EDAH.bookingUrl} target="_blank" rel="noopener" class="min-h-11 flex items-center justify-center rounded-full bg-primary px-3 py-3 text-sm font-bold text-white no-underline">義大掛號</a>
+        <a href="/qishan-clinic/#visit-preparation" class="min-h-11 flex items-center justify-center rounded-full border border-teal-300 px-3 py-3 text-sm font-bold text-teal-800 no-underline">旗山夜診</a>
+      </>}
     </div>
     <div class="flex flex-col gap-4 pt-4">
       {primaryLinks.map(link => (
@@ -192,14 +210,14 @@ function hasActiveChild(link: { href: string; children?: { href: string; label: 
           </a>
         )
       ))}
-      <a
+      {!enterprise && <a
         href={booking.href}
         target={booking.external ? "_blank" : undefined}
         rel={booking.external ? "noopener" : undefined}
         class="bg-linear-to-br/srgb from-primary to-primary-container text-on-primary px-6 py-3 rounded-full font-bold text-sm text-center no-underline mt-2"
       >
         {booking.label}
-      </a>
+      </a>}
     </div>
   </div>
 </header>

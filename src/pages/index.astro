@@ -5,7 +5,10 @@ import { getCollection } from 'astro:content';
 import { PACKAGE_COUNT, PACKAGE_LAST_CHECKED, PACKAGE_PRICE_LAST_CHECKED, SCREENING_LAST_CHECKED } from '../data/checkup';
 
 const posts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    || Number(b.id === 'workplace-health-50') - Number(a.id === 'workplace-health-50'))
+  // Keep a series from occupying all three positions on the general clinic homepage.
+  .filter((post, i, all) => !post.data.tags?.includes('企業實務指南') || i === all.findIndex(p => p.data.tags?.includes('企業實務指南')))
   .slice(0, 3);
 
 const faqs = [
@@ -158,7 +161,7 @@ const homepageFaqSchema = {
             </div>
             <h3 class="text-2xl font-bold text-primary mb-4 font-headline">企業臨場健康服務</h3>
             <p class="text-on-surface-variant chinese-line-height text-lg">
-              依據《職業安全衛生法》，提供專業臨場健康服務：勞工健康保護四大計畫、工作環境危害評估、員工健康管理與追蹤。協助企業法規遵循，建立員工健康管理系統。
+              高雄、屏東企業剛滿 50 人或 100 人？先試算醫師和職護到場次數，再了解年度預算、職安四大計畫及合作方式。
             </p>
           </div>
           <div class="mt-8 flex items-center text-secondary font-bold cursor-pointer">

@@ -1,4 +1,5 @@
 ---
+import { guideTerms } from '../../data/article-search';
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import BlogCard from '../../components/BlogCard.astro';
@@ -10,6 +11,7 @@ const description = '義大醫院家醫科陳昱彰醫師的實證衛教專欄�
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    || Number(b.id === 'workplace-health-50') - Number(a.id === 'workplace-health-50')
 );
 
 const categoryMap: Record<string, string> = {
@@ -37,6 +39,7 @@ const categoryOrder = [
 
 const getMainCategory = (category?: string) => categoryMap[category ?? ''] ?? '其他健康主題';
 const getSearchText = (post: (typeof posts)[number]) => [
+  guideTerms[post.id],
   post.data.title,
   post.data.description,
   post.data.category,
@@ -109,36 +112,19 @@ const breadcrumbSchema = {
       <span aria-current="page">衛教專欄</span>
     </nav>
 
-    <!-- Header Section -->
-    <header class="mb-12 md:mb-16">
+    <header class="mb-7 md:mb-10">
       <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-primary mb-4 font-headline">衛教專欄</h1>
-      <p class="text-on-surface-variant text-lg leading-relaxed max-w-2xl chinese-line-height">
-        從研究證據與臨床實務出發，整理減重、慢性病、運動、預防保健與職場健康知識，協助你找到下一步可以採取的行動。
+      <p class="text-on-surface-variant leading-relaxed max-w-2xl chinese-line-height">
+        搜尋減重、三高、運動、預防保健與職場健康文章，或直接使用以下工具。
       </p>
+      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-teal-800">
+        <a class="py-2 underline underline-offset-4" href="/tools/">BMI、TDEE 等健康工具 →</a>
+        <a class="py-2 underline underline-offset-4" href="/workplace-health/">企業臨場服務與試算 →</a>
+      </div>
     </header>
 
-    <section class="mb-14" aria-labelledby="health-tools-heading">
-      <a
-        href="/tools/"
-        class="block rounded-3xl border border-outline-variant/30 bg-linear-to-br/srgb from-surface-container-low to-white p-8 md:p-10 no-underline hover:shadow-lg transition-shadow"
-      >
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <div class="max-w-3xl">
-            <p class="text-xs font-bold tracking-widest text-teal-700 uppercase mb-3">免費健康工具</p>
-            <h2 id="health-tools-heading" class="text-2xl md:text-3xl font-bold text-primary mb-3 font-headline">把健康知識轉成可以立即使用的試算</h2>
-            <p class="text-on-surface-variant chinese-line-height">
-              集中使用 <strong>BMI、TDEE 熱量需求、心血管風險、FIB-4 肝纖維化與過勞風險</strong>等工具；所有試算只供健康教育與就醫討論參考。
-            </p>
-          </div>
-          <span class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-on-primary font-bold whitespace-nowrap">
-            檢視全部健康工具 →
-          </span>
-        </div>
-      </a>
-    </section>
-
     <!-- Search and topic filters. Without JavaScript, every article remains visible. -->
-    <section class="mb-10" aria-labelledby="article-search-heading">
+    <section id="search" class="mb-10 scroll-mt-24" aria-labelledby="article-search-heading">
       <div class="rounded-2xl border border-outline-variant/40 bg-surface-container-low p-5 md:p-6">
         <div class="flex flex-col lg:flex-row lg:items-end gap-5">
           <div class="w-full lg:max-w-sm">
@@ -148,10 +134,10 @@ const breadcrumbSchema = {
               type="search"
               inputmode="search"
               autocomplete="off"
-              placeholder="輸入疾病、藥物或健康主題"
+              placeholder="例如 50 人、高雄臨場服務、減重"
               aria-controls="featured-post posts-grid"
               aria-describedby="filter-result-status"
-              class="w-full rounded-xl border border-outline-variant bg-white px-4 py-3 text-base text-on-surface placeholder:text-outline focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+              class="w-full scroll-mt-36 rounded-xl border border-outline-variant bg-white px-4 py-3 text-base text-on-surface placeholder:text-outline focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
@@ -264,14 +250,13 @@ const breadcrumbSchema = {
   </main>
 
 <script>
+  import { articleMatcher } from '../../data/article-search';
   const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
   const postItems = Array.from(document.querySelectorAll<HTMLElement>('[data-post-item]'));
   const searchInput = document.querySelector<HTMLInputElement>('#blog-search');
   const resultStatus = document.querySelector<HTMLElement>('#filter-result-status');
   const emptyState = document.querySelector<HTMLElement>('#filter-empty-state');
   let activeFilter = 'all';
-
-  const normalizeText = (value: string) => value.trim().toLocaleLowerCase('zh-TW').replace(/\s+/g, ' ');
 
   const updateButtonState = () => {
     filterButtons.forEach((button) => {
@@ -285,12 +270,13 @@ const breadcrumbSchema = {
   };
 
   const applyFilters = () => {
-    const query = normalizeText(searchInput?.value ?? '');
+    const query = searchInput?.value.trim() ?? '';
+    const matches = articleMatcher(query);
     let visibleCount = 0;
 
     postItems.forEach((item) => {
       const matchesCategory = activeFilter === 'all' || item.dataset.category === activeFilter;
-      const matchesSearch = !query || normalizeText(item.dataset.search ?? '').includes(query);
+      const matchesSearch = matches(item.dataset.search ?? '');
       const isVisible = matchesCategory && matchesSearch;
       item.hidden = !isVisible;
       if (isVisible) visibleCount += 1;

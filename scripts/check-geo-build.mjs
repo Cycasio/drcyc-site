@@ -83,3 +83,84 @@ assert.ok(read('/weight-loss/').includes('義大減重中心醫師團隊與專�
 assert.ok(read('/speaking/').includes('data-site-target="speaking_email"'));
 assert.ok(read('/workplace-health/').includes('data-site-target="workplace_email"'));
 assert.ok(read('/blog/health-tools/tdee-calculator/').includes('href="/weight-loss/" data-site-target="weight_clinic"'));
+
+const hub = read('/workplace-health/');
+const estimator = read('/workplace-health/estimator/');
+assert.ok(estimator.includes('id="estimator"') && estimator.includes('id="frequency"'));
+assert.ok(hub.includes('href="/workplace-planning.pdf"') && existsSync('dist/workplace-planning.pdf'));
+const employerGuides = [...articleDates('src/content/blog').keys()].filter(route =>
+  readFileSync('src/content' + route.slice(0,-1) + '.md', 'utf8').includes('企業實務指南'));
+assert.ok(employerGuides.length >= 10);
+for (const route of employerGuides) {
+  const html = read(route);
+  assert.ok(hub.includes('href="'+route+'"'), route + ' missing from employer index');
+  assert.ok(html.includes('data-site-target="workplace_estimator"') &&
+    html.includes('data-site-target="workplace_contact"'), route + ' lacks employer actions');
+  assert.ok(html.includes('gov.tw/') && html.includes('id="faq"'), route + ' missing references or FAQ');
+}
+console.log('Employer services: calculator, worksheet and ' + employerGuides.length + ' linked guides.');
+
+const workplacePosts = [...articleDates('src/content/blog').keys()].filter(route =>
+  /^category: ["']?(職場健康|職業醫學)["']?$/m.test(readFileSync('src/content' + route.slice(0,-1) + '.md', 'utf8')));
+assert.ok(workplacePosts.length >= 18);
+let emailCount = 0;
+for (const route of workplacePosts) {
+  const html = read(route);
+  const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? '';
+  for (const target of ['workplace_contact', 'workplace_estimator']) {
+    assert.equal(header.split('data-site-target="' + target + '"').length - 1, 2, route + ' desktop and mobile ' + target);
+  }
+  assert.ok(header.includes('企業合作洽詢') && !header.includes('ChooseDoctorTime'), route + ' header');
+  assert.ok(html.includes('家庭醫學科專科醫師・具勞工健康服務醫師資格'), route + ' author');
+  const content = html.split('class="article-content"')[1]?.split('<section')[0] ?? '';
+  for (const [url, target] of [
+    ['mailto:cyc@edfm.org', 'workplace_email'],
+    ['/workplace-health/#contact', 'workplace_contact'],
+    ['/workplace-health/estimator/', 'workplace_estimator'],
+  ]) {
+    for (const [tag] of content.matchAll(/<a\b[^>]+>/g)) {
+      if (!tag.includes('href="'+url+'"')) continue;
+      assert.ok(tag.includes('data-site-target="'+target+'"'), route + ' inline ' + target);
+      if (target === 'workplace_email') emailCount++;
+    }
+  }
+}
+assert.ok(emailCount >= 7);
+assert.ok(!llms.includes('data-site-target='));
+for (const route of ['/faq/', '/blog/workplace-health-guide/', '/blog/four-plans-occupational-health-overview/']) {
+  for (const path of ['50','100','cost','nurse']) assert.ok(read(route).includes('href="/blog/workplace-health-'+path+'/"'), route + ' guide '+path);
+  assert.ok(read(route).includes('href="/workplace-health/estimator/"'), route + ' estimator');
+}
+for (const source of [
+  'https://www.edah.org.tw/Divisions/ED/1A', 'https://exdep.edah.org.tw/bmi/images/2021-09.pdf#page=19',
+  'https://chs.kcg.gov.tw/cp.aspx?n=6948A4D16D2E6118', 'tel:+88676622588',
+]) assert.ok(read('/weight-loss/').includes('href="' + source + '"'), source);
+console.log('Workplace navigation verified on ' + workplacePosts.length + ' articles and ' + emailCount + ' inline inquiry emails.');
+
+// Keep corporate requests separate from hospital appointment channels.
+const domain = 'https://www.drcyc.io';
+for (const route of ['/services/', '/workplace-health/', '/workplace-health/estimator/', '/speaking/',...workplacePosts]) {
+  const html=read(route);
+  const nodes=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap(m=>{const v=JSON.parse(m[1]);return v['@graph'] ?? [v]});
+  for (const n of nodes.filter(n=>['MedicalClinic','MedicalBusiness'].includes(n['@type']))) {
+    assert.ok(!JSON.stringify(n).includes('企業臨場健康服務'),route+' puts employer service in clinic');
+  }
+  const person=nodes.find(n=>n['@id']===domain+'/#person');
+  const point=person.contactPoint.find(n=>n['@id']===domain+'/workplace-health/#inquiry-contact');
+  assert.equal(point.email,'cyc@edfm.org');
+  assert.equal(point.url,domain+'/workplace-health/#contact');
+  assert.equal(point.telephone,undefined);
+  if (route==='/services/' || route==='/workplace-health/') {
+    const service=nodes.find(n=>n['@id']===domain+'/workplace-health/#service');
+    assert.equal(service['@type'],'Service');
+    assert.equal(service.provider['@id'],person['@id']);
+    assert.equal(service.availableChannel.serviceUrl,point.url);
+    assert.equal(service.availableChannel.servicePhone,undefined);
+  }
+}
+for (const [slug,topic] of [['four-plans-occupational-health-overview','plans'],['ergonomic-hazard-prevention-plan','ergonomics'],['workplace-violence-prevention-plan','violence']]) {
+  const html=read('/blog/'+slug+'/');
+  assert.ok(html.includes('/workplace-health/#contact-'+topic) && hub.includes('id="contact-'+topic+'"'),slug+' has a specific contact destination');
+}
+assert.ok(hub.includes('0800-068-580') && hub.includes('已有職護') && hub.includes('正式特約'));

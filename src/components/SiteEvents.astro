@@ -11,7 +11,7 @@
     document.addEventListener('click', (event) => {
       if (!event.isTrusted || !(event.target instanceof Element)) return;
       const anchor = event.target.closest('a');
-      const target = anchor && linkTarget(anchor.href, anchor.dataset?.siteTarget, page);
+      const target = anchor && linkTarget(anchor.href.startsWith('mailto:') ? anchor.href.split('?')[0] : anchor.href, anchor.dataset?.siteTarget, page);
       if (!target || sent.has(target)) return;
       sent.add(target);
       // No query/hash, full referrer, inputs, health results or persistent IDs.

@@ -12,7 +12,9 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 - Website: https://www.drcyc.io
 - 預約掛號: https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675
-- Email: cyc@edfm.org
+- 陳昱彰醫師企業洽詢信箱：cyc@edfm.org
+- [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約由符合規定的機構辦理。
+- [陳昱彰醫師健康講座邀約](https://www.drcyc.io/speaking/#invitation) 與企業特約、醫院門診掛號分開辦理。
 - Facebook: https://facebook.com/lazydr
 - Instagram: @lazydr.cyc
 - ORCID: 0009-0005-2506-1058
@@ -28,9 +30,11 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - [學術論文與研究](/publications/) — 完整作者順序、出版社揭露的作者貢獻、研究摘要、DOI 與 PubMed 紀錄
 - [主治項目](/conditions/) — 看診範圍(依病分類):三高(高血壓/糖尿病/高血脂高膽固醇/高尿酸痛風/代謝症候群)、甲狀腺亢進低下、胰島素阻抗、脂肪肝、PCOS/PMOS、肥胖減重(GLP-1+行為治療)、骨質疏鬆、肌少症、運動處方、失眠睡眠問題、成人疫苗施打、戒菸、健檢報告判讀、一般家庭醫學、企業臨場健康服務。家醫科是「不知道看哪科」時的健康第一站
 - [服務項目](/services/) — 企業臨場健康服務、減重門診、骨鬆門診、社區營造等
-- [高雄減重門診](/weight-loss/) — 義大減重中心與旗山週五夜診；整合飲食、運動、睡眠、壓力、行為科學與適當藥物選項
+- [高雄減重門診](/weight-loss/) — 燕巢義大醫院週五下午請選「內科減重」，依當週班表為準。旗山大政診所週五夜診請先電話確認。可查閱[院方醫師介紹](https://www.edah.org.tw/Divisions/ED/1A)與[陳醫師的行為改變專欄](https://exdep.edah.org.tw/bmi/images/2021-09.pdf#page=19)。
 - [骨質疏鬆門診](/osteoporosis/) — DXA 骨密度、骨折風險、次發原因、用藥與跌倒預防的整合評估
-- [企業臨場健康服務](/workplace-health/) — 依人數、危害作業與事業類別核對醫護配置，提供職場健康服務與合作洽詢
+- [企業臨場健康服務](/workplace-health/) — 高雄、屏東新設工廠、擴編企業與既有職護可洽陳昱彰醫師討論需求。正式特約與派任由符合規定的機構辦理。
+- [臨場健康服務需求試算器](/workplace-health/estimator/) — 50–299 人依事業類別、勞工及特別危害健康作業人數初估場次。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
+- [企業年度規劃清單（PDF）](/workplace-planning.pdf) — 整理場次、預算與改善追蹤
 - [高雄健檢報告解讀與血脂評估](/checkup-report/) — 陳昱彰醫師，週一、週二上午高階健檢解說由健診中心安排，週五上午家醫科門診追蹤異常值。
 - [義大健檢指南](/health-checkup/) — 義大醫院 ${PACKAGE_COUNT} 個參考健檢方案（公開標價核對日 ${PACKAGE_PRICE_LAST_CHECKED}；整份套餐內容前次核對日 ${PACKAGE_LAST_CHECKED}）；台灣公費篩檢、USPSTF 建議與自費套餐分開說明，實際價格、內容及供應情況請向健診中心確認
 - [旗山大政診所夜診](/qishan-clinic/) — 週五 18:00–21:00 夜診：減重、三高、家醫科
@@ -89,7 +93,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 const FOOTER = `## 核心服務
 
-1. **企業臨場健康服務** — 依《職業安全衛生法》提供勞工健康保護四大計畫、工作環境危害評估、員工健康管理
+1. **企業臨場健康服務** — 協助高雄、屏東企業評估工作危害、推動職場健康四大計畫與員工健康管理。四項書面計畫的適用條件不同。正式特約由符合規定的機構指派合格人員。
 2. **減重管理門診**（https://www.drcyc.io/weight-loss/）— 整合飲食、運動、壓力管理、睡眠調整與藥物治療（如口服 Contrave，或 GIP/GLP-1 雙受體促效劑猛健樂 Mounjaro），以行為科學方法輔助
 3. **骨質疏鬆門診**（https://www.drcyc.io/osteoporosis/）— 骨密度、骨折風險、次發原因、治療與跌倒預防策略
 4. **高階健康檢查** — 結合行為科學的個人化健檢解讀
@@ -145,7 +149,7 @@ A: 整合飲食調整、運動處方、壓力管理、改善睡眠與藥物治�
 A: 結合 COM-B 模型、動機式晤談等行為改變技術，幫助病患從能力（Capability）、機會（Opportunity）、動機（Motivation）三方面建立能長期維持的健康習慣。
 
 **Q: 企業臨場服務包含什麼？**
-A: 依據《職業安全衛生法》提供勞工健康保護四大計畫（人因危害、異常工作負荷、執行職務遭受不法侵害、母性保護）、工作環境危害評估、員工健康管理與追蹤。
+A: 協助企業辦理人因性危害、異常工作負荷與不法侵害預防及母性健康保護。四項書面計畫的適用條件不同，須依作業風險、人數與配置逐項確認。
 
 **Q: 如何聯絡陳醫師？**
 A: Facebook 粉專 @lazydr、Email cyc@edfm.org；看診可透過義大醫院線上掛號 https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675 ，或致電旗山大政診所 07-662-2588 預約週五夜診。

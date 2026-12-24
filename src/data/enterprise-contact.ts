@@ -1,0 +1,32 @@
+// One public identity for inquiries. The clinic and its booking phone are separate.
+const site = 'https://www.drcyc.io';
+const hub = site + '/workplace-health/';
+export const physicianEmail = 'cyc@edfm.org';
+export const employerContact = {
+  '@type': 'ContactPoint',
+  '@id': hub + '#inquiry-contact',
+  name: '陳昱彰醫師｜高雄、屏東企業臨場健康服務洽詢',
+  contactType: '企業臨場健康服務洽詢',
+  email: physicianEmail,
+  url: hub + '#contact',
+  areaServed: ['高雄市', '屏東縣'],
+};
+export const speakingContact = {
+  '@type': 'ContactPoint',
+  '@id': site + '/speaking/#invitation',
+  name: '陳昱彰醫師｜健康講座邀約',
+  contactType: '健康講座邀約',
+  email: physicianEmail,
+  url: site + '/speaking/#invitation',
+};
+export const workplaceService = {
+  '@type': 'Service',
+  '@id': hub + '#service',
+  name: '企業臨場健康服務需求評估',
+  serviceType: '勞工健康服務諮詢',
+  description: '陳昱彰醫師提供高雄、屏東企業臨場健康服務需求評估。已有職護可單獨洽詢醫師到場，正式特約及人員派任由符合規定的機構辦理。',
+  url: hub,
+  provider: { '@id': site + '/#person' },
+  areaServed: employerContact.areaServed,
+  availableChannel: { '@type': 'ServiceChannel', serviceUrl: employerContact.url },
+};

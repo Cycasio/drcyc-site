@@ -1,5 +1,24 @@
 // Shared with the browser bundle; kept inside the isolated Functions release.
 export const SITE_ORIGIN = 'https://www.drcyc.io';
+// Public routes only. Never accept client-supplied company attributes or mail text.
+const employerRoutes = {
+  '/blog/workplace-health-50/': 'wh_50',
+  '/blog/workplace-health-100/': 'wh_100',
+  '/blog/workplace-health-cost/': 'wh_cost',
+  '/blog/workplace-health-contract/': 'wh_contract',
+  '/blog/workplace-health-nurse/': 'wh_nurse',
+  '/blog/workplace-health-2027/': 'wh_2027',
+  '/blog/kaohsiung-pingtung-workplace-health/': 'wh_local',
+  '/blog/new-factory-health-service/': 'wh_factory',
+  '/blog/special-health-hazards/': 'wh_hazards',
+  '/blog/workplace-inspection-records/': 'wh_records',
+  '/blog/workplace-health-guide/': 'wh_guide',
+  '/blog/four-plans-occupational-health-overview/': 'wh_plans',
+  '/blog/maternity-protection-plan/': 'wh_maternity',
+  '/blog/overwork-prevention-plan/': 'wh_overwork',
+  '/blog/heat-hazard-prevention-outdoor-work/': 'wh_heat',
+} as const;
+const employerArticles = [...Object.values(employerRoutes), 'hearing', 'ergonomics', 'violence'];
 const pagePaths = [
   '/', '/services/', '/qishan-clinic/', '/health-checkup/',
   '/blog/mounjaro-weight-loss/', '/blog/thyroid-hyperthyroidism-hypothyroidism/',
@@ -9,25 +28,32 @@ const pagePaths = [
   '/weight-loss/', '/osteoporosis/', '/checkup-report/', '/speaking/', '/workplace-health/',
   '/blog/health-tools/tdee-calculator/', '/tools/dashboard/', '/tools/bmi/', '/tools/bmr/',
   '/tools/waist-ratio/', '/tools/ideal-weight/', '/tools/body-fat/', '/tools/weight-progress/',
-  '/tools/glp1-eligibility/',
+  '/tools/glp1-eligibility/', '/tools/', '/workplace-health/estimator/', ...Object.keys(employerRoutes), '/faq/',
 ] as const;
 export const pageIds = [
   'home', 'services', 'qishan', 'checkup', 'mounjaro', 'thyroid',
   'lpa_apob', 'ldl', 'hearing', 'ergonomics', 'violence',
   'weight_loss', 'osteoporosis', 'checkup_report', 'speaking', 'workplace',
   'tdee', 'dashboard', 'bmi', 'bmr', 'waist', 'ideal_weight', 'body_fat', 'progress', 'glp1_tool',
+  'tools', 'wh_estimate', ...Object.values(employerRoutes), 'faq',
 ] as const;
 export const sources = ['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'google', 'other', 'internal', 'direct_unknown'] as const;
 export const eventsByTarget = {
   edah_booking: 'booking_click', edah_phone: 'phone_click', qishan_phone: 'phone_click',
   checkup_phone: 'checkup_call_click', speaking_email: 'inquiry_click', speaking_social: 'inquiry_click',
+  workplace_estimator: 'estimator_link_click', workplace_contact: 'inquiry_link_click',
+  workplace_checklist: 'checklist_click',
   workplace_email: 'inquiry_click', workplace_social: 'inquiry_click', weight_clinic: 'clinic_link_click',
 } as const;
 type Target = keyof typeof eventsByTarget;
 const allowedPages: Partial<Record<Target, readonly string[]>> = {
   checkup_phone: ['checkup', 'checkup_report'],
   speaking_email: ['speaking'], speaking_social: ['speaking'],
-  workplace_email: ['workplace'], workplace_social: ['workplace'],
+  workplace_email: ['workplace','wh_estimate','wh_plans','wh_guide','wh_maternity','wh_overwork','hearing','ergonomics','violence'],
+  workplace_social: ['workplace','wh_estimate'],
+  workplace_checklist: ['workplace','wh_cost','wh_factory'],
+  workplace_estimator: ['workplace','services','tools','faq',...employerArticles],
+  workplace_contact: ['workplace','wh_estimate','faq',...employerArticles],
   weight_clinic: ['tdee', 'dashboard', 'bmi', 'bmr', 'waist', 'ideal_weight', 'body_fat', 'progress', 'glp1_tool'],
 };
 function allowed(target: Target, page: string) {
@@ -67,6 +93,15 @@ export function linkTarget(href: string, marker?: string, page?: string): Target
     switch (marker) {
       case 'checkup_phone':
         return href === 'tel:+88676150011' ? marker : undefined;
+      case 'workplace_estimator':
+        return href === SITE_ORIGIN + '/workplace-health/estimator/' ? marker : undefined;
+      case 'workplace_contact':
+        if (page!=='wh_estimate' && ['nurse','team','hazards','plans','ergonomics','violence']
+          .some(key=>href===SITE_ORIGIN+'/workplace-health/#contact-'+key)) return marker;
+        return href === SITE_ORIGIN + (page === 'wh_estimate'
+          ? '/workplace-health/estimator/#contact' : '/workplace-health/#contact') ? marker : undefined;
+      case 'workplace_checklist':
+        return href === SITE_ORIGIN + '/workplace-planning.pdf' ? marker : undefined;
       case 'speaking_email': case 'workplace_email':
         return href.split('?')[0] === 'mailto:cyc@edfm.org' ? marker : undefined;
       case 'speaking_social': case 'workplace_social':

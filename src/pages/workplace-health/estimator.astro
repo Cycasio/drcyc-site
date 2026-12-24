@@ -1,0 +1,192 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Inquiry from '../../components/WorkplaceInquiry.astro';
+import { reference, schedule } from '../../data/workplace';
+import '../../styles/workplace.css';
+const name = '臨場健康服務需求試算器';
+const description = '公司滿 50、100、200 人，醫師與職護多久要來一次？依勞工健康保護規則附表四試算年度場次，查詢免費輔導及須另行確認的情況。';
+---
+<Layout title={name + '｜醫師與職護一年幾次？｜陳昱彰醫師'} description={description}
+  jsonLd={{'@context':'https://schema.org','@type':'WebApplication',name,description,
+  url:'https://www.drcyc.io/workplace-health/estimator/',inLanguage:'zh-Hant-TW',
+  author:{'@id':'https://www.drcyc.io/#person'},applicationCategory:'BusinessApplication',operatingSystem:'Web',isAccessibleForFree:true}}>
+<main class="wh">
+  <section class="wrap band">
+    <a class="back" href="/workplace-health/">← 高雄、屏東企業臨場健康服務</a>
+    <h1>{name}</h1>
+    <p class="copy">輸入公司人數與作業情形，初步估算醫師和職護的到場頻率。試算在您的裝置上完成。若要洽詢，可將資料帶入下方表單，確認後再送出。</p>
+    <div class="split calc">
+      <form class="card" id="estimator" autocomplete="off">
+        <div class="pair">
+          <label>事業單位勞工總人數
+            <input id="workers" inputmode="numeric" type="text" pattern="[0-9]+" maxlength="8" required placeholder="例如 65" aria-describedby="scope"/>
+          </label>
+          <div>
+            <label>特別危害健康作業人數
+              <input id="exposed" inputmode="numeric" type="text" pattern="[0-9]+" maxlength="8" placeholder="沒有請填 0" required aria-describedby="scope"/>
+            </label>
+            <label class="unknown"><input type="checkbox" id="unknown"/>還不確定有幾人</label>
+          </div>
+        </div>
+        <p id="scope" class="hint">計算本單位直接僱用的勞工，同一人有多項特別危害健康作業只算一次。<a href="/blog/special-health-hazards/" target="_blank" rel="noopener">如何判斷？</a></p>
+        <div class="pair">
+          <label>事業類別
+            <select id="group"><option value="unknown">尚未確認</option>{schedule.map(item=><option value={item.group}>{item.label}</option>)}</select>
+          </label>
+          <label>工作場所
+            <select id="site" required><option value="">請選擇</option><option value="single">單一自主管理場所</option><option value="other">多據點、外勤或不確定</option></select>
+          </label>
+        </div>
+        <p class="hint">請對照<a href={reference.group} target="_blank" rel="noopener">事業分類附表一</a>，滿 100 人後會用到這項資料。</p>
+        <div class="pair">
+          <label>所在地（選填）<select id="region"><option value="">尚未填寫</option><option>高雄市</option><option>屏東縣</option><option>其他縣市</option></select></label>
+          <label>已有職護嗎？（選填）<select id="nurse"><option value="">尚未填寫</option><option>已有職護</option><option>尚未安排</option></select></label>
+        </div>
+        <p class="hint">這兩項可以帶入洽詢表，不影響試算結果。</p>
+        <div class="actions"><button class="action" type="submit">檢視試算結果 →</button><button type="reset" class="clear">清除重填</button></div>
+        <noscript>請開啟 JavaScript 使用試算，或直接檢視下方頻率表。</noscript>
+      </form>
+      <aside id="result" tabindex="-1" aria-live="polite" aria-atomic="true">
+        <div id="intro">
+          <p class="label">試算範例</p><h2>同樣是 65 人，安排有何不同？</h2>
+          <p>假設公司只有一個自主管理的工作場所。</p>
+          <button type="button" data-example="8"><span>8 人從事特別危害健康作業</span><span>試算 →</span></button>
+          <button type="button" data-example="0"><span>無特別危害健康作業</span><span>試算 →</span></button>
+          <p class="hint">範例只用來比較兩種情況，不會改動表單或帶入洽詢表。</p>
+        </div>
+        <div id="answer" hidden>
+          <p class="label" id="state"></p><h2 id="headline"></h2>
+          <div id="totals" hidden>
+            <div class="visits"><div>醫師<strong id="physician"></strong><span id="df"></span></div><div>護理人員<strong id="nursing"></strong><span id="nf"></span></div></div>
+            <p>以完整 12 個月估算，實際排程須配合服務起日與工作需求。</p>
+          </div>
+          <p id="detail"></p>
+          <a href={reference.free} id="free" hidden>查詢職安署免費輔導 ↗</a>
+          <div class="actions" id="compare" hidden><button class="action" type="button" id="swap"></button><button type="button" id="own">改用公司資料</button></div>
+          <a href="#workers" id="correct" hidden>返回修改人數</a>
+          <div class="actions" id="next"><a href="#contact" data-site-target="workplace_contact" id="transfer" class="action">將資料帶入洽詢表 ↓</a><a href="/blog/workplace-health-cost/">怎麼估預算？</a></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="wrap card" id="frequency">
+    <h2>公司滿 50 人，醫師和職護多久來一次？</h2>
+    <p>49 人以下，或 50–99 人且沒有特別危害健康作業，無強制配置醫護人員的要求，仍須辦理適用的健康保護事項。50–99 人中有 1–49 人從事特別危害健康作業時，原則上醫師每年 1 次、護理人員每月 1 次。</p>
+    <table>
+      <caption>100–299 人、特別危害健康作業未滿 50 人的一般安排</caption>
+      <thead><tr><th scope="col">事業類別</th><th scope="col">100–199 人</th><th scope="col">200–299 人</th></tr></thead>
+      <tbody>{schedule.map(row=><tr><th scope="row">{row.label}</th>{[row.small,row.large].map(([m,n])=><td>醫師每 {m} 個月 1 次<br/>職護每月 {n} 次</td>)}</tr>)}</tbody>
+    </table>
+    <p class="hint">特別危害健康作業達 50 人、總人數達 300 人或工作場所分散者，須另核對。依第 4 條第 2 項，經評估有心理或肌肉骨骼疾病預防需求時，部分場次得由相關人員提供，護理人員年度服務頻率仍須至少占一半。</p>
+    <p class="hint">適用資料截至 2026 年 12 月 15 日。依<a href={reference.law}>《勞工健康保護規則》第 3、4、13 條</a>、<a href={reference.table}>附表四 PDF</a>及<a href={reference.count}>職安署人數說明</a>初估，實際適用以主管機關認定為準。</p>
+  </section>
+  <Inquiry />
+</main>
+</Layout>
+<script>
+  import {estimate, type Workplace} from '../../data/workplace';
+  const byId = (id:string) => document.getElementById(id)!;
+  const field = (id:string) => byId(id) as HTMLInputElement | HTMLSelectElement;
+  const form = byId('estimator') as HTMLFormElement;
+  const unknown = byId('unknown') as HTMLInputElement;
+  const shared = ['workers','exposed','region','nurse'];
+  const imported = new Map<string,string>();
+  function sync() {
+    if (imported.size) {
+      for(const [key,value] of imported) {
+        if (field(key).value === value) field(key).value='';
+      }
+      imported.clear();
+      byId('context').textContent='';
+      delete byId('context').dataset.group;
+      delete byId('context').dataset.site;
+      byId('refresh').hidden=false;
+      byId('inquiry').dispatchEvent(new Event('input'));
+    }
+    field('exposed').disabled = unknown.checked;
+    byId('answer').hidden = true;
+    byId('intro').hidden = false;
+  }
+  form.addEventListener('input',sync);
+  form.addEventListener('change',sync);
+  form.addEventListener('reset',()=>setTimeout(sync, 0));
+  byId('inquiry').addEventListener('reset',()=>imported.clear());
+  let alternate=0;
+  function calculate(example?:number) {
+    const demo = example !== undefined;
+    const workers = demo ? '65' : field('workers').value;
+    const exposed = field('exposed').value;
+    const data = estimate({workers:Number(workers),exposed:demo ? example : unknown.checked?null:Number(exposed),
+      group:field('group').value as Workplace['group'],site:demo ? 'single' : field('site').value as Workplace['site']});
+    byId('intro').hidden = true;
+    byId('answer').hidden = false;
+    byId('compare').hidden=!demo;
+    if (demo) {
+      alternate = example ? 0 : 8;
+      byId('swap').textContent = alternate ? '比較有 8 人的情況' : '比較無特別危害的情況';
+    }
+    byId('correct').hidden=data.kind !== 'invalid';
+    byId('state').textContent = demo ? '範例 · 65 人中有 ' + example + ' 人從事特危作業' : data.kind === 'invalid' ? '人數有誤' : workers + ' 人 · ' + (data.kind === 'schedule' ? '年度初估 · 特危作業 ' + Number(exposed) + ' 人' : '初步判斷');
+    byId('headline').textContent = data.title;
+    byId('totals').hidden = data.kind !== 'schedule';
+    byId('free').hidden = data.kind !== 'support';
+    byId('next').hidden = demo || data.kind === 'invalid';
+    byId('detail').textContent = data.note;
+    if (data.kind === 'schedule') {
+      byId('physician').textContent = data.doctor + ' 次';
+      byId('nursing').textContent = data.nurse + ' 次';
+      byId('df').textContent = data.doctor === 1 ? '每年 1 次' : '每 ' + 12/data.doctor + ' 個月 1 次';
+      byId('nf').textContent = '每月 ' + data.nurse/12 + ' 次';
+    }
+    byId('result').focus({preventScroll:true});
+    if (matchMedia('(max-width:790px)').matches || byId('result').getBoundingClientRect().top < 86) byId('result').scrollIntoView({block:'start'});
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();calculate()});
+  document.querySelectorAll<HTMLButtonElement>('[data-example]').forEach(button=>button.addEventListener('click',()=>{
+    calculate(Number(button.dataset.example));
+  }));
+  byId('swap').addEventListener('click',()=>calculate(alternate));
+  byId('own').addEventListener('click',()=>{
+    byId('intro').hidden=false;byId('answer').hidden=true;
+    field('workers').focus();form.scrollIntoView({block:'start'});
+  });
+  byId('transfer').addEventListener('click',()=>{
+    byId('refresh').hidden=true;
+    for (const id of shared) {
+      field('ask-'+id).value=id==='exposed' && unknown.checked ? '' : field(id).value;
+      imported.set('ask-'+id,field('ask-'+id).value);
+    }
+    const select = (id:string) => (field(id) as HTMLSelectElement).selectedOptions[0].text;
+    byId('context').dataset.group = field('group').value;
+    byId('context').dataset.site = field('site').value;
+    byId('context').textContent = '事業類別為' + select('group') + '，工作場所為' + select('site') + '。';
+    byId('inquiry').dispatchEvent(new Event('input'));
+  });
+  sync();
+</script>
+<style>
+  .back {display:inline-block;margin-bottom:12px;font-size:.94rem}
+  .calc {margin-top:24px}
+  .calc .hint,#frequency .hint {margin-top:9px}
+  form .pair:not(:first-child) {margin-top:20px}
+  .wh .unknown {display:flex;align-items:center;gap:7px;margin-top:8px;font-size:.9rem}
+  .unknown input {width:18px;height:18px;accent-color:#006b60}
+  .clear {padding:10px;color:var(--sea);text-decoration:underline}
+  #result {border-radius:20px;background:#10384b;padding:clamp(22px,3vw,38px);color:white}
+  #result :is(p,a:not(.action)) {color:#deefee}
+  #result .label, #result strong {color:#9de6d3}
+  #intro button {display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border-bottom:1px solid #ffffff47;padding:19px 0}
+  #intro button span:last-child {color:#9de6d3;flex-shrink:0}
+  #intro button:hover {color:#9de6d3}
+  #result .action {background:#abead8;color:#073743}
+  .visits {display:grid;grid-template-columns:1fr 1fr;padding:20px 0;border-block:1px solid #ffffff40;margin:20px 0}
+  .visits strong {display:block;font-size:clamp(1.7rem,4vw,2.75rem);line-height:1.4}
+  .visits span {font-size:.93rem}
+  #own {padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+  #detail {margin-top:12px}
+  table {width:100%;text-align:left;margin:20px 0}
+  caption {font-weight:700;text-align:left;margin-bottom:8px}
+  th,td {padding:12px 6px;border-bottom:1px solid var(--line)}
+  thead {background:var(--soft)}
+  @media(max-width:550px){table{font-size:.85rem}th,td{padding:10px 3px}}
+</style>

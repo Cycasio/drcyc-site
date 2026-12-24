@@ -1,0 +1,130 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { handleInquiry } from '../functions/api/workplace-inquiry.ts';
+import { validateInquiry, topics, topicLinks } from '../functions/_shared/workplace-inquiry.ts';
+const origin = 'https://www.drcyc.io';
+const endpoint = origin + '/api/workplace-inquiry';
+const recipient = 'cyc@edfm.org';
+const fields = {
+  region:'高雄市',industry:'金屬加工',workers:'65',exposed:'8',nurse:'已有職護',start:'2027-03',
+  company:'範例公司',person:'職安部',reply:'test@example.org',topic:topics[0],group:'2',site:'single',doctor:'yes',
+};
+const payload = { fields, token:'sample' };
+const env = {
+  INQUIRY_ACCOUNT_ID: 'a'.repeat(32), INQUIRY_EMAIL_TOKEN:'mock', INQUIRY_TURNSTILE_SECRET:'mock',
+  INQUIRY_SITE_KEY:'example', INQUIRY_ENABLED:'true',
+};
+function post(data:unknown=payload, url=endpoint, from=origin, type='application/json') {
+  return new Request(url, { method:'POST', headers:{Origin:from,'Content-Type':type}, body:JSON.stringify(data) });
+}
+const verified = {success:true, action:'workplace', hostname:'www.drcyc.io'};
+const accepted = {success:true,result:{delivered:[recipient],queued:[],permanent_bounces:[],message_id:'sample'}};
+const blocked = async () => { throw new Error('no network in tests'); };
+test('inquiry accepts a reply option and only matching workforce data', () => {
+  for (const reply of ['test@example.org','07-1234567 分機 123','0912-345-678','+886 7 1234567 #12']) {
+    assert.equal(validateInquiry({...fields,reply,exposed:'',site:'',group:'',start:'',person:'',company:''}),null);
+  }
+  for (const extra of [{reply:''},{reply:'abc'},{reply:'a@b.c\nBcc:address@example.org'},{reply:'000'},{reply:'12345678'},{reply:'091234567'},
+    {workers:'0'},{workers:'20e9'},{exposed:'66'},{industry:'  '},{person:'<b>'},{company:'x'.repeat(61)},
+    {start:'2026-13'},{industry:'foo\nbar'},{group:'9'},{site:''},{doctor:'no'},{region:'bad'},
+    {topic:'bad'},{to:'someone@example.org'},{text:'freeform'},{exposed:null}]) {
+    assert.ok(validateInquiry({...fields,...extra}));
+  }
+});
+test('only configured production can request a challenge or post; site, token, body and size enforced before any external call',async()=>{
+  let calls=0;
+  const none=async()=>{calls++;return blocked()};
+  const status=async(req:Request, options=env)=>(await handleInquiry(req,options,none)).status;
+  assert.equal(await status(new Request(endpoint),{...env,INQUIRY_ENABLED:''}),503);
+  assert.equal(await status(post(),{...env,INQUIRY_EMAIL_TOKEN:''}),503);
+  assert.equal(await status(new Request(endpoint,{method:'PUT'})),405);
+  assert.equal(await status(post(payload,endpoint,'https://example.org')),403);
+  assert.equal(await status(post(payload,'https://preview.pages.dev/api/workplace-inquiry')),403);
+  assert.equal(await status(post(payload,endpoint+'?stray=yes')),403);
+  assert.equal(await status(post(payload,endpoint,origin,'text/plain')),415);
+  assert.equal(await status(post('x'.repeat(8400))),413);
+  for (const data of [null,{}, {...payload,token:''},{...payload,bcc:recipient},{...payload,fields:{...fields,workers:'0'}}]) {
+    assert.equal(await status(post(data)),400);
+  }
+  const config=await handleInquiry(new Request(endpoint),env,none);
+  assert.deepEqual(await config.json(),{sitekey:env.INQUIRY_SITE_KEY});
+  assert.equal(calls,0);
+});
+test('challenge verification fails closed for invalid hostname, action, token or network',async()=>{
+  for (const data of [{...verified,action:'login'},{...verified,hostname:'example.org'},{success:false}]) {
+    let count=0;
+    const r=await handleInquiry(post(),env,async()=>{count++;return Response.json(data)});
+    assert.equal(r.status,403);assert.equal(count,1);
+  }
+  assert.equal((await handleInquiry(post(),env,blocked)).status,503);
+});
+test('only the fixed inbox receives a constrained message; no personal data in reply or challenge',async()=>{
+  for(const reply of ['test@example.org','07-1234567']) {
+    const calls:{url:string,body:any}[]=[];
+    const res=await handleInquiry(post({...payload,fields:{...fields,reply}}),env,async(url,opts)=>{
+      calls.push({url,body:JSON.parse(String(opts.body))});
+      return Response.json(calls.length===1?verified:accepted);
+    });
+    assert.equal(calls.length,2);
+    assert.equal(calls[0].url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    assert.deepEqual(Object.keys(calls[0].body).sort(),['response','secret']);
+    assert.equal(calls[1].url,'https://api.cloudflare.com/client/v4/accounts/'+env.INQUIRY_ACCOUNT_ID+'/email/sending/send');
+    const mail=calls[1].body;
+    assert.equal(mail.to,recipient); assert.equal(mail.from,'workplace@drcyc.io');
+    assert.equal(mail.reply_to,reply.includes('@')?reply:undefined);
+    for(const word of [reply,'65 人','8 人','第二類','單一','已有職護','範例公司','陳昱彰醫師','金屬加工']) assert.ok(mail.text.includes(word),word);
+    assert.equal(res.status,200); assert.deepEqual(await res.json(),{status:'delivered'});
+    assert.match(res.headers.get('Cache-Control')!,/no-store/);
+  }
+});
+test('queued mail, bounce, provider rejection and unknown receipt stay distinct; never auto-retry',async()=>{
+  for(const [response,code,status] of [
+    [Response.json({...accepted,result:{...accepted.result,delivered:[],queued:[recipient]}}),202,'queued'],
+    [Response.json({...accepted,result:{...accepted.result,delivered:[],permanent_bounces:[recipient]}}),502,'rejected'],
+    [Response.json({success:false},{status:400}),502,'rejected'],
+    [new Response('<html>ok</html>'),504,'unknown'],
+    [new Response(null,{status:408}),504,'unknown'],
+    [Response.json({...accepted,result:{...accepted.result,queued:[recipient]}}),504,'unknown'],
+    [Response.json({success:true,result:{message_id:'empty'}}),504,'unknown'],
+    [null,504,'unknown'],
+  ] as const) {
+    let calls=0;
+    const res=await handleInquiry(post(),env,async()=>{
+      if(++calls===1) return Response.json(verified);
+      return response ?? blocked();
+    });
+    assert.equal(calls,2);assert.equal(res.status,code);assert.deepEqual(await res.json(),{status});
+  }
+});
+
+test('provider suppression, contradictory receipts, and invalid service credentials never report delivery', async()=>{
+  const check = async(verdict:object, receipt:object, code:number, status:string, attempts:number)=>{
+    let calls=0;
+    const response=await handleInquiry(post(),env,async()=>Response.json(++calls===1 ? verdict : receipt));
+    assert.equal(response.status,code);
+    assert.deepEqual(await response.json(),{status});
+    assert.equal(calls,attempts);
+  };
+  for (const kind of ['invalid-input-secret','missing-input-secret','internal-error','bad-request']) {
+    await check({success:false,'error-codes':[kind]},accepted,503,'unavailable',1);
+  }
+  await check({success:false,'error-codes':['timeout-or-duplicate']},accepted,403,'forbidden',1);
+  const suppressed={...accepted.result,suppressed_recipients:[recipient]};
+  await check(verified,{success:true,result:{...suppressed,delivered:[]}},502,'rejected',2);
+  for (const extra of [suppressed,{permanent_bounces:[recipient]},{permanent_bounces:['unknown']},{suppressed_recipients:'bad'},{message_id:' '}]) {
+    await check(verified,{success:true,result:{...accepted.result,...extra}},504,'unknown',2);
+  }
+});
+
+test('a physician-only inquiry has consistent nurse information',async()=>{
+  const f={...fields,topic:topicLinks.nurse,nurse:''};
+  assert.equal(validateInquiry({...f,nurse:'尚未安排'})?.key,'nurse');
+  let text='';
+  const res=await handleInquiry(post({...payload,fields:f}),env,async(url,options)=>{
+    if(url.includes('siteverify')) return Response.json(verified);
+    text=JSON.parse(String(options.body)).text;
+    return Response.json(accepted);
+  });
+  assert.equal(res.status,200);
+  assert.match(text,/職護配置　已有職護/);
+});

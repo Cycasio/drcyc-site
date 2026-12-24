@@ -12,6 +12,7 @@ const serviceSchema = {
   name: '企業衛教講座 / 健康演講',
   serviceType: 'HealthEducationLecture',
   url: pageUrl,
+  availableChannel: { '@type':'ServiceChannel', serviceUrl: pageUrl+'#invitation' },
   provider: { '@id': `${SITE}/#person` },
   areaServed: CONTACT.areaServed.map((a) => ({ '@type': 'Place', name: a })),
   audience: [
@@ -207,8 +208,8 @@ const description =
     </section>
 
     <!-- CTA -->
-    <section class="rounded-2xl bg-linear-to-br/srgb from-blue-950 to-teal-700 text-white p-10 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">想邀請陳醫師到貴單位演講？</h2>
+    <section id="invitation" class="scroll-mt-28 rounded-2xl bg-linear-to-br/srgb from-blue-950 to-teal-700 text-white p-6 sm:p-10 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">陳昱彰醫師｜健康講座邀約</h2>
       <p class="text-white/80 mb-6 max-w-2xl mx-auto leading-relaxed chinese-line-height">
         來信請提供<strong>貴單位名稱 / 預定時段 / 主題方向 / 聽眾人數 / 地點或線上</strong>。我會在 1–2 個工作天內回覆可行時段與報價。
       </p>
@@ -229,7 +230,8 @@ const description =
           Facebook @lazydr
         </a>
       </div>
-      <p class="text-xs text-white/60 mt-6">服務範圍:{CONTACT.areaServed.join('・')}</p>
+      <p class="mt-6 text-sm text-white">若要安排醫師到廠訪視，請填寫<a class="text-white underline underline-offset-4" href="/workplace-health/#contact">企業臨場服務洽詢表</a>。</p>
+      <p class="text-xs text-white/80 mt-6">講座地區　{CONTACT.areaServed.join('・')}</p>
     </section>
   </main>
 </Layout>

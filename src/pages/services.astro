@@ -1,10 +1,11 @@
 ---
+import { workplaceService } from '../data/enterprise-contact';
 import Layout from '../layouts/Layout.astro';
 import { EDAH, DAZHENG, EDAH_TRAFFIC_URL } from '../data/clinic';
 import { PACKAGE_COUNT } from '../data/checkup';
 ---
 
-<Layout title="服務項目｜陳昱彰醫師" description="義大醫院家醫科陳昱彰醫師提供的六大服務：藥物減重門診（含 GLP-1）、骨質疏鬆評估、企業臨場健康服務與職安四大計畫、高階健檢報告解說、運動處方、社區健康營造。結合行為科學與實證醫學，量身規劃。">
+<Layout jsonLd={workplaceService} title="服務項目｜陳昱彰醫師" description="義大醫院家醫科陳昱彰醫師提供的六大服務：藥物減重門診（含 GLP-1）、骨質疏鬆評估、企業臨場健康服務與職安四大計畫、高階健檢報告解說、運動處方、社區健康營造。結合行為科學與實證醫學，量身規劃。">
   <main class="min-h-screen">
     <!-- Hero Section -->
     <section class="relative bg-surface-container-low pt-24 pb-16 overflow-hidden">
@@ -41,7 +42,7 @@ import { PACKAGE_COUNT } from '../data/checkup';
             </div>
             <h2 class="text-3xl font-bold text-primary mb-4 font-headline">企業臨場健康服務</h2>
             <p class="text-on-surface-variant text-lg leading-relaxed mb-8 max-w-2xl chinese-line-height">
-              依據《職業安全衛生法》，為企業提供專業的臨場健康服務。包含勞工健康保護四大計畫（人因性危害預防、異常工作負荷促發疾病預防、職場不法侵害預防、母性健康保護），協助企業法規遵循、降低職災風險、提升員工健康。
+              高雄、屏東新設公司、擴廠或已有職護的企業，可先依勞工人數與作業情形<a href="/workplace-health/estimator/" class="font-bold text-secondary underline" data-site-target="workplace_estimator">試算醫師和職護到場次數</a>，再向陳昱彰醫師<a class="font-bold text-secondary underline" href="/workplace-health/#contact">洽詢到場安排與費用</a>。正式特約由符合規定的機構辦理。
             </p>
             <div class="flex flex-wrap gap-4 mb-8">
               <span class="px-3 py-1 bg-surface-container-high rounded text-sm text-on-surface-variant">四大計畫</span>
@@ -253,12 +254,6 @@ import { PACKAGE_COUNT } from '../data/checkup';
       "@type": "OfferCatalog",
       "name": "醫療服務項目",
       "itemListElement": [
-        {
-          "@type": "MedicalProcedure",
-          "name": "企業臨場健康服務",
-          "url": "https://www.drcyc.io/workplace-health/",
-          "description": "依據職業安全衛生法提供臨場健康服務，包含勞工健康保護四大計畫。"
-        },
         {
           "@type": "MedicalProcedure",
           "name": "高階健康檢查",

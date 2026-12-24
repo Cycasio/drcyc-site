@@ -1,249 +1,144 @@
 ---
+import { workplaceService } from '../data/enterprise-contact';
 import Layout from '../layouts/Layout.astro';
-
-const services = [
-  { icon: '👨‍⚕️', title: '醫師臨場服務', desc: '依企業適用法規、規模與風險安排服務，提供勞工健康諮詢、職業病預防指導、工作適性評估與健康管理建議。' },
-  { icon: '📋', title: '勞工健檢規劃', desc: '協助企業規劃一般健檢與特殊健檢項目，健檢結果判讀、異常追蹤與分級管理。' },
-  { icon: '⚠️', title: '職場危害評估', desc: '現場作業環境巡視，辨識物理、化學、人因性危害因子，提供改善建議與風險控管方案。' },
-  { icon: '🛡️', title: '職業傷病預防', desc: '肌肉骨骼疾病、過勞預防、異常工作負荷管理，協助企業建立預防機制。' },
-  { icon: '🧠', title: '職場心理健康', desc: '壓力管理、員工協助方案(EAP)諮詢、職場霸凌預防與心理健康促進。' },
-  { icon: '📊', title: '健康管理流程', desc: '協助整理健檢異常追蹤、衛教與後續評估項目；資料管理工具依企業既有系統與需求討論。' },
-];
-
-const articles = [
-  {
-    href: '/blog/four-plans-occupational-health-overview/',
-    tag: '法規總覽',
-    title: '職安法四大計畫是什麼？哪些企業要做、勞動部查什麼',
-    desc: '一文搞懂四大計畫法源、適用門檻、稽查重點，以及為什麼套範本不算數。',
-  },
-  {
-    href: '/blog/overwork-prevention-plan/',
-    tag: '過勞預防',
-    title: '異常工作負荷促發疾病預防計畫：從評估到執行',
-    desc: '月加班幾小時算高風險？計畫書要寫什麼？稽查員最常抓的五個缺失。',
-  },
-  {
-    href: '/blog/ergonomic-hazard-prevention-plan/',
-    tag: '人因危害',
-    title: '人因性危害預防計畫：辦公室與工廠各怎麼做',
-    desc: '從 REBA/RULA 風險評估到工程改善，兩種職場的實作差異一次說清楚。',
-  },
-  {
-    href: '/blog/workplace-violence-prevention-plan/',
-    tag: '不法侵害',
-    title: '職場不法侵害預防計畫：HR 最常問的問題',
-    desc: '客戶辱罵算嗎？主管霸凌怎麼處理？事件後的心理支持流程。',
-  },
-  {
-    href: '/blog/maternity-protection-plan/',
-    tag: '母性保護',
-    title: '母性保護計畫：從危害評估到工作調整的完整流程',
-    desc: '妊娠中與分娩後未滿一年的法定保護、危害評估與工作調整；並釐清人工生殖療程的不同法律定位。',
-  },
-  {
-    href: '/blog/hearing-conservation-program/',
-    tag: '聽力保護',
-    title: '聽力保護計畫：噪音作業場所一次搞懂',
-    desc: '85 dB 門檻、NRR 值計算、特殊健檢頻率、分級管理，製造業必讀。',
-  },
-];
+import Inquiry from '../components/WorkplaceInquiry.astro';
+import { reference } from '../data/workplace';
+import '../styles/workplace.css';
 
 const faqs = [
-  { q: '什麼是臨場健康服務？企業為什麼需要？', a: '依據《勞工健康保護規則》，企業須依勞工人數、特別危害健康作業與事業類別核對醫護配置。服務可包含健康諮詢、職業病預防與工作適性評估；實際方式及頻率應依最新條文與附表判定。' },
-  { q: '服務範圍涵蓋哪些地區？', a: '主要服務高雄市、屏東縣企業，包括但不限於楠梓加工區、屏東工業區、臨海工業區等。其他地區歡迎來信洽詢。' },
-  { q: '臨場服務的頻率和費用？', a: '法定配置與頻率應依《勞工健康保護規則》最新條文及附表，綜合人數、危害作業與事業類別判定。費用則依服務內容與實際頻率議定，歡迎來信洽詢。' },
-  { q: '可以協助處理職業傷病認定嗎？', a: '可先協助整理工作史、暴露資料與健康狀況，進行工作與健康相關性的初步評估，並提供復工與工作調整建議。若涉及正式職業病診斷、因果關係認定或特定證明文件，會依個案需求轉介職業醫學科專科醫師或職業傷病診治專責醫療機構。' },
-  { q: '如何開始合作？', a: '請來信 cyc@edfm.org 或透過 Facebook 粉專聯絡，將安排初步需求訪談，了解貴公司規模、產業類型與現有健康管理現況後，提供客製化服務方案。' },
+ ['公司剛滿 50 人，一定要請醫師和職護嗎？','先看實際作業。50–99 人且沒有特別危害健康作業，無強制配置醫護人員的要求，仍有健康管理責任。若有 1–49 人從事這類作業，一般安排為醫師每年 1 次、職護每月 1 次。特別危害健康作業達 50 人另有專科醫師等要求。'],
+ ['公司滿 100 人，先查什麼？','先核對事業類別與特別危害健康作業人數。若有 100–299 名勞工，從事特別危害健康作業者未滿 50 人，一般可對照附表四查醫師與護理人員的臨場頻率。多據點或管理方式不同時，先釐清人數如何計算。'],
+ ['高雄、屏東的企業都能洽詢嗎？','主要洽詢地區為高雄市與屏東縣。請說明實際工作場所、交通與輪班情形，服務範圍、檔期和人員由承辦機構確認。'],
+ ['公司還沒有職護，能一起洽詢嗎？','可以一起提出醫師和職護的需求。陳昱彰醫師可先協助釐清需要的服務，能否同時安排醫師和護理人員、各自的場次與費用，須由承辦機構確認。'],
+ ['屏東新設工廠滿 50 人，可以先找誰評估？','請先核對廠內實際作業及暴露人數。僱用 50 至 99 人且無人從事特別危害健康作業的企業，可向職災預防及重建中心洽詢免費臨場健康輔導，電話 0800-068-580。需要醫師評估或協助規劃訪視，可在本頁洽詢陳昱彰醫師。'],
+ ['公司已有職護，可以只詢問醫師安排嗎？','可以。請先確認職護資格、現有服務方式與場次，再討論醫師訪視、健檢異常追蹤與工作調整如何分工。正式特約由符合規定的機構辦理。'],
+ ['臨場健康服務一年多少錢？','先分別估算醫師及護理人員的場次，再請機構列出每場時間、單價、交通、紀錄及額外服務費。補助須另行申請，實際費用依正式報價確認。'],
+ ['可以協助處理職業傷病認定嗎？','可先整理工作史、暴露資料與健康狀況，討論復工與工作調整。涉及正式職業病診斷、因果關係認定或特定證明時，轉介職業醫學科專科醫師或職業傷病診治專責醫療機構。'],
+];
+const paths = [
+ ['新公司或新設工廠','第一次辦理要準備什麼？','new-factory-health-service'],
+ ['員工剛滿 50 人','哪些公司需要醫師和職護？','workplace-health-50'],
+ ['員工滿 100 人','各類事業一年需要幾場？','workplace-health-100'],
+ ['公司已有職護','怎麼安排醫師到場？','workplace-health-nurse'],
+ ['準備編列年度預算','如何估算場次與費用？','workplace-health-cost'],
+];
+const topics = [
+ ['人數與作業',[
+ ['workplace-health-50','剛滿 50 人的判斷方式'],['workplace-health-100','100 人、200 人的服務頻率'],['special-health-hazards','哪些是特別危害健康作業？'],['new-factory-health-service','新廠第一次訪視準備'],['workplace-inspection-records','勞動檢查前的文件整理']]],
+ ['找團隊與續約',[
+ ['kaohsiung-pingtung-workplace-health','高雄、屏東怎麼找臨場服務？'],['workplace-health-nurse','已有職護的醫師安排'],['workplace-health-cost','報價、預算與補助'],['workplace-health-contract','特約機構資格與合約'],['workplace-health-2027','2027 年新制與跨年度合約']]],
+ ['現場健康管理',[
+ ['workplace-health-guide','臨場健康服務入門'],['four-plans-occupational-health-overview','職安四大計畫總覽'],['hearing-conservation-program','聽力保護'],['overwork-prevention-plan','異常工作負荷'],['ergonomic-hazard-prevention-plan','人因性危害'],['workplace-violence-prevention-plan','職場不法侵害'],['maternity-protection-plan','母性健康保護']]],
+] as const;
+const description='高雄、屏東公司滿 50 人、100 人，如何安排醫師和職護？免費試算臨場服務頻率、下載年度清單，向具勞工健康服務醫師資格的陳昱彰醫師洽詢企業合作與費用。';
+const schema = [
+ workplaceService,
+ {'@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
 ];
 ---
-
-<Layout
-  title="企業臨場健康服務｜職業醫學｜陳昱彰醫師"
-  description="高雄屏東企業臨場健康服務。陳昱彰醫師為家庭醫學科專科醫師、職業醫學科訓練醫師，具勞工健康服務醫師資格；提供健檢管理、危害評估與職業傷病預防。"
->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "企業臨場健康服務",
-    "provider": { "@id": "https://www.drcyc.io/#person" },
-    "areaServed": ["高雄市", "屏東縣"],
-    "description": "依據勞工健康保護規則，提供企業臨場健康服務，包含醫師臨場諮詢、勞工健檢規劃、職場危害評估、職業傷病預防等。",
-    "url": "https://www.drcyc.io/workplace-health/"
-  })} />
-
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(f => ({
-      "@type": "Question",
-      "name": f.q,
-      "acceptedAnswer": { "@type": "Answer", "text": f.a }
-    }))
-  })} />
-
-  <main>
-  <!-- Hero -->
-  <section class="page-hero">
-    <div class="container">
-      <p class="hero-badge">Workplace Health Services</p>
-      <h1>企業臨場健康服務</h1>
-      <p class="hero-subtitle">家庭醫學科專科醫師・職業醫學科訓練醫師<br/>具勞工健康服務醫師資格・高雄與屏東地區</p>
-      <a href="#contact" class="btn btn-primary">洽詢合作</a>
+<Layout title="高雄、屏東企業臨場健康服務｜醫師、職護與費用｜陳昱彰醫師" description={description} jsonLd={schema}>
+<main class="wh">
+  <section class="hero">
+    <div class="wrap band intro">
+      <div>
+        <p class="label">高雄市　／　屏東縣</p>
+        <h1>企業臨場健康服務</h1>
+        <h2>公司滿 50 人或 100 人，怎麼安排醫師和職護？</h2>
+        <p class="copy">公司已有職護，可以單獨洽詢醫師到場。若是第一次安排臨場服務，陳昱彰醫師可依公司人數和作業內容，協助釐清醫師與職護各需要到場幾次。</p>
+        <div class="actions">
+          <a class="action" href="#contact" data-site-target="workplace_contact">洽詢陳醫師到場及費用 <span aria-hidden="true">→</span></a>
+          <a class="action outline" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算臨場服務次數</a>
+        </div>
+        <div class="byline"><img src="/images/portrait.jpg" alt="" width="60" height="60"/><div><a href="/about/">陳昱彰醫師</a> · 具勞工健康服務醫師資格<small>家庭醫學科專科醫師、職業醫學科訓練醫師</small></div></div>
+      </div>
+      <aside>
+        <h2>你想先了解哪一項？</h2>
+        {paths.map(([title,note,slug],i)=><a href={'/blog/'+slug+'/'}>
+          <span class="num">0{i+1}</span><span>{title}<small>{note}</small></span><span aria-hidden="true">→</span>
+        </a>)}
+      </aside>
     </div>
   </section>
 
-  <!-- Why -->
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">為什麼選擇我們？</h2>
-      <div class="about-content">
-        <p>
-          陳昱彰醫師為<strong>家庭醫學科專科醫師</strong>，現正接受<strong>職業醫學科專科訓練</strong>，並具勞工健康服務醫師資格；尚未取得職業醫學科專科醫師資格。
-          結合<strong>行為科學</strong>，與企業窗口討論工作環境、員工需求及可執行的健康管理方式。
-        </p>
-        <p>
-          可協助整理健檢異常追蹤、衛教與後續評估項目。資料管理方式依企業既有系統、服務範圍與個人資料保護要求確認。
-        </p>
+  <section class="wrap band" id="cooperation-process">
+    <h2>臨場服務怎麼安排？</h2>
+    <div class="three arrangements">
+      <div>
+        <h3>公司已有職護</h3>
+        <p>先確認職護是公司聘僱或由機構派任，再核對資格和目前的服務紀錄。可單獨洽詢醫師到場，討論健檢異常追蹤、工作調整和訪視分工。</p>
+        <a href="#contact-nurse" data-site-target="workplace_contact">洽詢醫師到場時間</a>
+      </div>
+      <div>
+        <h3>醫師和職護都還沒安排</h3>
+        <p>請提供工作地點、員工人數和主要作業。可一併提出醫師及職護的需求，再由承辦機構確認能否安排、各自的場次、交通費及報價。</p>
+        <a href="#contact-team" data-site-target="workplace_contact">洽詢醫師與職護的安排</a>
+      </div>
+      <div>
+        <h3>新設工廠或剛擴編</h3>
+        <p>先釐清現有人數、預計到職月份與工作內容。若不確定哪些作業屬於特別危害健康作業，可以先說明製程，不必自行猜測人數。</p>
+        <a href="#contact-hazards" data-site-target="workplace_contact">洽詢作業風險及人數認定</a>
       </div>
     </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">服務項目</h2>
-      <div class="grid">
-        {services.map(s => (
-          <div class="card">
-            <span class="card-icon">{s.icon}</span>
-            <h3>{s.title}</h3>
-            <p>{s.desc}</p>
-          </div>
-        ))}
-      </div>
+    <p class="hint">陳昱彰醫師提供需求評估。正式特約由企業委託<a href={reference.institution}>符合規定的機構</a>辦理，並由機構指派合格人員。填表洽詢不代表已簽約或排定訪視。</p>
+    <div class="factory" id="factory">
+      <h3>屏東新廠剛滿 50 人，一定要簽約嗎？</h3>
+      <p>假設工廠直接僱用 50 人，只有一個工作場所。若無人從事特別危害健康作業，依一般規定無須配置醫護人員，仍須辦理適用的健康保護措施。可洽<a href={reference.free}>職災預防及重建中心免費臨場健康輔導</a>，電話 <a href="tel:0800068580">0800-068-580</a>。</p>
+      <p>若其中 8 人從事特別危害健康作業，依<a href={reference.table}>附表四</a>，原則上醫師每年到場 1 次，職護每月 1 次。若從事這類作業的人數達 50 人，須另查附表二、三的配置規定。</p>
+      <p><a href="/blog/new-factory-health-service/">第一次到廠訪視前要準備什麼？</a>　<a href="/blog/workplace-health-100/">員工滿 100 人後怎麼算？</a></p>
+    </div>
+    <div class="download"><div><h3>企業臨場健康服務年度規劃清單</h3><p>把人數、年度場次、預算和追蹤事項整理在一張 A4，方便跟主管討論。</p></div>
+      <a class="action outline" data-site-target="workplace_checklist" href="/workplace-planning.pdf" download>下載清單 PDF ↓</a>
     </div>
   </section>
 
-  <section id="cooperation-process" class="section" aria-labelledby="cooperation-title">
-    <div class="container">
-      <h2 id="cooperation-title" class="section-title">企業合作怎麼開始？</h2>
-      <ol class="grid">
-        <li class="card"><h3>1. 確認需求</h3><p>先了解產業、員工人數、主要作業型態與需要處理的健康問題，確認服務範圍及合作窗口。</p></li>
-        <li class="card"><h3>2. 盤點現況</h3><p>依約定範圍檢視現有健康管理流程、作業風險與彙整資料，釐清優先事項。初次洽詢不需寄送員工姓名或完整健檢報告。</p></li>
-        <li class="card"><h3>3. 安排服務</h3><p>討論臨場健康諮詢、健檢異常追蹤、工作調整建議或健康講座；需要其他專業協助時，說明轉介與協作方式。</p></li>
-        <li class="card"><h3>4. 整理後續事項</h3><p>將討論結果整理成改善與追蹤項目，確認企業窗口、後續安排及需要再評估的問題。</p></li>
-      </ol>
-      <div class="about-content" style="margin-top:2rem">
-        <h3>可依需求討論的交付內容</h3>
-        <p>服務重點紀錄、改善事項與追蹤清單、衛教講義，以及需要進一步就醫時的轉介建議。實際內容依合作範圍確認。</p>
-        <p>想先了解健康教育的主題與經驗，可參考<a href="/speaking/#public-records">公開演講紀錄與講座邀約</a>。</p>
-        <a href="#contact" class="btn btn-primary">提供需求，洽詢合作</a>
-      </div>
+  <section class="tint" id="guides">
+    <div class="wrap band">
+      <p class="label">給人資、職安人員和企業主</p><h2>企業臨場服務指南</h2>
+      <div class="three guides">{topics.map(([title,items])=><div><h3>{title}</h3>
+        {items.map(([slug,name])=><a href={'/blog/'+slug+'/'}>{name} <span aria-hidden="true">↗</span></a>)}
+      </div>)}</div>
     </div>
   </section>
-
-  <!-- Articles -->
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">職業醫學衛教文章</h2>
-      <p style="text-align:center;color:var(--text-light);margin-top:-2rem;margin-bottom:2.5rem;font-size:1rem;">
-        四大計畫、聽力保護的完整說明——給 HR、安衛人員、工廠主管
-      </p>
-      <div class="articles-grid">
-        {articles.map(a => (
-          <a href={a.href} class="article-card">
-            <span class="article-tag">{a.tag}</span>
-            <h3>{a.title}</h3>
-            <p>{a.desc}</p>
-            <span class="article-read">閱讀全文 →</span>
-          </a>
-        ))}
-      </div>
+  <section class="wrap band split">
+    <div>
+      <p class="label">在地服務與資格</p><h2>高雄、屏東的企業如何洽詢？</h2>
+      <p>例如高雄楠梓、仁武、燕巢、前鎮或屏東市、內埔的企業，請提供實際廠區或辦公地點。若有早晚班，可一併說明希望訪視的時段。</p>
+      <p>陳昱彰醫師為義大醫院家庭醫學科主治醫師，具勞工健康服務醫師資格，現為職業醫學科訓練醫師，尚未取得該科專科醫師資格。依法須由職業醫學科專科醫師服務時，請由機構另行安排。</p>
+      <p><a href={reference.services}>職安署特約服務資源</a>　<a href="https://edhg.edah.org.tw/Divisions/ED/1C">義大醫院職業醫學科</a></p>
+      <p class="hint">可先向陳醫師討論需求。若希望由陳醫師到場，請在洽詢時註明，再由承辦機構確認人員與檔期。另可參考<a href="/speaking/#public-records">公開演講紀錄</a>。</p>
+    </div>
+    <div><h2>企業常見問題</h2>
+      {faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}
+      <p class="hint"><a href={reference.law}>勞工健康保護規則</a> · <a href={reference.table}>附表四</a> · <a href={reference.institution}>特約注意事項</a></p>
     </div>
   </section>
-
-  <!-- FAQ -->
-  <section class="section section-alt">
-    <div class="container">
-      <h2 class="section-title">常見問題</h2>
-      <div class="faq-list">
-        {faqs.map(f => (
-          <details class="faq-item">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="section section-alt">
-    <div class="container" style="text-align:center;">
-      <h2 class="section-title">聯絡洽詢</h2>
-      <p style="font-size:1.1rem;color:var(--text-light);margin-bottom:1.5rem;">
-        歡迎企業來信洽詢臨場健康服務方案
-      </p>
-      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-        <!--email_off--><a href="mailto:cyc@edfm.org" data-site-target="workplace_email" class="btn btn-primary">📧 cyc@edfm.org</a><!--/email_off-->
-        <a href="https://www.facebook.com/lazydr" data-site-target="workplace_social" target="_blank" rel="noopener" class="btn btn-outline">Facebook 粉專</a>
-      </div>
-    </div>
-  </section>
-  </main>
-
+  <div class="tint"><Inquiry /></div>
+</main>
 </Layout>
-
 <style>
-  main { --primary:#2f7470;--primary-dark:#245c59;--text:#142747;--text-light:#475569;--bg-light:#eef4f4;--border:#d5dfe5;--radius:12px;color:var(--text);line-height:1.8; }
-  .container { width:min(1120px,calc(100% - 3rem));max-width:1120px;margin-inline:auto; }
-  section[id] { scroll-margin-top:6rem; }
-  .page-hero { padding:5rem 0 4rem;background:linear-gradient(135deg,#f0f5ff 0%,#e8f0fe 100%);text-align:center; }
-  .page-hero h1 { font-size:2.5rem;font-weight:800;margin-bottom:1rem; }
-  .hero-badge { display:inline-block;background:var(--primary);color:white;padding:0.35rem 1rem;border-radius:99px;font-size:0.85rem;font-weight:600;margin-bottom:1.5rem; }
-  .hero-subtitle { font-size:1.15rem;color:var(--text-light);margin-bottom:2rem; }
-
-  .btn { display:inline-block;padding:0.75rem 1.75rem;border-radius:8px;font-weight:600;font-size:0.95rem;transition:all 0.2s; }
-  .btn:hover { text-decoration:none; }
-  .btn-primary { background:var(--primary);color:white; }
-  .btn-primary:hover { background:var(--primary-dark); }
-  .btn-outline { border:2px solid var(--primary);color:var(--primary); }
-  .btn-outline:hover { background:var(--primary);color:white; }
-
-  .section { padding:5rem 0; }
-  .section-alt { background:var(--bg-light); }
-  .section-title { font-size:2rem;font-weight:700;text-align:center;margin-bottom:3rem; }
-
-  .about-content { max-width:700px;margin:0 auto;font-size:1.1rem;color:var(--text-light); }
-  .about-content p { margin-bottom:1rem; }
-  .about-content strong { color:var(--text); }
-
-  .grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.5rem;list-style:none;padding:0; }
-  .card { background:white;padding:2rem;border-radius:var(--radius);border:1px solid var(--border);transition:box-shadow 0.2s; }
-  .card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.08); }
-  .card-icon { font-size:2rem;display:block;margin-bottom:0.75rem; }
-  .card h3 { font-size:1.1rem;margin-bottom:0.5rem; }
-  .card p { color:var(--text-light);font-size:0.95rem; }
-
-  .faq-list { max-width:700px;margin:0 auto; }
-  .faq-item { border:1px solid var(--border);border-radius:var(--radius);margin-bottom:1rem;overflow:hidden; }
-  .faq-item summary { padding:1.25rem 1.5rem;cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none; }
-  .faq-item summary::-webkit-details-marker { display:none; }
-  .faq-item summary::before { content:'＋ ';color:var(--primary); }
-  .faq-item[open] summary::before { content:'－ '; }
-  .faq-item p { padding:0 1.5rem 1.25rem;color:var(--text-light); }
-
-  .articles-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.25rem; }
-  .article-card { display:flex;flex-direction:column;gap:0.5rem;background:white;padding:1.75rem;border-radius:var(--radius);border:1px solid var(--border);text-decoration:none;color:var(--text);transition:box-shadow 0.2s; }
-  .article-card:hover { box-shadow:0 4px 20px rgba(0,0,0,0.08);text-decoration:none; }
-  .article-tag { display:inline-block;background:var(--primary);color:white;padding:0.2rem 0.65rem;border-radius:99px;font-size:0.75rem;font-weight:600;width:fit-content; }
-  .article-card h3 { font-size:1rem;font-weight:700;line-height:1.4;margin:0; }
-  .article-card p { color:var(--text-light);font-size:0.9rem;line-height:1.55;flex:1;margin:0; }
-  .article-read { font-size:0.85rem;font-weight:600;color:var(--primary); }
-
-  @media (max-width:768px) {
-    .page-hero h1 { font-size:1.8rem; }
-    .section { padding:3rem 0; }
-  }
+  .arrangements>div {display:flex;flex-direction:column;align-items:start}
+  .arrangements p {margin-bottom:1rem}
+  .arrangements a {display:inline-flex;align-items:center;margin-top:auto;min-height:44px}
+  .arrangements + .hint {margin-top:1.25rem}
+  .factory {margin:2rem 0;padding:clamp(18px,3vw,30px);border-radius:16px;background:var(--soft);scroll-margin-top:6rem}
+  .factory p {margin-top:.75rem}
+  .hero {background:linear-gradient(115deg,#eff7f8 26%,#e1f1ed);border-bottom:1px solid var(--line)}
+  .intro {display:grid;grid-template-columns:1.43fr 1fr;gap:6%;align-items:center}
+  .intro h2 {font-size:clamp(1.26rem,2vw,1.7rem);margin:12px 0}
+  .intro aside {background:white;border-radius:22px;padding:22px 30px;box-shadow:0 12px 40px #18444b0c}
+  .intro aside h2 {font-size:1.18rem;margin:0 0 10px}
+  .intro aside a {display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:16px;text-decoration:none;padding:13px 0;border-top:1px solid var(--line);line-height:1.5}
+  .intro aside a:hover,.guides a:hover {text-decoration:underline}
+  .intro aside small {font-weight:400}
+  .num {background:var(--soft);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800}
+  .byline {display:flex;align-items:center;gap:14px;margin-top:26px;font-size:.96rem}
+  .byline img {width:54px;height:54px;object-fit:cover;object-position:center 20%;border-radius:50%;flex:none}
+  .three {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:28px}
+  .three h3 {margin-bottom:9px}
+  .guides a {display:flex;justify-content:space-between;gap:6px;padding:9px 0;border-bottom:1px solid #cedfde;text-decoration:none}
+  .download {display:flex;justify-content:space-between;align-items:center;gap:14px;background:#10384b;color:white;padding:24px 30px;border-radius:16px;margin-top:32px}
+  .download p {color:#e3f1ef;font-size:.96rem;margin-top:6px}
+  .download a {flex:none}
+  .split p + p,.split .hint {margin-top:16px}
+  @media(max-width:850px){.intro,.three {grid-template-columns:1fr;gap:24px}.intro aside {padding:20px}.download{align-items:start;flex-direction:column;padding:22px}}
 </style>
