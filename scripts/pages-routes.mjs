@@ -10,7 +10,7 @@ export function pagesRoutes(files) {
     .filter(file => file.startsWith('blog/') && file.endsWith('/index.html'))
     .map(file => '/' + file.slice(0, -'index.html'.length))
     .sort();
-  const include = ['/api/site-events', '/api/site-events/', '/blog/*'];
+  const include = ['/api/site-events', '/api/site-events/', '/api/workplace-inquiry', '/api/workplace-inquiry/', '/blog/*'];
   if (!exclude.includes('/blog/health-tools/tdee-calculator/') ||
       !exclude.includes('/blog/masld-mash-fatty-liver/')) {
     throw new Error('Expected TDEE and MASLD pages in the static build');

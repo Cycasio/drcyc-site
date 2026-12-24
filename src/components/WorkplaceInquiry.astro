@@ -1,0 +1,87 @@
+---
+import { physicianEmail } from '../data/enterprise-contact';
+import { regions, nurses, topics, topicLinks, inquiryPath } from '../../functions/_shared/workplace-inquiry';
+---
+<section class="wrap band" id="contact" aria-labelledby="inquiry-title">
+  {Object.keys(topicLinks).map(key=><span class="topic-anchor" id={'contact-'+key} aria-hidden="true"></span>)}
+  <div class="contact-layout">
+    <div class="intro">
+      <p class="label">高雄市　／　屏東縣</p>
+      <h2 id="inquiry-title">向陳昱彰醫師洽詢臨場服務與費用</h2>
+      <p>請提供工作地點、人數和主要作業，並留下電子郵件或電話，方便陳醫師回覆。</p>
+      <p>正式特約由符合規定的機構辦理，人員、費用及可安排的日期由承辦機構確認。</p>
+    </div>
+    <div class="alternatives">
+      <p>陳昱彰醫師企業洽詢信箱</p>
+      <!--email_off--><a href={'mailto:'+physicianEmail} data-site-target="workplace_email">{physicianEmail}</a><!--/email_off-->
+      <span aria-hidden="true">　／　</span><a href="https://www.facebook.com/lazydr" target="_blank" rel="noopener" data-site-target="workplace_social">Facebook</a>
+    </div>
+    <form class="card" id="inquiry" autocomplete="off" method="post" action={inquiryPath}>
+      <p id="preview-notice" class="notice" hidden>預覽版可試填，資料只留在這個頁面，不會寄信。</p>
+      <noscript>請開啟 JavaScript 使用洽詢表，或透過其他聯絡方式洽詢。</noscript>
+      <p id="refresh" role="status" class="hint" hidden>試算內容已更改，請重新帶入資料或自行填寫。</p>
+      <fieldset id="inquiry-fields" disabled>
+        <legend class="sr-only">企業臨場服務洽詢表</legend>
+        <label>洽詢項目<select id="topic">{topics.map(item=><option>{item}</option>)}</select></label>
+        <div class="pair">
+          <label>工作地點<select id="ask-region" required><option value="">請選擇縣市</option>{regions.map(item=><option>{item}</option>)}</select></label>
+          <label>產業或主要作業<input id="industry" maxlength="45" required placeholder="例如金屬加工"/></label>
+          <label>勞工總人數<input id="ask-workers" inputmode="numeric" pattern="[0-9]+" maxlength="8" required placeholder="請填人數"/></label>
+          <label>特別危害健康作業人數<input id="ask-exposed" inputmode="numeric" pattern="[0-9]+" maxlength="8" placeholder="不確定可留白" aria-describedby="ask-exposure-tip"/><small id="ask-exposure-tip">無人從事請填 0。</small></label>
+        </div>
+        <p class="hint" id="context"></p>
+        <div class="pair">
+          <label>聯絡人（選填）<input id="person" maxlength="25" placeholder="稱呼或職稱" autocomplete="name"/></label>
+          <label>電子郵件或電話<input id="reply" maxlength="120" required autocapitalize="none" spellcheck="false" placeholder="擇一填寫，市話請含區碼"/></label>
+        </div>
+        <details id="more">
+          <summary>公司名稱、職護配置及開始月份（選填）</summary>
+          <label>公司名稱<input id="company" maxlength="60" autocomplete="organization"/></label>
+          <div class="pair">
+            <label>職護配置<select id="ask-nurse">{nurses.map(item=><option value={item}>{item || '尚未確認'}</option>)}</select></label>
+            <label>預計開始月份<input id="start" type="month" placeholder="年-月"/></label>
+          </div>
+        </details>
+        <label class="request"><input type="checkbox" value="yes" id="doctor"/>希望由陳昱彰醫師到場</label>
+        <p class="hint">請勿填寫員工個資、病歷或健檢結果。<span id="mail-notice" hidden>按下「送出洽詢」即可直接寄給陳醫師，不必開啟郵件程式。</span><a href="/privacy/#workplace-inquiry" target="_blank" rel="noopener">資料使用說明</a></p>
+        <div id="challenge"></div>
+        <div class="actions">
+          <button id="send-inquiry" class="action" type="submit">送出洽詢</button>
+          <button type="reset">清除資料</button>
+        </div>
+      </fieldset>
+      <p id="inquiry-status" role="status" tabindex="-1"></p>
+      <details id="local-receipt" hidden>
+        <summary>開啟測試信件</summary>
+        <pre class="mail-text"></pre>
+      </details>
+      <button id="again" type="button" class="action outline" hidden>再填一份</button>
+    </form>
+  </div>
+</section>
+<script>
+  import { initInquiry } from '../scripts/workplace-inquiry';
+  initInquiry();
+</script>
+<style>
+  .topic-anchor {display:block;scroll-margin-top:calc(6rem + 1vh)}
+  .mail-text {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;padding:1rem;background:#f1f6f5}
+  .contact-layout {display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.4fr);column-gap:clamp(24px,5vw,68px);row-gap:22px;grid-template-rows:auto 1fr}
+  #inquiry{grid-area:1/2/3/3}
+  .alternatives{grid-area:2/1/3/2}
+  .contact-layout p+p,.pair,.request,details,#again,.hint:not(:empty),#challenge:not(:empty),#inquiry-status:not(:empty){margin-top:16px}
+  .contact-layout .alternatives p{font-weight:650;color:var(--ink)}
+  .notice,#context:not(:empty),#inquiry-status:not(:empty){background:var(--soft);color:var(--sea);border-radius:10px;padding:12px 16px}
+  .notice{margin-bottom:16px;font-weight:650}
+  #inquiry-status[data-error]{background:#fff2eb;color:#872a17}
+  #inquiry-status:focus{outline:2px solid currentColor}
+  #inquiry-fields{min-width:0}
+  .contact-layout details{border-block:1px solid var(--line)}
+  details[open]{padding-bottom:16px}
+  .contact-layout summary,button[type=reset]{color:var(--sea)}
+  .contact-layout .request{display:flex;align-items:center;gap:10px;min-height:36px}
+  .request input{accent-color:var(--sea);width:19px;height:19px;flex-shrink:0}
+  button[type=reset]{padding:10px;text-decoration:underline}
+  button:disabled{opacity:.65;cursor:wait}
+  @media(max-width:860px){.contact-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}#inquiry{grid-area:2/1/3/2}.alternatives{grid-area:3/1/4/2}}
+</style>

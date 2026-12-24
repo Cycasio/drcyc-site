@@ -11,6 +11,10 @@ assert.ok(policy.includes("object-src 'none'"));
 assert.ok(policy.includes("form-action 'self'"));
 assert.ok(!/script-src\s+[^;]*'unsafe-inline'/.test(policy));
 for (const line of headers.split('\n')) assert.ok(line.length <= 2000, 'Cloudflare header line limit');
+assert.ok(!policy.includes('challenges.cloudflare.com'), 'Turnstile must not be enabled sitewide');
+const formPolicy = headers.match(/^\/workplace-health\/\*\n  ! Content-Security-Policy\n  Content-Security-Policy: (.+)$/m)?.[1];
+assert.equal(formPolicy,policy.replace("https://static.cloudflareinsights.com;",
+  "https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src 'self' https://challenges.cloudflare.com;"));
 const files = (await readdir(root, { recursive: true })).filter(p => p.endsWith('.html'));
 assert.ok(files.length >= 60, 'Expected all existing pages');
 let externalScripts = 0;

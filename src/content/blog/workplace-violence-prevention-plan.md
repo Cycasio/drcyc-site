@@ -2,7 +2,7 @@
 title: "職場不法侵害預防計畫：範本怎麼用、霸凌申訴如何分流"
 description: "整理職場不法侵害計畫與職場霸凌防治的不同門檻、官方範本使用方式、性騷擾等事件分流及申訴保護；依 2026 年 7 月施行新制，避免直接套用不合適的範本。"
 pubDate: 2026-05-01
-updatedDate: 2026-10-19
+updatedDate: 2026-12-25
 author: "陳昱彰醫師"
 tags: ["職業醫學", "職場暴力", "霸凌預防", "臨場健康服務", "職安法", "不法侵害"]
 category: "職業醫學"
@@ -309,11 +309,13 @@ tldr:
 
 ---
 
-如果你的公司需要協助建立或檢視職場不法侵害預防計畫、或者需要臨場醫師服務，歡迎聯絡討論。
+## 高雄、屏東企業如何安排員工關懷？
 
-我是陳昱彰醫師，義大醫院家庭暨社區醫學部主治醫師，具備勞工健康服務醫師資格，服務範圍涵蓋高雄、屏東的企業臨場健康服務。
+例如第一線人員常遇到顧客威脅，企業可先說明班別、工作場所和目前的通報方式，與醫師討論事件後的健康關懷及工作調整。洽詢表不受理個案申訴，請勿填寫當事人姓名、病史或事件細節。
 
-📧 <!--email_off-->[cyc@edfm.org](mailto:cyc@edfm.org)<!--/email_off-->
+陳昱彰醫師具勞工健康服務醫師資格。<a href="/workplace-health/#contact-violence" data-site-target="workplace_contact">洽詢不法侵害預防與員工關懷</a>，可直接在站內填表。
+
+<p>陳昱彰醫師企業洽詢信箱　<!--email_off--><a href="mailto:cyc@edfm.org" data-site-target="workplace_email">cyc@edfm.org</a><!--/email_off--></p>
 
 ---
 

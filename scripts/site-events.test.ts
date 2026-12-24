@@ -112,3 +112,65 @@ test('new sources and explicit action markers stay scoped and anonymous', async 
   assert.ok(!JSON.stringify(points).includes('private'));
   assert.equal(validEvent({ ...sample, target: '__proto__' }), false);
 });
+
+test('employer actions use fixed page IDs and never accept company inputs', async () => {
+  const {env,points} = mock();
+  for (const [path,href,target,event] of [
+    ['/workplace-health/estimator/', 'mailto:cyc@edfm.org?body=private', 'workplace_email', 'inquiry_click'],
+    ['/workplace-health/','/workplace-planning.pdf','workplace_checklist','checklist_click'],
+    ['/blog/workplace-health-50/','/workplace-health/estimator/','workplace_estimator','estimator_link_click'],
+    ['/blog/four-plans-occupational-health-overview/','/workplace-health/#contact','workplace_contact','inquiry_link_click'],
+  ]) {
+    const page = pageId(path);
+    const item = {event,page,target,source:'internal'};
+    assert.equal(linkTarget(new URL(href,SITE_ORIGIN).href,target,page),target);
+    assert.equal(linkTarget('mailto:someone@example.com',target,page),undefined);
+    assert.equal((await handleSiteEvent(request(item),env)).status,204);
+    for(const extra of [{page:'home'},{workers:80},{email:'private'},{letter:'private'}]) {
+      assert.equal((await handleSiteEvent(request({...item,...extra}),env)).status,400);
+    }
+  }
+  assert.equal(validEvent({event:'inquiry_click',page:'wh_estimate',target:'workplace_draft',source:'internal'}),false);
+  assert.equal(points.length,4);
+  assert.ok(!JSON.stringify(points).includes('private'));
+});
+
+test('employer inline actions and FAQs are scoped to the correct routes and anchors', async () => {
+  const { env, points } = mock();
+  for (const [slug, id] of [
+    ['four-plans-occupational-health-overview', 'wh_plans'], ['workplace-health-guide', 'wh_guide'],
+    ['maternity-protection-plan', 'wh_maternity'], ['overwork-prevention-plan', 'wh_overwork'],
+    ['hearing-conservation-program', 'hearing'], ['ergonomic-hazard-prevention-plan', 'ergonomics'],
+    ['workplace-violence-prevention-plan', 'violence'],
+  ]) {
+    assert.equal(pageId('/blog/' + slug + '/'), id);
+    assert.equal(linkTarget('mailto:cyc@edfm.org?subject=private', 'workplace_email', id), 'workplace_email');
+    const item = { page: id, target: 'workplace_email', event: 'inquiry_click', source: 'internal' };
+    assert.equal((await handleSiteEvent(request(item), env)).status, 204);
+    assert.equal(validEvent({ ...item, query: 'secret' }), false);
+  }
+  assert.equal(points.length, 7);
+  assert.equal(pageId('/faq/'), 'faq');
+  const contact = SITE_ORIGIN + '/workplace-health/#contact';
+  const transfer = SITE_ORIGIN + '/workplace-health/estimator/#contact';
+  for (const id of ['wh_local','wh_nurse','workplace','faq']) {
+    assert.equal(linkTarget(contact,'workplace_contact',id),'workplace_contact');
+    assert.equal(linkTarget(transfer,'workplace_contact',id),undefined);
+    if (id !== 'workplace') assert.equal(linkTarget('mailto:cyc@edfm.org','workplace_email',id),undefined);
+  }
+  assert.equal(linkTarget(transfer,'workplace_contact','wh_estimate'),'workplace_contact');
+  assert.equal(linkTarget(contact,'workplace_contact','wh_estimate'),undefined);
+  assert.equal(linkTarget(SITE_ORIGIN+'/workplace-health/estimator/','workplace_estimator','faq'),'workplace_estimator');
+  assert.equal(pageId('/blog/'),undefined);
+});
+
+test('only known employer topic anchors can use the existing inquiry event',()=>{
+  const target=SITE_ORIGIN+'/workplace-health/#contact-';
+  for (const key of ['plans','ergonomics','violence','hazards','team','nurse']) {
+    assert.equal(linkTarget(target+key,'workplace_contact','workplace'),'workplace_contact');
+  }
+  for (const bad of ['','plans@invalid','team?a=1','other']) {
+    assert.equal(linkTarget(target+bad,'workplace_contact','workplace'),undefined);
+  }
+  assert.equal(linkTarget(target+'plans','workplace_contact','wh_estimate'),undefined);
+});

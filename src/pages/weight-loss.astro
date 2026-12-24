@@ -1,10 +1,14 @@
 ---
-import { EDAH_TEAM_URL } from '../data/clinic';
+import { EDAH, DAZHENG, EDAH_TEAM_URL } from '../data/clinic';
 import Layout from '../layouts/Layout.astro';
 
 const SITE = 'https://www.drcyc.io';
 const title = '高雄減重門診｜陳昱彰醫師・義大醫院與旗山大政診所';
-const description = '高雄與旗山減重門診：由義大醫院家醫科主治醫師陳昱彰（具台灣肥胖醫學會認證）評估，整合飲食、運動、睡眠、壓力、行為科學與適當藥物治療。';
+const description = '高雄哪裡可以看陳昱彰醫師的減重門診？燕巢義大醫院週五下午請選「內科減重」，旗山大政診所週五夜診可先電話確認。整理兩地掛號方式、初診準備與非手術體重管理。';
+const team = 'https://www.edah.org.tw/Divisions/ED/1A';
+const column = 'https://exdep.edah.org.tw/bmi/images/2021-09.pdf#page=19';
+const directory = 'https://chs.kcg.gov.tw/cp.aspx?n=6948A4D16D2E6118';
+const phone = 'tel:' + DAZHENG.telephone.replace(/-/g, '');
 
 const faqs = [
   {
@@ -16,8 +20,12 @@ const faqs = [
     a: '可攜帶近期健檢或抽血報告、目前藥物與保健品清單，以及過去嘗試過的減重方式。若沒有完整資料也可以先來，醫師會依實際狀況判斷還需要哪些資訊。',
   },
   {
-    q: '義大與旗山的門診怎麼選？',
-    a: '義大減重中心適合希望搭配完整健檢、住燕巢、楠梓、岡山、橋頭或左營一帶的人；旗山大政診所提供週五 18:00–21:00 夜診，較適合旗山、美濃、田寮、內門及白天不方便請假的人。',
+    q: '在高雄想看陳昱彰醫師的非手術減重門診，義大要掛哪一科？',
+    a: '請在義大醫院陳昱彰醫師的掛號頁選週五下午「內科減重」，地點在高雄市燕巢區義大路 1 號。各週開診情形依院方掛號頁為準。',
+  },
+  {
+    q: '住旗山或美濃，晚上也能看減重門診嗎？',
+    a: '旗山大政診所週五夜診為 18:00–21:00，地址是高雄市旗山區延平一路 337 號 1 樓。請先致電 07-662-2588 確認陳醫師當週看診及預約方式。',
   },
   {
     q: '可以直接指定使用猛健樂或其他 GLP-1 類藥物嗎？',
@@ -35,6 +43,7 @@ const schemas = [
     inLanguage: 'zh-Hant',
     isPartOf: { '@id': `${SITE}/#website` },
     author: { '@id': `${SITE}/#person` },
+    citation: [team, EDAH_TEAM_URL, column, directory],
     about: { '@type': 'MedicalCondition', name: '肥胖症' },
     mainEntity: { '@id': `${SITE}/weight-loss/#service` },
     breadcrumb: {
@@ -54,11 +63,10 @@ const schemas = [
     provider: { '@id': `${SITE}/#person` },
     areaServed: [
       { '@type': 'AdministrativeArea', name: '高雄市' },
-      { '@type': 'AdministrativeArea', name: '屏東縣' },
     ],
     availableChannel: [
-      { '@type': 'ServiceChannel', serviceLocation: { '@id': `${SITE}/#edah-clinic` } },
-      { '@type': 'ServiceChannel', serviceLocation: { '@id': `${SITE}/#qishan-clinic` } },
+      { '@type': 'ServiceChannel', serviceUrl: EDAH.bookingUrl, serviceLocation: { '@id': `${SITE}/#edah-clinic` } },
+      { '@type': 'ServiceChannel', serviceUrl: `${SITE}/qishan-clinic/`, servicePhone: { '@type':'ContactPoint', telephone: DAZHENG.telephone }, serviceLocation: { '@id': `${SITE}/#qishan-clinic` } },
     ],
   },
   {
@@ -75,7 +83,7 @@ const schemas = [
 
 <Layout title={title} description={description} jsonLd={schemas}>
   <main>
-    <section class="bg-linear-to-br/srgb from-blue-950 to-blue-900 py-16 text-white md:py-24">
+    <section class="bg-linear-to-br/srgb from-blue-950 to-blue-900 py-10 text-white md:py-20">
       <div class="mx-auto max-w-6xl px-6 md:px-8">
         <nav class="mb-8 text-sm text-blue-100" aria-label="breadcrumb">
           <a href="/" class="text-blue-100">首頁</a><span class="mx-2">／</span>
@@ -84,17 +92,20 @@ const schemas = [
         </nav>
         <div class="max-w-3xl">
           <p class="mb-4 text-sm font-bold tracking-[0.18em] text-teal-200">非手術體重管理</p>
-          <h1 class="mb-5 text-3xl font-extrabold leading-snug md:text-5xl">高雄減重門診｜陳昱彰醫師<span class="mt-2 block text-xl text-teal-200 md:text-3xl">義大醫院與旗山大政診所</span></h1>
-          <p class="mb-2 text-lg font-bold">減重不是只靠意志力，先找出真正卡住你的地方。</p>
-          <p class="mb-8 text-lg leading-relaxed text-blue-50 md:text-xl">
-            我是義大醫院家庭醫學科專科醫師陳昱彰。我會先了解你的飲食、睡眠、壓力與三高病史，再運用行為科學，和你訂出做得到的飲食與運動計畫，必要時討論藥物治療。
+          <h1 class="mb-5 text-3xl font-extrabold leading-snug md:text-5xl">高雄減重門診<span class="block sm:inline"><span class="hidden sm:inline">｜</span><span class="whitespace-nowrap">陳昱彰醫師</span></span><span class="mt-2 block text-xl text-teal-200 md:text-3xl">義大醫院與旗山大政診所</span></h1>
+          <p class="mb-4 text-lg leading-relaxed text-blue-50 md:text-xl">
+            我是陳昱彰醫師，在義大醫院家庭暨社區醫學部與國際減重暨糖尿病手術中心擔任主治醫師。我會從你的飲食、睡眠、工作作息和病史，找出一兩個能先改變的習慣，再一起評估是否需要用藥。
           </p>
-          <p class="mb-4 text-blue-50">義大醫院週五下午請選「內科減重」，依院方當週班表為準。旗山大政診所週五 18:00–21:00，出發前請先電話確認。</p>
+          <p class="mb-6 leading-relaxed text-blue-50">在燕巢看診，請選義大醫院週五下午<span class="whitespace-nowrap">「內科減重」</span>。白天不方便請假，也可先來電確認旗山大政診所週五夜診（18:00–21:00）。</p>
           <div class="flex flex-col gap-3 sm:flex-row">
-            <a href="https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675" target="_blank" rel="noopener" class="rounded-full bg-teal-700 px-7 py-3.5 text-center font-bold text-white no-underline">義大掛號（請選內科減重）</a>
-            <a href="/qishan-clinic/" class="rounded-full border border-white/40 px-7 py-3.5 text-center font-bold text-white no-underline">旗山週五夜診</a>
+            <a href={EDAH.bookingUrl} target="_blank" rel="noopener" class="rounded-full bg-teal-700 px-7 py-3.5 text-center font-bold text-white no-underline">義大掛號（請選內科減重）</a>
+            <a href={phone} class="rounded-full border border-white/40 px-7 py-3.5 text-center font-bold text-white no-underline">旗山夜診 07-662-2588</a>
           </div>
-          <p class="mt-5 text-sm leading-relaxed text-blue-100"><a class="underline text-white" href={EDAH_TEAM_URL}>義大減重中心醫師團隊與專長</a>　<a class="underline text-white" href="/about/">陳昱彰醫師學經歷與學會認證</a>。實際治療與用藥須經醫師評估。</p>
+          <p class="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm text-blue-100">
+            <a class="underline text-white" href="#locations">比較兩地看診方式</a>
+            <a class="underline text-white" href={team}>義大醫院醫師介紹</a>
+            <a class="underline text-white" href="/about/">陳昱彰醫師學經歷</a>
+          </p>
         </div>
       </div>
     </section>
@@ -123,7 +134,7 @@ const schemas = [
       <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2 md:px-8">
         <div>
           <p class="mb-3 text-sm font-bold tracking-widest text-teal-700">門診內容</p>
-          <h2 class="mb-6 text-3xl font-bold text-primary">五個面向一起處理</h2>
+          <h2 class="mb-6 text-3xl font-bold text-primary">減重門診會討論哪些問題？</h2>
           <ul class="space-y-4 text-on-surface-variant">
             <li class="rounded-2xl bg-white p-5"><strong class="text-primary">飲食：</strong>從實際生活與進食情境調整，不用套同一份菜單。</li>
             <li class="rounded-2xl bg-white p-5"><strong class="text-primary">運動：</strong>依健康狀況與時間安排心肺、阻力與日常活動。</li>
@@ -133,18 +144,21 @@ const schemas = [
           </ul>
         </div>
         <div>
-          <p class="mb-3 text-sm font-bold tracking-widest text-teal-700">看診地點</p>
-          <h2 class="mb-6 text-3xl font-bold text-primary">選擇你能持續回診的地方</h2>
+          <p id="locations" class="mb-3 scroll-mt-28 text-sm font-bold tracking-widest text-teal-700">高雄減重門診地點</p>
+          <h2 class="mb-6 text-3xl font-bold text-primary">燕巢、旗山怎麼選？</h2>
           <div class="space-y-5">
             <article class="rounded-3xl border border-outline-variant/30 bg-white p-7">
-              <h3 class="mb-2 text-xl font-bold text-primary">義大醫院減重中心</h3>
-              <p class="mb-4 text-on-surface-variant chinese-line-height">週五下午掛號請選「內科減重」，實際診次以院方公告為準。適合希望搭配完整健檢，或住燕巢、楠梓、岡山、橋頭、左營一帶的人。</p>
-              <a href="https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675" target="_blank" rel="noopener" class="font-bold text-teal-700">前往義大掛號（內科減重） →</a>
+              <h3 class="mb-2 text-xl font-bold text-primary">燕巢｜義大醫院減重中心</h3>
+              <p class="mb-2 text-primary">高雄市燕巢區義大路 1 號 A 棟</p>
+              <p class="mb-4 text-on-surface-variant chinese-line-height">從楠梓、岡山、橋頭或左營出發，可考慮燕巢院區。週五下午請選「內科減重」，出發前請檢視院方當週班表。</p>
+              <a href={EDAH.bookingUrl} target="_blank" rel="noopener" class="font-bold text-teal-700">前往義大掛號（內科減重） →</a>
             </article>
             <article class="rounded-3xl border border-outline-variant/30 bg-white p-7">
-              <h3 class="mb-2 text-xl font-bold text-primary">旗山大政診所</h3>
-              <p class="mb-4 text-on-surface-variant chinese-line-height">每週五 18:00–21:00。適合旗山、美濃、田寮、內門及白天不方便請假的人。</p>
+              <h3 class="mb-2 text-xl font-bold text-primary">旗山｜大政診所夜診</h3>
+              <p class="mb-2 text-primary">高雄市旗山區延平一路 337 號 1 樓</p>
+              <p class="mb-4 text-on-surface-variant chinese-line-height">週五 18:00–21:00，方便旗山、美濃、田寮、內門一帶的民眾。請先致電 <a class="underline text-teal-800" href={phone}>07-662-2588</a> 確認當週門診。</p>
               <a href="/qishan-clinic/" class="font-bold text-teal-700">檢視夜診與預約方式 →</a>
+              <a class="block mt-3 text-sm underline text-teal-800" href={directory}>旗山區衛生所診所地址與電話名冊</a>
             </article>
           </div>
         </div>
@@ -152,7 +166,9 @@ const schemas = [
     </section>
 
     <section class="mx-auto max-w-6xl px-6 py-16 md:px-8 md:py-24">
-      <h2 class="mb-8 text-3xl font-bold text-primary">就診前可以先看</h2>
+      <h2 class="mb-5 text-3xl font-bold text-primary">第一次看減重門診要準備什麼？</h2>
+      <p class="mb-4 max-w-3xl text-on-surface-variant chinese-line-height">帶著近期健檢報告、用藥清單和體重變化紀錄，想想哪個時段最難控制食量。資料不齊也可以先來看診。若你常常加班後才吃晚餐，我們可以先從調整下班前的點心或晚餐份量開始。</p>
+      <p class="mb-6 max-w-3xl text-on-surface-variant chinese-line-height">想了解我如何協助病人改變習慣，可以先讀我在義大減重中心撰寫的<a class="underline text-teal-800" href={column}>〈我怎麼開始減重？行為與習慣的改變〉（PDF）</a>，或檢視<a class="underline text-teal-800" href={EDAH_TEAM_URL}>義大減重中心醫師團隊與專長</a>。</p>
       <p class="mb-6 max-w-3xl text-on-surface-variant chinese-line-height">看到減重藥可能「防癌、防失智」的新聞？先看<a href="/blog/glp1-cancer-dementia-evidence/" class="text-teal-700 underline underline-offset-4">癌症與失智症研究的發現與限制</a>。這些研究尚不足以單獨作為用藥理由，門診仍需依治療需求、已證實的效益與安全性評估。</p>
       <div class="grid gap-5 md:grid-cols-3">
         <a href="/tools/bmi/" class="rounded-2xl border border-outline-variant/30 p-6 no-underline"><strong class="block text-primary">BMI 計算機</strong><span class="mt-2 block text-sm text-on-surface-variant">先了解目前體位</span></a>

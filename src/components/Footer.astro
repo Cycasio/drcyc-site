@@ -1,4 +1,6 @@
 ---
+import { physicianEmail } from '../data/enterprise-contact';
+const employerPage = Astro.props.enterprise;
 ---
 
 <footer class="bg-slate-100 py-12 px-8">
@@ -16,7 +18,7 @@
         <a href="https://www.instagram.com/lazydr.cyc" target="_blank" rel="noopener" aria-label="Instagram @lazydr.cyc" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-xs hover:shadow-md transition-shadow no-underline">
           📸
         </a>
-        <!--email_off--><a href="mailto:cyc@edfm.org" aria-label="Email" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-xs hover:shadow-md transition-shadow no-underline">
+        <!--email_off--><a href="mailto:cyc@edfm.org" aria-label="寄信給陳昱彰醫師" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-xs hover:shadow-md transition-shadow no-underline">
           📧
         </a><!--/email_off-->
       </div>
@@ -54,18 +56,24 @@
 
     <!-- Contact -->
     <div class="space-y-3">
-      <h2 class="font-bold text-blue-900 mb-2">聯絡資訊</h2>
+      <h2 class="font-bold text-blue-900 mb-2">{employerPage ? '企業合作' : '門診與聯絡資訊'}</h2>
+      {employerPage ? <div class="text-sm text-slate-600">
+        <a class="font-bold text-teal-800 underline underline-offset-4" href="/workplace-health/#contact">陳昱彰醫師｜企業臨場服務洽詢</a>
+        <p class="mt-2">高雄市、屏東縣</p>
+        <a class="inline-block mt-3 underline" href="/speaking/#invitation">健康講座邀約</a>
+      </div> : <>
       <div class="flex items-start gap-3 text-slate-600 text-sm">
         📍
         <span>義大醫院 家庭暨社區醫學部<br/>高雄市燕巢區義大路 1 號 A 棟</span>
       </div>
       <div class="flex items-start gap-3 text-slate-600 text-sm">
         ☎️
-        <span>07-615-0011</span>
+        <span>義大醫院總機 07-615-0011</span>
       </div>
+      </>}
       <div class="flex items-start gap-3 text-slate-600 text-sm">
         📧
-        <!--email_off--><a href="mailto:cyc@edfm.org" class="text-slate-600 hover:text-secondary transition-colors no-underline">cyc@edfm.org</a><!--/email_off-->
+        <!--email_off--><span>陳昱彰醫師信箱<br/><a href={'mailto:'+physicianEmail} class="hover:text-secondary underline underline-offset-4">{physicianEmail}</a></span><!--/email_off-->
       </div>
       <div class="flex items-start gap-3 text-slate-600 text-sm">
         🌐

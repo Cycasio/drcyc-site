@@ -81,3 +81,30 @@ for (const overrides of [
   assert.equal(disabled.requests.length, 0);
 }
 console.log('Compiled analytics client passed: fixed payload, deduplication, preview and calculator exclusion, privacy preferences, default-off build.');
+const workplace = run({location:{pathname:'/workplace-health/estimator/'}});
+workplace.click('mailto:cyc@edfm.org?subject=private&body=never-send',true,'workplace_draft');
+assert.equal(workplace.requests.length,0);
+workplace.click('mailto:cyc@edfm.org',true,'workplace_email');
+assert.deepEqual(JSON.parse(workplace.requests[0].options.body), {event:'inquiry_click',page:'wh_estimate',target:'workplace_email',source:'chatgpt'});
+assert.ok(!JSON.stringify(workplace.requests).includes('never-send'));
+
+for (const [pathname, page, href, target, event] of [
+  ['/faq/', 'faq', '/workplace-health/estimator/', 'workplace_estimator', 'estimator_link_click'],
+  ['/blog/hearing-conservation-program/', 'hearing', 'mailto:cyc@edfm.org?body=never-send', 'workplace_email', 'inquiry_click'],
+  ['/blog/workplace-health-nurse/', 'wh_nurse', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
+  ['/blog/kaohsiung-pingtung-workplace-health/', 'wh_local', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
+  ['/workplace-health/estimator/', 'wh_estimate', '/workplace-health/estimator/#contact', 'workplace_contact', 'inquiry_link_click'],
+]) {
+  const client = run({location:{pathname}});
+  const dest = new URL(href, 'https://www.drcyc.io/').href;
+  client.click('https://example.org/', true, target);
+  assert.equal(client.requests.length, 0);
+  client.click(dest, true, target);
+  client.click(dest, true, target);
+  assert.equal(client.requests.length, 1);
+  assert.deepEqual(JSON.parse(client.requests[0].options.body), {event, page, target, source:'chatgpt'});
+  assert.ok(!JSON.stringify(client.requests).includes('never-send'));
+  assert.equal(run({location:{pathname}}, defaultCode).hasClickHandler, false);
+}
+assert.equal(run({location:{pathname:'/blog/'}}).hasClickHandler, false);
+console.log('Verified employer links, FAQ and no collection on article search.');

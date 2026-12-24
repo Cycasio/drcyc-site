@@ -2,7 +2,7 @@
 title: "人因性危害預防計畫：RULA、REBA 評估與 100 人門檻"
 description: "RULA、REBA、NMQ 有什麼不同？整理人因性危害預防計畫的 100 人書面門檻、工作站評估、工程改善與追蹤，說明評估分數不能直接當成職業病診斷。"
 pubDate: 2026-05-01
-updatedDate: 2026-10-19
+updatedDate: 2026-12-25
 author: "陳昱彰醫師"
 tags: ["人因性危害", "職業醫學", "肌肉骨骼疾病", "臨場健康服務", "WMSDs", "職業安全衛生"]
 category: "職業醫學"
@@ -219,11 +219,13 @@ WMSDs 的特點是早期症狀很輕微，員工可能只是「有點不舒服�
 
 ---
 
-如果你的公司正在籌備人因性危害預防計畫，或者已經有一份計畫書但不確定有沒有踩到法規地雷，歡迎聯絡討論。
+## 高雄、屏東企業如何安排人因性危害評估？
 
-我是陳昱彰醫師，義大醫院家庭暨社區醫學部，具備勞工健康服務醫師資格，在高雄和屏東地區服務多家企業，習慣直接到現場看、不是只給你一份 Word 檔。
+以包裝站為例，先說明每箱重量、一天搬幾次，以及工作檯的高度。現場訪視時，醫師可和職護、職安人員一起看哪些動作最費力，討論調整工作檯或搬運方式，並約定何時回頭確認改善情形。
 
-📧 <!--email_off-->[cyc@edfm.org](mailto:cyc@edfm.org)<!--/email_off-->
+陳昱彰醫師具勞工健康服務醫師資格。<a href="/workplace-health/#contact-ergonomics" data-site-target="workplace_contact">洽詢人因性危害評估</a>，可直接在站內填表。
+
+<p>陳昱彰醫師企業洽詢信箱　<!--email_off--><a href="mailto:cyc@edfm.org" data-site-target="workplace_email">cyc@edfm.org</a><!--/email_off--></p>
 
 ---
 

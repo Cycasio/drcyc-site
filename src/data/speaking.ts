@@ -1,3 +1,4 @@
+import { physicianEmail } from './enterprise-contact';
 // 衛教演講 / 企業健康講座 資料
 // 陳昱彰醫師歷年合作單位與主題
 // 最後更新:2026-04-14
@@ -161,7 +162,7 @@ export const FAQ = [
 ];
 
 export const CONTACT = {
-  email: 'cyc@edfm.org',
+  email: physicianEmail,
   facebook: 'https://www.facebook.com/lazydr',
   areaServed: ['高雄市', '台南市', '屏東縣', '嘉義縣市', '台中市(視場次)', '線上場次(全台)'],
 };
