@@ -72,9 +72,10 @@ export async function handleInquiry(request:Request, env:Env, send:Transport=fet
   } catch { return invalid(); }
   finally { reader.releaseLock(); }
 
+  // Older Workers reject redirect: 'error'. Use manual for both POSTs and reject 3xx via .ok.
   try {
     const check=await send('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-      method:'POST', redirect:'error', signal:AbortSignal.timeout(6000),headers:{'Content-Type':'application/json'},
+      method:'POST', redirect:'manual', signal:AbortSignal.timeout(6000),headers:{'Content-Type':'application/json'},
       body:JSON.stringify({secret:env.INQUIRY_TURNSTILE_SECRET,response:data.token}),
     });
     if (!check.ok) return unavailable();
@@ -87,7 +88,7 @@ export async function handleInquiry(request:Request, env:Env, send:Transport=fet
   const rejected=()=>result(502,'rejected');
   try {
     const response=await send('https://api.cloudflare.com/client/v4/accounts/'+env.INQUIRY_ACCOUNT_ID+'/email/sending/send',{
-      method:'POST', redirect:'error', signal:AbortSignal.timeout(10000),
+      method:'POST', redirect:'manual', signal:AbortSignal.timeout(10000),
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.INQUIRY_EMAIL_TOKEN},
       body:JSON.stringify(message(data.fields)),
     });

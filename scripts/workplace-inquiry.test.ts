@@ -58,6 +58,19 @@ test('challenge verification fails closed for invalid hostname, action, token or
   }
   assert.equal((await handleInquiry(post(),env,blocked)).status,503);
 });
+test('Workers use manual redirects for both requests and stop at either redirect',async()=>{
+  for (const redirectAt of [1,2]) {
+    const modes: (RequestRedirect|undefined)[]=[];
+    const response=await handleInquiry(post(),env,async(_url,options)=>{
+      modes.push(options.redirect);
+      if (modes.length===redirectAt) return Response.redirect('https://example.org/',307);
+      return Response.json(verified);
+    });
+    assert.deepEqual(modes,Array(redirectAt).fill('manual'));
+    assert.equal(response.status,redirectAt===1?503:502);
+    assert.deepEqual(await response.json(),{status:redirectAt===1?'unavailable':'rejected'});
+  }
+});
 test('only the fixed inbox receives a constrained message; no personal data in reply or challenge',async()=>{
   for(const reply of ['test@example.org','07-1234567']) {
     const calls:{url:string,body:any}[]=[];
