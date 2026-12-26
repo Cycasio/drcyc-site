@@ -53,7 +53,7 @@ const employerLinks:Record<string,[keyof typeof topicLinks,string,string]> = {
   'new-factory-health-service':['first','洽詢首次臨場服務','新公司或新廠第一次安排訪視，可先說明工作地點、人數和主要作業。'],
   'workplace-health-50':['needs','詢問到場次數與費用','公司剛滿 50 人，可向陳昱彰醫師說明主要作業與勞工人數，確認是否需要安排醫師和職護。'],
   'workplace-health-cost':['needs','詢問臨場服務次數與費用','請提供工作地點、人數及目前的職護安排，方便討論醫師到場次數與費用。'],
-  'workplace-health-contract':['renewal','洽詢續約或更換合作醫師','請先核對合約到期日與今年已完成的場次，再討論下一次訪視的時間。'],
+  'workplace-health-contract':['needs','詢問臨場服務次數與費用','請提供工作地點、人數、主要作業和目前的職護安排，方便討論醫師到場的次數與費用。'],
 };
 const workplaceLink=employerLinks[post.id];
 const categoryCta = (() => {

@@ -1,6 +1,6 @@
 // Shared with the browser bundle; kept inside the isolated Functions release.
 // Keep click collection independent of the inquiry form and its validation code.
-const inquiryAnchors = ['first','nurse','team','renewal','needs'] as const;
+const inquiryAnchors = ['first','nurse','team','needs'] as const;
 export const SITE_ORIGIN = 'https://www.drcyc.io';
 // Public routes only. Never accept client-supplied company attributes or mail text.
 const employerRoutes = {

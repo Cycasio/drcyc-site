@@ -170,7 +170,7 @@ test('only known employer topic anchors can use the existing inquiry event',()=>
   for (const key of Object.keys(topicLinks)) {
     assert.equal(linkTarget(target+key,'workplace_contact','workplace'),'workplace_contact');
   }
-  for (const bad of ['','plans','ergonomics','violence','hazards','plans@invalid','team?a=1','other']) {
+  for (const bad of ['','renewal','plans','ergonomics','violence','hazards','plans@invalid','team?a=1','other']) {
     assert.equal(linkTarget(target+bad,'workplace_contact','workplace'),undefined);
   }
   assert.equal(linkTarget(target+'needs','workplace_contact','wh_estimate'),undefined);

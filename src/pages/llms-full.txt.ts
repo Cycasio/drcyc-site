@@ -13,7 +13,8 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - 陳昱彰醫師企業洽詢信箱：cyc@edfm.org
 - [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約由符合規定的機構辦理。
 - [已有職護，洽詢陳昱彰醫師到場](https://www.drcyc.io/workplace-health/#contact-nurse) 已有職護的企業可單獨洽詢醫師到場，時間與人選由承辦機構確認。
-- [年度續約或更換合作醫師](https://www.drcyc.io/workplace-health/#contact-renewal) 請先核對合約到期日和今年已完成的場次。
+- [同時洽詢醫師與職護](https://www.drcyc.io/workplace-health/#contact-team) 請提供工作地點、勞工總人數與主要作業。
+- [詢問臨場服務次數與費用](https://www.drcyc.io/workplace-health/#contact-needs) 可先試算場次，再填寫企業洽詢表。
 - [陳昱彰醫師健康講座邀約](https://www.drcyc.io/speaking/#invitation) 與企業特約、醫院門診掛號分開辦理。
 - Facebook: https://facebook.com/lazydr
 - Instagram: @lazydr.cyc
@@ -52,7 +53,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 ## 核心服務
 
-1. **企業臨場健康服務** — 高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司、剛滿 50 人、已有職護或準備續約的企業，可先試算醫師與職護到場次數，再討論時間和費用。正式特約及人員派任由符合規定的機構辦理。
+1. **企業臨場健康服務** — 高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司或員工剛滿 50 人，可先試算醫師與職護的到場次數。已有職護可單獨洽詢醫師到場，也可同時洽詢醫師與職護。正式特約及人員派任由符合規定的機構辦理。
 2. **減重管理門診**（https://www.drcyc.io/weight-loss/）— 整合飲食、運動、壓力管理、睡眠調整與藥物治療（如口服 Contrave，或 GIP/GLP-1 雙受體促效劑猛健樂 Mounjaro），以行為科學方法輔助
 3. **骨質疏鬆門診**（https://www.drcyc.io/osteoporosis/）— 骨密度、骨折風險、次發原因、治療與跌倒預防策略
 4. **高階健康檢查** — 結合行為科學的個人化健檢解讀
