@@ -164,3 +164,20 @@ for (const [slug,topic] of [['four-plans-occupational-health-overview','plans'],
   assert.ok(html.includes('/workplace-health/#contact-'+topic) && hub.includes('id="contact-'+topic+'"'),slug+' has a specific contact destination');
 }
 assert.ok(hub.includes('0800-068-580') && hub.includes('已有職護') && hub.includes('正式特約'));
+
+// A text extractor sees hidden copy too. The preview and public site share one build.
+for (const html of [hub,estimator]) {
+  assert.doesNotMatch(html,/預覽版可試填|不會寄信|開啟測試信件|本機試寄|模擬送出/);
+  assert.ok(html.includes('id="inquiry-fields" disabled') && html.includes('id="send-inquiry"'));
+}
+assert.ok(estimator.includes('<title>臨場健康服務次數免費試算｜醫師和職護一年要來幾次？｜陳昱彰醫師</title>'));
+assert.ok(estimator.includes('"isAccessibleForFree":true'));
+for (const file of ['llms.txt','llms-full.txt']) {
+  assert.ok(readFileSync('dist/'+file,'utf8').includes('https://www.drcyc.io/workplace-health/estimator/'));
+}
+for (const page of ['', 'faq/', 'services/', 'speaking/']) {
+  const main = readFileSync('dist/'+page+'index.html','utf8').match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main && !main.includes('data-cfemail'), page+' main');
+  const unprotected = main.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g,'');
+  assert.doesNotMatch(unprotected,/cyc@edfm\.org/i,page+' unprotected address');
+}

@@ -174,3 +174,12 @@ test('only known employer topic anchors can use the existing inquiry event',()=>
   }
   assert.equal(linkTarget(target+'plans','workplace_contact','wh_estimate'),undefined);
 });
+
+test('services contact links count as clicks; browser event endpoint cannot claim a delivery',async()=>{
+  assert.equal(linkTarget(SITE_ORIGIN+'/workplace-health/#contact','workplace_contact','services'),'workplace_contact');
+  const payload={event:'inquiry_result',page:'workplace',target:'delivered',source:'server'};
+  assert.equal(validEvent(payload),false);
+  const points:unknown[]=[];
+  const res=await handleSiteEvent(request(payload),{SITE_EVENTS_ENABLED:'true',SITE_EVENTS:{writeDataPoint:(point:unknown)=>points.push(point)}});
+  assert.equal(res.status,400);assert.deepEqual(points,[]);
+});

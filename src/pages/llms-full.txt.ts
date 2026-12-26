@@ -12,6 +12,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - 預約掛號: https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675
 - 陳昱彰醫師企業洽詢信箱：cyc@edfm.org
 - [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約由符合規定的機構辦理。
+- [已有職護，洽詢陳昱彰醫師到場](https://www.drcyc.io/workplace-health/#contact-nurse) 高雄、屏東企業可提出健檢異常追蹤、復工及工作適性評估需求。到場人員與日期由承辦機構確認。
 - [陳昱彰醫師健康講座邀約](https://www.drcyc.io/speaking/#invitation) 與企業特約、醫院門診掛號分開辦理。
 - Facebook: https://facebook.com/lazydr
 - Instagram: @lazydr.cyc
@@ -27,7 +28,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - [高雄減重門診](/weight-loss/) — 燕巢義大醫院週五下午請選「內科減重」，依當週班表為準。旗山大政診所週五夜診請先電話確認。可查閱[院方醫師介紹](https://www.edah.org.tw/Divisions/ED/1A)與[陳醫師的行為改變專欄](https://exdep.edah.org.tw/bmi/images/2021-09.pdf#page=19)。
 - [骨質疏鬆門診](/osteoporosis/) — DXA 骨密度、骨折風險、次發原因、用藥與跌倒預防的整合評估
 - [企業臨場健康服務](/workplace-health/) — 高雄、屏東新設工廠、擴編企業與既有職護可洽陳昱彰醫師討論需求。正式特約與派任由符合規定的機構辦理。
-- [臨場健康服務需求試算器](/workplace-health/estimator/) — 50–299 人依事業類別、勞工及特別危害健康作業人數初估場次。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
+- [臨場健康服務次數免費試算｜醫師和職護一年要來幾次？](https://www.drcyc.io/workplace-health/estimator/) — 依事業類別、勞工人數與特別危害健康作業人數，分別估算醫師和職護的年度到場次數。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
 - [企業年度規劃清單（PDF）](/workplace-planning.pdf) — 整理場次、預算與改善追蹤
 - [高雄健檢報告解讀與血脂評估](/checkup-report/) — 陳昱彰醫師，週一、週二上午高階健檢解說由健診中心安排，週五上午家醫科門診追蹤異常值。
 - [義大健檢指南](/health-checkup/) — 義大醫院 ${PACKAGE_COUNT} 個參考健檢方案（公開標價核對日 ${PACKAGE_PRICE_LAST_CHECKED}；整份套餐內容前次核對日 ${PACKAGE_LAST_CHECKED}）；台灣公費篩檢、USPSTF 建議與自費套餐分開說明，實際價格、內容及供應情況請向健診中心確認

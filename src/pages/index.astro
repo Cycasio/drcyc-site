@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PublicContactText from '../components/PublicContactText.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
 import { PACKAGE_COUNT, PACKAGE_LAST_CHECKED, PACKAGE_PRICE_LAST_CHECKED, SCREENING_LAST_CHECKED } from '../data/checkup';
@@ -361,7 +362,7 @@ const homepageFaqSchema = {
                   </div>
                 </>
               ) : (
-                <p class="text-on-surface-variant chinese-line-height">{f.a}</p>
+                <p class="text-on-surface-variant chinese-line-height"><PublicContactText text={f.a} /></p>
               )}
             </div>
           </details>

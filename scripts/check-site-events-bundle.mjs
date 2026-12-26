@@ -8,11 +8,11 @@ import { runInNewContext } from 'node:vm';
 // No real network or browser writes; only these fixed build directories are accepted.
 assert.ok(process.argv.length === 2 || (process.argv.length === 3 && process.argv[2] === '--production'), 'usage: node scripts/check-site-events-bundle.mjs [--production]');
 const production = process.argv[2] === '--production';
-function readClient(build) {
-  const html = readFileSync(`${build}/health-checkup/index.html`, 'utf8');
+function readClient(build, route='health-checkup', inquiry=false) {
+  const html = readFileSync(`${build}/${route}/index.html`, 'utf8');
   const sources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)]
-    .map((match) => match[1]).filter((src) => /^\/_astro\/SiteEvents\.[A-Za-z0-9_.-]+\.js$/.test(src));
-  assert.equal(sources.length, 1, `${build}: rebuild with exactly one external SiteEvents client`);
+    .map((match) => match[1]).filter((src) => (inquiry ? /^\/_astro\/WorkplaceInquiry\.[A-Za-z0-9_.-]+\.js$/ : /^\/_astro\/SiteEvents\.[A-Za-z0-9_.-]+\.js$/).test(src));
+  assert.equal(sources.length, 1, `${build}: rebuild with exactly one expected external client`);
   const assetRoot = realpathSync(resolve(build, '_astro'));
   const asset = realpathSync(resolve(build, `.${sources[0]}`));
   assert.ok(asset.startsWith(`${assetRoot}${sep}`) && dirname(asset) === assetRoot, 'client must stay inside its build asset directory');
@@ -89,9 +89,10 @@ assert.deepEqual(JSON.parse(workplace.requests[0].options.body), {event:'inquiry
 assert.ok(!JSON.stringify(workplace.requests).includes('never-send'));
 
 for (const [pathname, page, href, target, event] of [
+  ['/services/', 'services', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
   ['/faq/', 'faq', '/workplace-health/estimator/', 'workplace_estimator', 'estimator_link_click'],
   ['/blog/hearing-conservation-program/', 'hearing', 'mailto:cyc@edfm.org?body=never-send', 'workplace_email', 'inquiry_click'],
-  ['/blog/workplace-health-nurse/', 'wh_nurse', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
+  ['/blog/workplace-health-nurse/', 'wh_nurse', '/workplace-health/#contact-nurse', 'workplace_contact', 'inquiry_link_click'],
   ['/blog/kaohsiung-pingtung-workplace-health/', 'wh_local', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
   ['/workplace-health/estimator/', 'wh_estimate', '/workplace-health/estimator/#contact', 'workplace_contact', 'inquiry_link_click'],
 ]) {
@@ -108,3 +109,51 @@ for (const [pathname, page, href, target, event] of [
 }
 assert.equal(run({location:{pathname:'/blog/'}}).hasClickHandler, false);
 console.log('Verified employer links, FAQ and no collection on article search.');
+for (const route of ['workplace-health', 'workplace-health/estimator']) {
+  for (const [dir, enabled] of [[production ? 'dist' : 'dist-events-test', true], [production ? 'dist-events-disabled' : 'dist', false]]) {
+    const html = readFileSync(dir+'/'+route+'/index.html', 'utf8');
+    const form = html.match(/<form\b[^>]*\bid="inquiry"[^>]*>/)?.[0];
+    assert.ok(form);
+    assert.equal(form.includes('data-count-results="true"'),enabled,dir+'/'+route);
+  }
+}
+
+// Run the bundled form without a browser or network. Simulate Turnstile and mail locally.
+async function verifyForm(route, mode) {
+  const dir = mode === 'off' ? (production ? 'dist-events-disabled' : 'dist') : (production ? 'dist' : 'dist-events-test');
+  const origin = mode === 'preview' ? 'https://preview.pages.dev'
+    : ['local','loopback'].includes(mode) ? 'http://127.0.0.1' : 'https://www.drcyc.io';
+  const location = new URL('/'+route+'/', origin);
+  const navigator = {doNotTrack:mode === 'dnt' ? '1' : '0', globalPrivacyControl:mode === 'gpc'};
+  const values = {'ask-region':'高雄市',industry:'測試','ask-workers':'2',reply:'demo@example.org',topic:'首次安排臨場服務與費用'};
+  const nodes = new Map(), calls = [], urls = [];
+  function element(id) {
+    if (!nodes.has(id)) nodes.set(id, {
+      value:values[id] ?? '', dataset:{}, hidden:false, hasAttribute:()=>mode === 'local',
+      addEventListener(key, fn){this[key]=fn;}, focus(){}, reset(){}, querySelector:element,
+      querySelectorAll(){return [];}, toggleAttribute(){},
+    });
+    return nodes.get(id);
+  }
+  const document = {getElementById:element,addEventListener(){},createElement:()=>({}),
+    head:{append(e){calls.push('challenge');e.onload();}}};
+  const window = {addEventListener(){},turnstile:{render(_,options){options.callback('test');return 'test';},reset(){}}};
+  const fetch = async (url,options)=>{
+    urls.push(url);
+    calls.push(options.method === 'POST' ? options.headers['X-Inquiry-Page'] ?? 'no-header' : 'get');
+    return {status:200,ok:true,json:async()=>({sitekey:'test',status:'delivered',localReceipt:'test'})};
+  };
+  if (mode !== 'off') element('inquiry').dataset.countResults='true';
+  runInNewContext(readClient(dir,route,true),{location,navigator,window,document,fetch,setTimeout,clearTimeout,AbortSignal});
+  await new Promise(resolve=>setImmediate(resolve));
+  await element('inquiry').submit({preventDefault(){}});
+  const page = route.endsWith('estimator') ? 'wh_estimate' : 'workplace';
+  const expected = ['preview','loopback'].includes(mode) ? [] : mode === 'local' ? ['no-header']
+    : ['get','challenge',mode === 'production' ? page : 'no-header'];
+  assert.deepEqual(calls,expected,route+' '+mode);
+  assert.ok(urls.every(url=>url==='/api/workplace-inquiry'));
+}
+for (const route of ['workplace-health','workplace-health/estimator']) {
+  for (const mode of ['production','preview','loopback','local','dnt','gpc','off']) await verifyForm(route,mode);
+}
+console.log('Verified 14 bundled form scenarios without network access.');
