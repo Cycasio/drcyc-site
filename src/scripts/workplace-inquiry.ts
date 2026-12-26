@@ -48,14 +48,18 @@ export function initInquiry() {
   }
   const field=(key:string)=>el<HTMLInputElement>(['region','workers','exposed','nurse'].includes(key)?'ask-'+key:key);
   function selectTopic() {
-    const option=Object.entries(topicLinks).find(([key])=>location.hash==='#contact-'+key);
+    // Preserve bookmarks from the former topic pages without offering those services.
+    const legacy = /^#contact-(plans|hazards|ergonomics|violence)$/.test(location.hash);
+    const option = legacy ? topicLinks.needs
+      : Object.entries(topicLinks).find(([key])=>location.hash==='#contact-'+key)?.[1];
     if (!option || busy) return;
+    if (legacy) el('contact').scrollIntoView({block:'start'});
     if (fields.hidden) {
       fields.hidden=false;
       again.hidden=true;
       resetChallenge?.();
     }
-    field('topic').value=option[1];
+    field('topic').value=option;
     field('topic').dispatchEvent(new Event('input',{bubbles:true}));
   }
   function read():Inquiry {

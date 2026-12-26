@@ -92,6 +92,7 @@ for (const [pathname, page, href, target, event] of [
   ['/services/', 'services', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
   ['/faq/', 'faq', '/workplace-health/estimator/', 'workplace_estimator', 'estimator_link_click'],
   ['/blog/hearing-conservation-program/', 'hearing', 'mailto:cyc@edfm.org?body=never-send', 'workplace_email', 'inquiry_click'],
+  ['/blog/workplace-health-contract/', 'wh_contract', '/workplace-health/#contact-renewal', 'workplace_contact', 'inquiry_link_click'],
   ['/blog/workplace-health-nurse/', 'wh_nurse', '/workplace-health/#contact-nurse', 'workplace_contact', 'inquiry_link_click'],
   ['/blog/kaohsiung-pingtung-workplace-health/', 'wh_local', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
   ['/workplace-health/estimator/', 'wh_estimate', '/workplace-health/estimator/#contact', 'workplace_contact', 'inquiry_link_click'],
@@ -125,7 +126,7 @@ async function verifyForm(route, mode) {
     : ['local','loopback'].includes(mode) ? 'http://127.0.0.1' : 'https://www.drcyc.io';
   const location = new URL('/'+route+'/', origin);
   const navigator = {doNotTrack:mode === 'dnt' ? '1' : '0', globalPrivacyControl:mode === 'gpc'};
-  const values = {'ask-region':'高雄市',industry:'測試','ask-workers':'2',reply:'demo@example.org',topic:'首次安排臨場服務與費用'};
+  const values = {'ask-region':'高雄市',industry:'測試','ask-workers':'2',reply:'demo@example.org',topic:'確認服務需求、次數與費用'};
   const nodes = new Map(), calls = [], urls = [];
   function element(id) {
     if (!nodes.has(id)) nodes.set(id, {
