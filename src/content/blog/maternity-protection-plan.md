@@ -2,7 +2,7 @@
 title: "母性健康保護計畫怎麼做？懷孕、夜班、產後復工與哺乳安排"
 description: "公司接到懷孕通知，下一班怎麼排？從夜班限制、工作危害評估到醫師面談，整理三份官方表單、產後復工與哺乳時間，附人資與職護分工範例。"
 pubDate: 2026-05-01
-updatedDate: 2026-12-25
+updatedDate: 2026-12-26
 author: "陳昱彰醫師"
 tags: ["母性保護", "職業醫學", "懷孕員工", "勞工健康", "臨場服務", "職業安全衛生法"]
 category: "職業醫學"
@@ -76,7 +76,7 @@ tldr:
 
 回到倉管的例子，若已把晚班改成白班，還要確認臨時加班會不會超過晚上 10 點、搬貨工作由誰接手、調整後是否仍有不適。把負責人、執行日期與下次確認時間記下來。相關文件與紀錄至少保存 3 年。
 
-[公司已有職護，如何和臨場醫師分工？](/blog/workplace-health-nurse/) 高雄、屏東的企業若想討論排班或訪視，可先提供工作內容和班別，請勿寄送員工的健康資料。
+[公司已有職護，如何和臨場醫師分工？](/blog/workplace-health-nurse/) 高雄、屏東企業若要安排醫師到場，可先說明工作地點和希望訪視的時段，請勿寄送員工的健康資料。
 
 <p><a href="/workplace-health/#contact" data-site-target="workplace_contact">填寫企業洽詢表</a>　陳昱彰醫師信箱　<!--email_off--><a href="mailto:cyc@edfm.org" data-site-target="workplace_email">cyc@edfm.org</a><!--/email_off--></p>
 

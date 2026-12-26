@@ -2,7 +2,7 @@
 title: "聽力保護計畫怎麼做？85 分貝、100 人門檻與噪音特殊健檢"
 description: "公司有 120 人，只有 8 人接觸噪音，要做聽力保護計畫嗎？比較 85 分貝的監測與防護門檻，說明耳塞怎麼選、特殊健檢時機與第三級管理的後續處理。"
 pubDate: 2026-05-01
-updatedDate: 2026-12-25
+updatedDate: 2026-12-26
 author: "陳昱彰醫師"
 tags: ["聽力保護計畫", "噪音作業", "職業性聽損", "特殊健檢", "職業醫學", "耳塞NRR", "聽力保護", "臨場服務"]
 category: "職業醫學"
@@ -76,7 +76,7 @@ tldr:
 
 先整理各區作業內容、班別、噪音監測結果和需追蹤的人數。臨場醫護人員可協助規劃健康指導與追蹤，依法需職業醫學科專科醫師判定的事項，應安排相應專科醫師處理。
 
-另可查閱[特別危害健康作業怎麼認定](/blog/special-health-hazards/)及[滿 100 人的醫護配置](/blog/workplace-health-100/)。高雄、屏東企業可來信討論需求。初次洽詢請勿附上個人聽力圖或健檢報告。
+另可查閱[特別危害健康作業怎麼認定](/blog/special-health-hazards/)及[滿 100 人的醫護配置](/blog/workplace-health-100/)。高雄、屏東企業可洽詢臨場醫師到場時間與費用。初次洽詢請勿附上個人聽力圖或健檢報告。
 
 <p><a href="/workplace-health/#contact" data-site-target="workplace_contact">填寫企業洽詢表</a>　陳昱彰醫師信箱　<!--email_off--><a href="mailto:cyc@edfm.org" data-site-target="workplace_email">cyc@edfm.org</a><!--/email_off--></p>
 

@@ -1,3 +1,4 @@
+import { topicLinks } from '../functions/_shared/workplace-inquiry.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleSiteEvent } from '../functions/api/site-events.ts';
@@ -166,13 +167,13 @@ test('employer inline actions and FAQs are scoped to the correct routes and anch
 
 test('only known employer topic anchors can use the existing inquiry event',()=>{
   const target=SITE_ORIGIN+'/workplace-health/#contact-';
-  for (const key of ['plans','ergonomics','violence','hazards','team','nurse']) {
+  for (const key of Object.keys(topicLinks)) {
     assert.equal(linkTarget(target+key,'workplace_contact','workplace'),'workplace_contact');
   }
-  for (const bad of ['','plans@invalid','team?a=1','other']) {
+  for (const bad of ['','plans','ergonomics','violence','hazards','plans@invalid','team?a=1','other']) {
     assert.equal(linkTarget(target+bad,'workplace_contact','workplace'),undefined);
   }
-  assert.equal(linkTarget(target+'plans','workplace_contact','wh_estimate'),undefined);
+  assert.equal(linkTarget(target+'needs','workplace_contact','wh_estimate'),undefined);
 });
 
 test('services contact links count as clicks; browser event endpoint cannot claim a delivery',async()=>{

@@ -10,27 +10,26 @@ const faqs = [
  ['公司滿 100 人，先查什麼？','先核對事業類別與特別危害健康作業人數。若有 100–299 名勞工，從事特別危害健康作業者未滿 50 人，一般可對照附表四查醫師與護理人員的臨場頻率。多據點或管理方式不同時，先釐清人數如何計算。'],
  ['高雄、屏東的企業都能洽詢嗎？','主要洽詢地區為高雄市與屏東縣。請說明實際工作場所、交通與輪班情形，服務範圍、檔期和人員由承辦機構確認。'],
  ['公司還沒有職護，能一起洽詢嗎？','可以一起提出醫師和職護的需求。陳昱彰醫師可先協助釐清需要的服務，能否同時安排醫師和護理人員、各自的場次與費用，須由承辦機構確認。'],
- ['屏東新設工廠滿 50 人，可以先找誰評估？','請先核對廠內實際作業及暴露人數。僱用 50 至 99 人且無人從事特別危害健康作業的企業，可向職災預防及重建中心洽詢免費臨場健康輔導，電話 0800-068-580。需要醫師評估或協助規劃訪視，可在本頁洽詢陳昱彰醫師。'],
+ ['屏東新設工廠滿 50 人，可以先找誰評估？','請先核對廠內實際作業及暴露人數。僱用 50 至 99 人且無人從事特別危害健康作業的企業，可向職災預防及重建中心洽詢免費臨場健康輔導，電話 0800-068-580。如需安排臨場訪視，可在本頁洽詢陳昱彰醫師。'],
  ['公司已有職護，可以只詢問醫師安排嗎？','可以。高雄、屏東企業可向陳昱彰醫師洽詢醫師到場服務。請先核對原合約及訪視紀錄，再討論醫師和職護如何分工。正式特約與人員派任由符合規定的機構辦理。'],
  ['臨場健康服務一年多少錢？','先分別估算醫師及護理人員的場次，再請機構列出每場時間、單價、交通、紀錄及額外服務費。補助須另行申請，實際費用依正式報價確認。'],
- ['可以協助處理職業傷病認定嗎？','可先整理工作史、暴露資料與健康狀況，討論復工與工作調整。涉及正式職業病診斷、因果關係認定或特定證明時，轉介職業醫學科專科醫師或職業傷病診治專責醫療機構。'],
+ ['合約快到期，想更換合作醫師，要先準備什麼？','可先整理合約到期日、今年醫師已到場的次數，以及希望下次訪視的月份。職護若已另外安排，洽詢時一併說明即可。實際交接日期由承辦機構確認。'],
 ];
 const paths = [
- ['新公司或新設工廠','第一次辦理要準備什麼？','new-factory-health-service'],
- ['員工剛滿 50 人','哪些公司需要醫師和職護？','workplace-health-50'],
- ['員工滿 100 人','各類事業一年需要幾場？','workplace-health-100'],
- ['公司已有職護','怎麼安排醫師到場？','workplace-health-nurse'],
- ['準備編列年度預算','如何估算場次與費用？','workplace-health-cost'],
+ ['新公司或新設工廠','第一次安排臨場服務要準備什麼？','new-factory-health-service'],
+ ['員工剛滿 50 人','公司需要安排醫師和職護嗎？','workplace-health-50'],
+ ['公司已有職護','可以只安排醫師到場嗎？','workplace-health-nurse'],
+ ['合約即將到期','續約或更換醫師前要確認什麼？','workplace-health-contract'],
 ];
 const topics = [
  ['人數與作業',[
  ['workplace-health-50','剛滿 50 人的判斷方式'],['workplace-health-100','100 人、200 人的服務頻率'],['special-health-hazards','哪些是特別危害健康作業？'],['new-factory-health-service','新廠第一次訪視準備'],['workplace-inspection-records','勞動檢查前的文件整理']]],
  ['找團隊與續約',[
  ['kaohsiung-pingtung-workplace-health','高雄、屏東怎麼找臨場服務？'],['workplace-health-nurse','已有職護，怎麼找臨場醫師？'],['workplace-health-cost','報價、預算與補助'],['workplace-health-contract','特約機構資格與合約'],['workplace-health-2027','2027 年新制與跨年度合約']]],
- ['現場健康管理',[
+ ['臨場訪視與職場衛教',[
  ['workplace-health-guide','臨場健康服務入門'],['four-plans-occupational-health-overview','職安四大計畫總覽'],['hearing-conservation-program','聽力保護'],['overwork-prevention-plan','異常工作負荷'],['ergonomic-hazard-prevention-plan','人因性危害'],['workplace-violence-prevention-plan','職場不法侵害'],['maternity-protection-plan','母性健康保護']]],
 ] as const;
-const description='高雄、屏東公司滿 50 人、100 人，如何安排醫師和職護？免費試算臨場服務頻率、下載年度清單，向具勞工健康服務醫師資格的陳昱彰醫師洽詢企業合作與費用。';
+const description='高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司、員工剛滿 50 人、已有職護或準備續約，都能先試算醫師與職護的到場次數，再討論時段與費用。';
 const schema = [
  workplaceService,
  {'@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
@@ -43,8 +42,8 @@ const schema = [
       <div>
         <p class="label">高雄市　／　屏東縣</p>
         <h1>企業臨場健康服務</h1>
-        <h2>公司滿 50 人或 100 人，怎麼安排醫師和職護？</h2>
-        <p class="copy">公司已有職護，可以單獨洽詢醫師到場。若是第一次安排臨場服務，陳昱彰醫師可依公司人數和作業內容，協助釐清醫師與職護各需要到場幾次。</p>
+        <h2>高雄、屏東的公司，怎麼找臨場醫師？</h2>
+        <p class="copy">公司第一次安排臨場服務，或員工剛滿 50 人，可以先試算醫師和職護一年各要來幾次。已有職護，或打算在合約到期後更換醫師，也可以直接向陳昱彰醫師洽詢。</p>
         <div class="actions">
           <a class="action" href="#contact" data-site-target="workplace_contact">洽詢陳醫師到場及費用 <span aria-hidden="true">→</span></a>
           <a class="action outline" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算臨場服務次數</a>
@@ -52,7 +51,7 @@ const schema = [
         <div class="byline"><img src="/images/portrait.jpg" alt="" width="60" height="60"/><div><a href="/about/">陳昱彰醫師</a> · 具勞工健康服務醫師資格<small>家庭醫學科專科醫師、職業醫學科訓練醫師</small></div></div>
       </div>
       <aside>
-        <h2>你想先了解哪一項？</h2>
+        <h2>企業常見情況</h2>
         {paths.map(([title,note,slug],i)=><a href={'/blog/'+slug+'/'}>
           <span class="num">0{i+1}</span><span>{title}<small>{note}</small></span><span aria-hidden="true">→</span>
         </a>)}
@@ -64,22 +63,27 @@ const schema = [
     <h2>臨場服務怎麼安排？</h2>
     <div class="three arrangements">
       <div>
+        <h3>第一次安排臨場服務</h3>
+        <p>請提供工作地點、勞工總人數和主要作業。還不確定需要幾次服務，可以先<a href="#contact-needs" data-site-target="workplace_contact">詢問場次與費用</a>。</p>
+        <a href="#contact-first" data-site-target="workplace_contact">洽詢首次臨場服務</a>
+      </div>
+      <div>
         <h3>公司已有職護</h3>
-        <p>若合約只含護理服務，或公司自行聘僱職護，可向陳昱彰醫師單獨洽詢到場時間，討論健檢追蹤、工作調整與復工安排。</p>
-        <a href="#contact-nurse" data-site-target="workplace_contact">填表洽詢陳昱彰醫師</a>
+        <p>公司已聘有職護，或原合約只包含護理服務，可單獨洽詢醫師到場。尚未安排職護，也可<a href="#contact-team" data-site-target="workplace_contact">一起洽詢醫師與職護</a>。</p>
+        <a href="#contact-nurse" data-site-target="workplace_contact">洽詢陳昱彰醫師到場</a>
       </div>
       <div>
-        <h3>醫師和職護都還沒安排</h3>
-        <p>請提供工作地點、員工人數和主要作業。可一併提出醫師及職護的需求，再由承辦機構確認能否安排、各自的場次、交通費及報價。</p>
-        <a href="#contact-team" data-site-target="workplace_contact">洽詢醫師與職護的安排</a>
-      </div>
-      <div>
-        <h3>新設工廠或剛擴編</h3>
-        <p>先釐清現有人數、預計到職月份與工作內容。若不確定哪些作業屬於特別危害健康作業，可以先說明製程，不必自行猜測人數。</p>
-        <a href="#contact-hazards" data-site-target="workplace_contact">洽詢作業風險及人數認定</a>
+        <h3>續約或更換合作醫師</h3>
+        <p>先核對現有合約到期日和今年已完成的場次。填表時可在選填欄位提供希望開始的月份，方便確認下次訪視的時間。</p>
+        <a href="#contact-renewal" data-site-target="workplace_contact">洽詢續約或更換醫師</a>
       </div>
     </div>
-    <p class="hint">陳昱彰醫師提供需求評估。正式特約由企業委託<a href={reference.institution}>符合規定的機構</a>辦理，並由機構指派合格人員。填表洽詢不代表已簽約或排定訪視。</p>
+    <p class="hint">正式特約由企業委託<a href={reference.institution}>符合規定的機構</a>辦理，並由機構指派合格人員。實際人選、費用及訪視日期由承辦機構確認。</p>
+    <div class="visit">
+      <h3>臨場醫師到公司會做什麼？</h3>
+      <p>醫師會到工作現場了解員工平常怎麼工作，也會提供健康諮詢。例如倉儲人員每天反覆搬貨，醫師可和職護、職安人員一起觀察搬運動作，討論貨架高度或搬運方式能否調整。</p>
+      <p>視工作內容與員工需求，訪視時也可討論人因性危害預防、輪班與加班等異常工作負荷的預防，以及母性健康保護。</p>
+    </div>
     <div class="factory" id="factory">
       <h3>屏東新廠剛滿 50 人，一定要簽約嗎？</h3>
       <p>假設工廠直接僱用 50 人，只有一個工作場所。若無人從事特別危害健康作業，依一般規定無須配置醫護人員，仍須辦理適用的健康保護措施。可洽<a href={reference.free}>職災預防及重建中心免費臨場健康輔導</a>，電話 <a href="tel:0800068580">0800-068-580</a>。</p>
@@ -118,8 +122,10 @@ const schema = [
 <style>
   .arrangements>div {display:flex;flex-direction:column;align-items:start}
   .arrangements p {margin-bottom:1rem}
-  .arrangements a {display:inline-flex;align-items:center;margin-top:auto;min-height:44px}
+  .arrangements>div>a {display:inline-flex;align-items:center;margin-top:auto;min-height:44px}
   .arrangements + .hint {margin-top:1.25rem}
+  .visit {margin-top:2rem;border-top:1px solid var(--line);padding-top:1.5rem}
+  .visit p {margin-top:.65rem}
   .factory {margin:2rem 0;padding:clamp(18px,3vw,30px);border-radius:16px;background:var(--soft);scroll-margin-top:6rem}
   .factory p {margin-top:.75rem}
   .hero {background:linear-gradient(115deg,#eff7f8 26%,#e1f1ed);border-bottom:1px solid var(--line)}

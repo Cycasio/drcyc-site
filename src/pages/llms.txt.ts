@@ -14,7 +14,8 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - 預約掛號: https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675
 - 陳昱彰醫師企業洽詢信箱：cyc@edfm.org
 - [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約由符合規定的機構辦理。
-- [已有職護，洽詢陳昱彰醫師到場](https://www.drcyc.io/workplace-health/#contact-nurse) 高雄、屏東企業可提出健檢異常追蹤、復工及工作適性評估需求。到場人員與日期由承辦機構確認。
+- [已有職護，洽詢陳昱彰醫師到場](https://www.drcyc.io/workplace-health/#contact-nurse) 已有職護的企業可單獨洽詢醫師到場，時間與人選由承辦機構確認。
+- [年度續約或更換合作醫師](https://www.drcyc.io/workplace-health/#contact-renewal) 請先核對合約到期日和今年已完成的場次。
 - [陳昱彰醫師健康講座邀約](https://www.drcyc.io/speaking/#invitation) 與企業特約、醫院門診掛號分開辦理。
 - Facebook: https://facebook.com/lazydr
 - Instagram: @lazydr.cyc
@@ -94,7 +95,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 const FOOTER = `## 核心服務
 
-1. **企業臨場健康服務** — 協助高雄、屏東企業評估工作危害、推動職場健康四大計畫與員工健康管理。四項書面計畫的適用條件不同。正式特約由符合規定的機構指派合格人員。
+1. **企業臨場健康服務** — 高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司、剛滿 50 人、已有職護或準備續約的企業，可先試算醫師與職護到場次數，再討論時間和費用。正式特約及人員派任由符合規定的機構辦理。
 2. **減重管理門診**（https://www.drcyc.io/weight-loss/）— 整合飲食、運動、壓力管理、睡眠調整與藥物治療（如口服 Contrave，或 GIP/GLP-1 雙受體促效劑猛健樂 Mounjaro），以行為科學方法輔助
 3. **骨質疏鬆門診**（https://www.drcyc.io/osteoporosis/）— 骨密度、骨折風險、次發原因、治療與跌倒預防策略
 4. **高階健康檢查** — 結合行為科學的個人化健檢解讀
@@ -150,7 +151,7 @@ A: 整合飲食調整、運動處方、壓力管理、改善睡眠與藥物治�
 A: 結合 COM-B 模型、動機式晤談等行為改變技術，幫助病患從能力（Capability）、機會（Opportunity）、動機（Motivation）三方面建立能長期維持的健康習慣。
 
 **Q: 企業臨場服務包含什麼？**
-A: 協助企業辦理人因性危害、異常工作負荷與不法侵害預防及母性健康保護。四項書面計畫的適用條件不同，須依作業風險、人數與配置逐項確認。
+A: 醫師到工作現場訪視，並提供員工健康諮詢。訪視時可依工作內容討論搬運姿勢、輪班與加班造成的工作負荷，以及母性健康保護。
 
 **Q: 如何聯絡陳醫師？**
 A: Facebook 粉專 @lazydr、Email cyc@edfm.org；看診可透過義大醫院線上掛號 https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675 ，或致電旗山大政診所 07-662-2588 預約週五夜診。

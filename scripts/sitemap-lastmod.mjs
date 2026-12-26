@@ -44,9 +44,9 @@ export const staticDates = new Map([
   ['/workplace-health/estimator/', '2026-12-26'],
   ['/workplace-health/', '2026-12-26'],
   ['/speaking/', '2026-12-26'],
-  ['/', '2026-12-15'],
+  ['/', '2026-12-26'],
   ['/faq/', '2026-12-26'],
-  ['/conditions/', '2026-12-14'],
+  ['/conditions/', '2026-12-26'],
   ['/tools/bmr/', '2026-12-15'],
   ['/tools/body-fat/', '2026-12-15'],
   ['/tools/weight-progress/', '2026-12-15'],
@@ -54,5 +54,5 @@ export const staticDates = new Map([
   ['/tools/glp1-eligibility/', '2026-12-15'],
   ['/blog/health-tools/tdee-calculator/', '2026-12-15'],
   ['/blog/health-tools/cv-risk-calculator/', '2026-12-14'],
-  ['/blog/health-tools/overwork-risk-calculator/', '2026-12-14'],
+  ['/blog/health-tools/overwork-risk-calculator/', '2026-12-26'],
 ]);

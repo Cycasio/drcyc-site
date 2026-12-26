@@ -199,3 +199,33 @@ test('a statistics failure never changes a mail receipt or retries a message', a
   assert.equal(res.status,200);assert.equal(calls,2);assert.equal(writes,1);
   assert.deepEqual(await res.json(),{status:'delivered'});
 });
+
+test('only general employer arrangements are offered and each reaches the fixed subject unchanged',async()=>{
+  const expected = ['首次安排臨場健康服務','已有職護，希望安排醫師','希望同時安排醫師與職護','年度續約或更換合作醫師','確認服務需求、次數與費用'];
+  assert.deepEqual(topics,expected);
+  for(const topic of expected) {
+    let messages=0;
+    const res=await handleInquiry(post({...payload,fields:{...fields,topic,nurse:''}}),env,async(url,options)=>{
+      if(url.includes('siteverify')) return Response.json(verified);
+      const mail=JSON.parse(String(options.body));
+      assert.equal(mail.subject,'陳昱彰醫師官網｜'+topic);
+      assert.ok(mail.text.includes('洽詢項目　'+topic));
+      messages++;
+      return Response.json(accepted);
+    });
+    assert.equal(res.status,200);
+    assert.equal(messages,1);
+  }
+});
+test('retired standalone topics cannot reach verification, email or event collection',async()=>{
+  const events:unknown[]=[];
+  let calls=0;
+  for(const topic of ['職安四大計畫與現場評估','人因性危害評估與工作改善','職場不法侵害預防及後續關懷','作業風險及人數確認','勞工健檢異常追蹤與健康分級管理']){
+    const request=post({...payload,fields:{...fields,topic}});
+    request.headers.set('X-Inquiry-Page','workplace');
+    const response=await handleInquiry(request,collect(events),async()=>{calls++;return blocked();});
+    assert.equal(response.status,400);
+  }
+  assert.equal(calls,0);
+  assert.deepEqual(events,[]);
+});
