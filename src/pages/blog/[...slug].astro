@@ -47,7 +47,8 @@ const isEmployerGuide = post.data.tags?.includes('企業實務指南');
 const firstTag = post.data.tags?.[0];
 
 // These guides explain prevention. Keep the links educational, without individual assignments.
-const guideOnly = ['four-plans-occupational-health-overview','ergonomic-hazard-prevention-plan','workplace-violence-prevention-plan'].includes(post.id);
+const isWorkplaceCase = isWorkplace && post.data.tags?.includes('職場實務');
+const guideOnly = isWorkplaceCase || ['four-plans-occupational-health-overview','ergonomic-hazard-prevention-plan','workplace-violence-prevention-plan'].includes(post.id);
 const employerLinks:Record<string,[keyof typeof topicLinks,string,string]> = {
   'workplace-health-nurse':['nurse','洽詢醫師到場時間','公司已有職護，可單獨洽詢醫師到場。請說明工作地點、主要作業及希望開始的月份。'],
   'new-factory-health-service':['first','洽詢首次臨場服務','新公司或新廠第一次安排訪視，可先說明工作地點、人數和主要作業。'],
@@ -220,7 +221,7 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
         <!-- TL;DR callout(AI 摘要引擎與行動讀者的「30 秒答案」) -->
         {post.data.mobileToc && h2Headings.length > 0 && (
           <details class="lg:hidden mb-6 rounded-xl border border-slate-200 bg-white p-4" data-mobile-toc>
-            <summary class="cursor-pointer font-bold text-teal-700">{isWorkplace ? '本文目錄與法規依據' : '本文目錄・快速跳到研究或參考文獻'}</summary>
+            <summary class="cursor-pointer font-bold text-teal-700">{isWorkplaceCase ? '本文目錄與參考資料' : isWorkplace ? '本文目錄與法規依據' : '本文目錄・快速跳到研究或參考文獻'}</summary>
             <nav aria-label="本文目錄" class="mt-3 flex flex-col gap-1">
               {h2Headings.map((heading) => (
                 <a href={`#${heading.slug}`} class="block py-2 text-sm text-slate-700 underline underline-offset-4">{heading.text}</a>
@@ -246,7 +247,7 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
           </aside>
         )}
 
-        {isWorkplace && (
+        {isWorkplace && !isWorkplaceCase && (
           <aside class="mb-8 flex flex-wrap gap-3 items-center justify-between rounded-xl border border-teal-200 bg-white p-4" aria-label="企業工具">
             <a class="font-bold text-teal-800 underline underline-offset-4" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師與職護到場次數 →</a>
             <a class="font-bold text-teal-800 underline underline-offset-4" href={categoryCta.href} data-site-target={guideOnly ? undefined : 'workplace_contact'}>{guideOnly ? '了解企業臨場服務' : workplaceLink?.[1] ?? '高雄、屏東企業洽詢'}</a>
@@ -269,7 +270,7 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
         </aside>}
 
         <!-- Article Content -->
-        <div class="article-content">
+        <div class="article-content" data-compact-tables={isWorkplaceCase || undefined}>
           <Content />
         </div>
 
@@ -549,8 +550,11 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
     overflow-wrap: anywhere;
   }
   @media (max-width: 639px) {
-    .article-table-hint {
+    .article-table-hint:not([hidden]) {
       display: block;
+    }
+    .article-content[data-compact-tables] :is(th, td) {
+      padding: 0.6rem;
     }
     .article-content table.evidence-summary,
     .evidence-summary tbody {
@@ -608,6 +612,21 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
     table.before(hint);
     table.replaceWith(scrollRegion);
     scrollRegion.appendChild(table);
+
+    if (table.closest('[data-compact-tables]')) {
+      const syncHint = () => {
+        const fits = scrollRegion.scrollWidth <= scrollRegion.clientWidth;
+        hint.hidden = fits;
+        scrollRegion.tabIndex = fits ? -1 : 0;
+        if (fits) scrollRegion.removeAttribute('aria-describedby');
+        else scrollRegion.setAttribute('aria-describedby', hint.id);
+      };
+      scrollRegion.setAttribute('aria-label', `第 ${index + 1} 個資料表`);
+      syncHint();
+      const observer = new ResizeObserver(syncHint);
+      observer.observe(scrollRegion);
+      observer.observe(table);
+    }
   });
 
   const tocLinks = document.querySelectorAll('.toc-link');

@@ -9,7 +9,8 @@ const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
     || Number(b.id === 'workplace-health-50') - Number(a.id === 'workplace-health-50'))
   // Keep a series from occupying all three positions on the general clinic homepage.
-  .filter((post, i, all) => !post.data.tags?.includes('企業實務指南') || i === all.findIndex(p => p.data.tags?.includes('企業實務指南')))
+  .filter((post, i, all) => ['企業實務指南', '職場實務'].every(tag =>
+    !post.data.tags?.includes(tag) || i === all.findIndex(p => p.data.tags?.includes(tag))))
   .slice(0, 3);
 
 const faqs = [

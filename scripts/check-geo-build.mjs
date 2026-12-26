@@ -103,6 +103,22 @@ console.log('Employer services: calculator, worksheet and ' + employerGuides.len
 const workplacePosts = [...articleDates('src/content/blog').keys()].filter(route =>
   /^category: ["']?(職場健康|職業醫學)["']?$/m.test(readFileSync('src/content' + route.slice(0,-1) + '.md', 'utf8')));
 assert.ok(workplacePosts.length >= 18);
+// A batch of new workplace cases must stay discoverable without displacing
+// the whole homepage or putting a sales prompt before the article.
+const practicalCases = workplacePosts.filter(route =>
+  readFileSync('src/content' + route.slice(0, -1) + '.md', 'utf8').split('\n---')[0].includes('職場實務'));
+assert.ok(practicalCases.length >= 12);
+const homepage = read('/');
+const articleIndex = read('/blog/');
+assert.ok(practicalCases.filter(route => homepage.includes('href="' + route + '"')).length <= 1);
+for (const route of practicalCases) {
+  const html = read(route);
+  const article = html.match(/<article\b[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.ok(articleIndex.includes('href="' + route + '"') && llms.includes(route), route);
+  assert.ok(article.includes('參考資料') && article.includes('id="faq"'), route);
+  assert.ok(article.includes('href="/workplace-health/#cooperation-process"'), route);
+  assert.doesNotMatch(article, /aria-label="企業工具"|data-site-target="workplace_contact"/, route);
+}
 let emailCount = 0;
 for (const route of workplacePosts) {
   const html = read(route);
