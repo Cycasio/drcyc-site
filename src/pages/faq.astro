@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PublicContactText from '../components/PublicContactText.astro';
 
 const SITE = 'https://www.drcyc.io';
 const pageUrl = `${SITE}/faq/`;
@@ -161,11 +162,12 @@ const categories = [
       },
       {
         q: '可以協助企業辦四大計畫或聽力保護的職場講座嗎？',
-        a: '可以。陳醫師提供四大計畫說明、過勞預防、人因性危害、聽力保護、職場心理健康等職安教育訓練課程，可依貴公司產業別、勞工類型客製化內容。南部企業洽詢：cyc@edfm.org。',
+        a: '可以。陳醫師提供四大計畫說明、過勞預防、人因性危害、聽力保護、職場心理健康等職安教育訓練課程，可依貴公司產業別、勞工類型客製化內容。企業講座可來信 cyc@edfm.org 邀約。',
       },
       {
-        q: '可以協助處理職業傷病認定嗎？',
-        a: '可先協助整理工作史、暴露資料與健康狀況，進行工作與健康相關性的初步評估，並提供復工與工作調整建議。若涉及正式職業病診斷、因果關係認定或特定證明文件，會依個案需求轉介職業醫學科專科醫師或職業傷病診治專責醫療機構。',
+        q: '公司還沒有職護，可以同時洽詢醫師和職護嗎？',
+        a: '可以。填寫企業洽詢表時，請選「希望同時安排醫師與職護」，並提供工作地點、人數與主要作業。實際人選、時間和費用由承辦機構確認。',
+        guide: 'workplace-health-contract', label: '了解特約機構與合約注意事項',
       },
       {
         q: '高雄、屏東的臨場服務費用怎麼估？',
@@ -293,7 +295,7 @@ const description = '陳昱彰醫師常見問題彙整：藥物減重（猛健�
         </div>
         {cat.id === 'workplace' && (
           <div class="flex flex-wrap gap-x-6 gap-y-2 py-3 text-teal-800 font-bold">
-            <a href="/workplace-health/estimator/" data-site-target="workplace_estimator">試算全年臨場場次 →</a>
+            <a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師與職護的全年到場次數 →</a>
             <a href="/workplace-health/#contact" data-site-target="workplace_contact">企業合作洽詢 →</a>
           </div>
         )}
@@ -305,7 +307,7 @@ const description = '陳昱彰醫師常見問題彙整：藥物減重（猛健�
                 <span class="text-secondary transition-transform group-open:rotate-180" aria-hidden="true">▼</span>
               </summary>
               <div class="px-5 sm:px-8 pb-6">
-                <p class="text-on-surface-variant chinese-line-height">{f.a}</p>
+                <p class="text-on-surface-variant chinese-line-height"><PublicContactText text={f.a} invitation={cat.id === 'speaking' || cat.id === 'workplace'} /></p>
                 {'guide' in f && f.guide && (
                   <a href={`/blog/${f.guide}/`} class="inline-block mt-3 text-teal-800 font-bold underline underline-offset-4">{f.label} →</a>
                 )}

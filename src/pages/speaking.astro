@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PublicContactText from '../components/PublicContactText.astro';
 import { CLIENTS, TOPICS, FORMATS, FAQ, CONTACT } from '../data/speaking';
 
 const inviteUrl = `mailto:${CONTACT.email}?subject=%E6%BC%94%E8%AC%9B%E9%82%80%E7%B4%84%20-%20%E9%99%B3%E6%98%B1%E5%BD%B0%E9%86%AB%E5%B8%AB`;
@@ -200,7 +201,7 @@ const description =
               <span class="text-teal-700 text-xl group-open:rotate-45 transition-transform">+</span>
             </summary>
             <div class="px-5 pb-5 text-sm text-slate-700 leading-relaxed chinese-line-height">
-              {f.a}
+              <PublicContactText text={f.a} invitation />
             </div>
           </details>
         ))}

@@ -3,10 +3,10 @@ import Layout from '../../layouts/Layout.astro';
 import Inquiry from '../../components/WorkplaceInquiry.astro';
 import { reference, schedule } from '../../data/workplace';
 import '../../styles/workplace.css';
-const name = '臨場健康服務需求試算器';
-const description = '公司滿 50、100、200 人，醫師與職護多久要來一次？依勞工健康保護規則附表四試算年度場次，查詢免費輔導及須另行確認的情況。';
+const name = '臨場健康服務次數免費試算';
+const description = '公司滿 50、100 或 200 人，勞工健康服務醫師和職護一年要來幾次？依《勞工健康保護規則》附表四免費估算醫師與護理人員各自到場的次數，可直接向陳昱彰醫師洽詢。';
 ---
-<Layout title={name + '｜醫師與職護一年幾次？｜陳昱彰醫師'} description={description}
+<Layout title={name + '｜醫師和職護一年要來幾次？｜陳昱彰醫師'} description={description}
   jsonLd={{'@context':'https://schema.org','@type':'WebApplication',name,description,
   url:'https://www.drcyc.io/workplace-health/estimator/',inLanguage:'zh-Hant-TW',
   author:{'@id':'https://www.drcyc.io/#person'},applicationCategory:'BusinessApplication',operatingSystem:'Web',isAccessibleForFree:true}}>
@@ -14,7 +14,8 @@ const description = '公司滿 50、100、200 人，醫師與職護多久要來�
   <section class="wrap band">
     <a class="back" href="/workplace-health/">← 高雄、屏東企業臨場健康服務</a>
     <h1>{name}</h1>
-    <p class="copy">輸入公司人數與作業情形，初步估算醫師和職護的到場頻率。試算在您的裝置上完成。若要洽詢，可將資料帶入下方表單，確認後再送出。</p>
+    <p class="copy">醫師和職護一年要來幾次？填入事業單位的勞工總人數和作業情形，分別估算兩者的到場次數。員工個人的健檢週期另有規定。</p>
+    <p class="hint">試算在您的裝置上完成。需要確認場次或費用時，可將資料帶入下方洽詢表，確認後再送出。</p>
     <div class="split calc">
       <form class="card" id="estimator" autocomplete="off">
         <div class="pair">
