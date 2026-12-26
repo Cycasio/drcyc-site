@@ -28,7 +28,7 @@
     "platformTimestamp": true,
     "retention": "3 months per official documentation; recheck on activation",
     "doNotClaim": ["Unique visitors", "Completed appointments", "Patient conversions", "Complete AI attribution"],
-    "collectionScope": "Allowlisted pages and booking/phone targets only; at most one event per target per page load.",
+    "collectionScope": "Allowlisted link clicks once per target per page load. Separate fixed server outcomes for validated employer inquiries on two pages. No form values or message IDs.",
     "sourceScope": "Current page referrer class only. No session or cross-page attribution. Missing referrer is direct_unknown."
   },
   "publicPricingCheckedOn": "2026-11-04",

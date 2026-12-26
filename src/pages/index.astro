@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PublicContactText from '../components/PublicContactText.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
 import { PACKAGE_COUNT, PACKAGE_LAST_CHECKED, PACKAGE_PRICE_LAST_CHECKED, SCREENING_LAST_CHECKED } from '../data/checkup';
@@ -162,7 +163,7 @@ const homepageFaqSchema = {
             </div>
             <h3 class="text-2xl font-bold text-primary mb-4 font-headline">企業臨場健康服務</h3>
             <p class="text-on-surface-variant chinese-line-height text-lg">
-              高雄、屏東企業剛滿 50 人或 100 人？先試算醫師和職護到場次數，再了解年度預算、職安四大計畫及合作方式。
+              高雄、屏東企業找臨場醫師，可先試算到場次數，再洽詢費用。公司已有職護可以只洽詢醫師，也可一起安排醫師與職護。
             </p>
           </div>
           <div class="mt-8 flex items-center text-secondary font-bold cursor-pointer">
@@ -362,7 +363,7 @@ const homepageFaqSchema = {
                   </div>
                 </>
               ) : (
-                <p class="text-on-surface-variant chinese-line-height">{f.a}</p>
+                <p class="text-on-surface-variant chinese-line-height"><PublicContactText text={f.a} /></p>
               )}
             </div>
           </details>

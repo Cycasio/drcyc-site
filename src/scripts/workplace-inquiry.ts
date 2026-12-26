@@ -48,14 +48,18 @@ export function initInquiry() {
   }
   const field=(key:string)=>el<HTMLInputElement>(['region','workers','exposed','nurse'].includes(key)?'ask-'+key:key);
   function selectTopic() {
-    const option=Object.entries(topicLinks).find(([key])=>location.hash==='#contact-'+key);
+    // Preserve bookmarks from the former topic pages without offering those services.
+    const legacy = /^#contact-(plans|hazards|ergonomics|violence|renewal)$/.test(location.hash);
+    const option = legacy ? topicLinks.needs
+      : Object.entries(topicLinks).find(([key])=>location.hash==='#contact-'+key)?.[1];
     if (!option || busy) return;
+    if (legacy) el('contact').scrollIntoView({block:'start'});
     if (fields.hidden) {
       fields.hidden=false;
       again.hidden=true;
       resetChallenge?.();
     }
-    field('topic').value=option[1];
+    field('topic').value=option;
     field('topic').dispatchEvent(new Event('input',{bubbles:true}));
   }
   function read():Inquiry {
@@ -133,8 +137,14 @@ export function initInquiry() {
     button.textContent='寄送中…';
     feedback('正在寄送洽詢資料，請稍候。');
     try {
+      const headers:Record<string,string> = {'Content-Type':'application/json'};
+      const nav = navigator as Navigator & {globalPrivacyControl?:boolean};
+      if (!preview && form.dataset.countResults === 'true' && nav.doNotTrack !== '1' && nav.globalPrivacyControl !== true) {
+        if (location.pathname === '/workplace-health/') headers['X-Inquiry-Page'] = 'workplace';
+        if (location.pathname === '/workplace-health/estimator/') headers['X-Inquiry-Page'] = 'wh_estimate';
+      }
       const res=await fetch(inquiryPath,{
-        method:'POST', headers:{'Content-Type':'application/json'}, credentials:'omit', referrerPolicy:'origin',
+        method:'POST', headers, credentials:'omit', referrerPolicy:'origin',
         body:JSON.stringify({fields:values,token}), redirect:'error',signal:AbortSignal.timeout(21000),
       });
       const {status:outcome, localReceipt}=await res.json();
@@ -160,9 +170,16 @@ export function initInquiry() {
     }
   });
   button.textContent=label;
-  el('preview-notice').hidden=!preview;
+  // The same static HTML serves both origins. Only previews should describe a simulation.
+  if (preview) {
+    const notice=el('preview-notice');
+    notice.textContent=localMail
+      ? '本機試寄｜請用虛構資料。送出後可閱讀測試信，關閉頁面後不保留，也不會寄到正式信箱。'
+      : '預覽版可試填，資料只留在這個頁面，不會寄信。';
+    notice.hidden=false;
+    if (localMail) receipt.querySelector('summary')!.textContent='開啟測試信件';
+  }
   const mailNotice=el('mail-notice');
-  if (localMail) el('preview-notice').textContent='本機試寄｜請用虛構資料。送出後可閱讀測試信，關閉頁面後不保留，也不會寄到正式信箱。';
   selectTopic();
   window.addEventListener('hashchange',selectTopic);
   document.addEventListener('click',event=>{

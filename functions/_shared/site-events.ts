@@ -1,4 +1,6 @@
 // Shared with the browser bundle; kept inside the isolated Functions release.
+// Keep click collection independent of the inquiry form and its validation code.
+const inquiryAnchors = ['first','nurse','team','needs'] as const;
 export const SITE_ORIGIN = 'https://www.drcyc.io';
 // Public routes only. Never accept client-supplied company attributes or mail text.
 const employerRoutes = {
@@ -53,7 +55,7 @@ const allowedPages: Partial<Record<Target, readonly string[]>> = {
   workplace_social: ['workplace','wh_estimate'],
   workplace_checklist: ['workplace','wh_cost','wh_factory'],
   workplace_estimator: ['workplace','services','tools','faq',...employerArticles],
-  workplace_contact: ['workplace','wh_estimate','faq',...employerArticles],
+  workplace_contact: ['workplace','wh_estimate','faq','services',...employerArticles],
   weight_clinic: ['tdee', 'dashboard', 'bmi', 'bmr', 'waist', 'ideal_weight', 'body_fat', 'progress', 'glp1_tool'],
 };
 function allowed(target: Target, page: string) {
@@ -96,7 +98,7 @@ export function linkTarget(href: string, marker?: string, page?: string): Target
       case 'workplace_estimator':
         return href === SITE_ORIGIN + '/workplace-health/estimator/' ? marker : undefined;
       case 'workplace_contact':
-        if (page!=='wh_estimate' && ['nurse','team','hazards','plans','ergonomics','violence']
+        if (page!=='wh_estimate' && inquiryAnchors
           .some(key=>href===SITE_ORIGIN+'/workplace-health/#contact-'+key)) return marker;
         return href === SITE_ORIGIN + (page === 'wh_estimate'
           ? '/workplace-health/estimator/#contact' : '/workplace-health/#contact') ? marker : undefined;

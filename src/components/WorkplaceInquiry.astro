@@ -16,13 +16,13 @@ import { regions, nurses, topics, topicLinks, inquiryPath } from '../../function
       <!--email_off--><a href={'mailto:'+physicianEmail} data-site-target="workplace_email">{physicianEmail}</a><!--/email_off-->
       <span aria-hidden="true">　／　</span><a href="https://www.facebook.com/lazydr" target="_blank" rel="noopener" data-site-target="workplace_social">Facebook</a>
     </div>
-    <form class="card" id="inquiry" autocomplete="off" method="post" action={inquiryPath}>
-      <p id="preview-notice" class="notice" hidden>預覽版可試填，資料只留在這個頁面，不會寄信。</p>
+    <form class="card" id="inquiry" data-count-results={import.meta.env.PUBLIC_SITE_EVENTS_ENABLED === 'true' ? 'true' : undefined} autocomplete="off" method="post" action={inquiryPath}>
+      <p id="preview-notice" class="notice" hidden></p>
       <noscript>請開啟 JavaScript 使用洽詢表，或透過其他聯絡方式洽詢。</noscript>
       <p id="refresh" role="status" class="hint" hidden>試算內容已更改，請重新帶入資料或自行填寫。</p>
       <fieldset id="inquiry-fields" disabled>
         <legend class="sr-only">企業臨場服務洽詢表</legend>
-        <label>洽詢項目<select id="topic">{topics.map(item=><option>{item}</option>)}</select></label>
+        <label>洽詢項目<select id="topic">{topics.map(item=><option selected={item===topicLinks.needs}>{item}</option>)}</select></label>
         <div class="pair">
           <label>工作地點<select id="ask-region" required><option value="">請選擇縣市</option>{regions.map(item=><option>{item}</option>)}</select></label>
           <label>產業或主要作業<input id="industry" maxlength="45" required placeholder="例如金屬加工"/></label>
@@ -52,7 +52,7 @@ import { regions, nurses, topics, topicLinks, inquiryPath } from '../../function
       </fieldset>
       <p id="inquiry-status" role="status" tabindex="-1"></p>
       <details id="local-receipt" hidden>
-        <summary>開啟測試信件</summary>
+        <summary></summary>
         <pre class="mail-text"></pre>
       </details>
       <button id="again" type="button" class="action outline" hidden>再填一份</button>

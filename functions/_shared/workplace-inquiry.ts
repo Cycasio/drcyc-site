@@ -2,14 +2,12 @@
 export const regions = ['高雄市','屏東縣','其他縣市'];
 export const nurses = ['','已有職護','尚未安排'];
 export const topicLinks = {
-  nurse: '已有職護，想安排醫師',
-  team: '醫師與職護一起安排',
-  hazards: '作業風險及人數確認',
-  plans: '職安四大計畫與現場評估',
-  ergonomics: '人因性危害評估與工作改善',
-  violence: '職場不法侵害預防及後續關懷',
+  first: '首次安排臨場健康服務',
+  nurse: '已有職護，希望安排醫師',
+  team: '希望同時安排醫師與職護',
+  needs: '確認服務需求、次數與費用',
 };
-export const topics:string[] = ['首次安排臨場服務與費用',...Object.values(topicLinks),'年度續約或報價'];
+export const topics:string[] = Object.values(topicLinks);
 export const inquiryOrigin = 'https://www.drcyc.io';
 export const inquiryPath = '/api/workplace-inquiry';
 export const challengeAction = 'workplace';
@@ -35,7 +33,7 @@ export function validateInquiry(value:unknown) {
   if (!regions.includes(f.region) || !nurses.includes(f.nurse) || !topics.includes(f.topic) || !['','yes'].includes(f.doctor)) return bad;
   if (!['','1','2','3','unknown'].includes(f.group) || !['','single','other'].includes(f.site) || Boolean(f.group)!==Boolean(f.site)) return bad;
   if (f.topic===topicLinks.nurse && f.nurse==='尚未安排') {
-    return error('nurse','您選了「已有職護，想安排醫師」，請確認職護配置或更改洽詢項目。');
+    return error('nurse',`您選了「${topicLinks.nurse}」，請確認職護配置或更改洽詢項目。`);
   }
   if (!f.industry || f.industry.length>45) return error('industry','請填寫產業或主要作業，最多 45 字。');
   if (!/^[0-9]{1,8}$/.test(f.workers) || Number(f.workers)<1) return error('workers','請輸入至少 1 人的整數。');

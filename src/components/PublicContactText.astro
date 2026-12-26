@@ -1,0 +1,11 @@
+---
+import { physicianEmail } from '../data/enterprise-contact';
+interface Props { text: string; invitation?: boolean }
+const parts = Astro.props.text.split(physicianEmail);
+---
+<!--email_off-->{parts.map((part, index) => (
+  <>{index > 0 && <span class="select-all">{physicianEmail}</span>}{part}</>
+))}<!--/email_off-->
+{parts.length > 1 && Astro.props.invitation && (
+  <a href="/speaking/#invitation" class="inline-block font-bold text-teal-800 underline underline-offset-4">講座邀約與聯絡方式</a>
+)}

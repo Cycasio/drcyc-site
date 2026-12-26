@@ -141,3 +141,91 @@ test('a physician-only inquiry has consistent nurse information',async()=>{
   assert.equal(res.status,200);
   assert.match(text,/職護配置　已有職護/);
 });
+
+function measured(page='workplace',prefs:Record<string,string>={}) {
+  const req=post();
+  req.headers.set('X-Inquiry-Page',page);
+  for(const [k,v] of Object.entries(prefs)) req.headers.set(k,v);
+  return req;
+}
+function collect(points:unknown[],enabled='true') {
+  return {...env,SITE_EVENTS_ENABLED:enabled,SITE_EVENTS:{writeDataPoint:(point:unknown)=>{points.push(point)}}};
+}
+test('one fixed result per valid form, distinct from clicks and free of payload, tokens and provider IDs',async()=>{
+  for(const [status,reply,code] of [
+    ['delivered',accepted,200],
+    ['queued',{...accepted,result:{...accepted.result,delivered:[],queued:[recipient]}},202],
+    ['rejected',{success:false},502],
+    ['unknown',null,504],
+  ] as const) {
+    for(const page of ['workplace','wh_estimate']){
+      const points:unknown[]=[];let calls=0;
+      const res=await handleInquiry(measured(page),collect(points),async()=>{
+        if(++calls===1) return Response.json(verified);
+        return reply ? Response.json(reply) : blocked();
+      });
+      assert.equal(calls,2);assert.equal(res.status,code);
+      assert.deepEqual(await res.json(),{status});
+      assert.deepEqual(points,[{blobs:['inquiry_result',page,status,'server'],doubles:[1]}]);
+    }
+  }
+  const points:unknown[]=[];
+  const result=await handleInquiry(measured(),collect(points),blocked);
+  assert.equal(result.status,503);
+  assert.deepEqual(points,[{blobs:['inquiry_result','workplace','unavailable','server'],doubles:[1]}]);
+});
+test('no collection on GET, ineligible requests, missing flags, or privacy signals',async()=>{
+  const points:unknown[]=[];
+  const settings=collect(points);
+  const mail=async(url:string)=>Response.json(url.includes('siteverify')?verified:accepted);
+  for(const req of [post(),measured('outside'),measured('workplace',{DNT:'1'}),measured('wh_estimate',{'Sec-GPC':'1'})]){
+    assert.equal((await handleInquiry(req,settings,mail)).status,200);
+  }
+  for(const cfg of [env,collect(points,'false'),{...env,SITE_EVENTS_ENABLED:'true'}]){
+    assert.equal((await handleInquiry(measured(),cfg,mail)).status,200);
+  }
+  const wrong=measured();wrong.headers.set('Origin','https://example.org');
+  const invalid=post({});invalid.headers.set('X-Inquiry-Page','workplace');
+  assert.equal((await handleInquiry(wrong,settings,blocked)).status,403);
+  assert.equal((await handleInquiry(invalid,settings,blocked)).status,400);
+  assert.equal((await handleInquiry(measured(),settings,async()=>Response.json({success:false}))).status,403);
+  assert.equal((await handleInquiry(new Request(endpoint),settings,blocked)).status,200);
+  assert.deepEqual(points,[]);
+});
+test('a statistics failure never changes a mail receipt or retries a message', async()=>{
+  let calls=0,writes=0;
+  const settings={...env,SITE_EVENTS_ENABLED:'true',SITE_EVENTS:{writeDataPoint(){writes++;throw new Error('offline')}}};
+  const res=await handleInquiry(measured(),settings,async()=>Response.json(++calls===1 ? verified : accepted));
+  assert.equal(res.status,200);assert.equal(calls,2);assert.equal(writes,1);
+  assert.deepEqual(await res.json(),{status:'delivered'});
+});
+
+test('only general employer arrangements are offered and each reaches the fixed subject unchanged',async()=>{
+  const expected = ['首次安排臨場健康服務','已有職護，希望安排醫師','希望同時安排醫師與職護','確認服務需求、次數與費用'];
+  assert.deepEqual(topics,expected);
+  for(const topic of expected) {
+    let messages=0;
+    const res=await handleInquiry(post({...payload,fields:{...fields,topic,nurse:''}}),env,async(url,options)=>{
+      if(url.includes('siteverify')) return Response.json(verified);
+      const mail=JSON.parse(String(options.body));
+      assert.equal(mail.subject,'陳昱彰醫師官網｜'+topic);
+      assert.ok(mail.text.includes('洽詢項目　'+topic));
+      messages++;
+      return Response.json(accepted);
+    });
+    assert.equal(res.status,200);
+    assert.equal(messages,1);
+  }
+});
+test('retired standalone topics cannot reach verification, email or event collection',async()=>{
+  const events:unknown[]=[];
+  let calls=0;
+  for(const topic of ['年度續約或更換合作醫師','年度續約或報價','職安四大計畫與現場評估','人因性危害評估與工作改善','職場不法侵害預防及後續關懷','作業風險及人數確認','勞工健檢異常追蹤與健康分級管理']){
+    const request=post({...payload,fields:{...fields,topic}});
+    request.headers.set('X-Inquiry-Page','workplace');
+    const response=await handleInquiry(request,collect(events),async()=>{calls++;return blocked();});
+    assert.equal(response.status,400);
+  }
+  assert.equal(calls,0);
+  assert.deepEqual(events,[]);
+});

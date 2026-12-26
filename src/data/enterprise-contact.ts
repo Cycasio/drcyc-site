@@ -22,9 +22,9 @@ export const speakingContact = {
 export const workplaceService = {
   '@type': 'Service',
   '@id': hub + '#service',
-  name: '企業臨場健康服務需求評估',
-  serviceType: '勞工健康服務諮詢',
-  description: '陳昱彰醫師提供高雄、屏東企業臨場健康服務需求評估。已有職護可單獨洽詢醫師到場，正式特約及人員派任由符合規定的機構辦理。',
+  name: '企業臨場健康服務',
+  serviceType: '企業臨場健康服務',
+  description: '高雄、屏東企業可向陳昱彰醫師洽詢首次臨場服務、到場次數與費用。已有職護可單獨洽詢醫師到場，也可同時提出醫師和職護的需求。正式特約與人員派任由符合規定的機構辦理。',
   url: hub,
   provider: { '@id': site + '/#person' },
   areaServed: employerContact.areaServed,
