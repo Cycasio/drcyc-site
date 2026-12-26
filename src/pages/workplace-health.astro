@@ -13,23 +13,23 @@ const faqs = [
  ['屏東新設工廠滿 50 人，可以先找誰評估？','請先核對廠內實際作業及暴露人數。僱用 50 至 99 人且無人從事特別危害健康作業的企業，可向職災預防及重建中心洽詢免費臨場健康輔導，電話 0800-068-580。如需安排臨場訪視，可在本頁洽詢陳昱彰醫師。'],
  ['公司已有職護，可以只詢問醫師安排嗎？','可以。高雄、屏東企業可向陳昱彰醫師洽詢醫師到場服務。請先核對原合約及訪視紀錄，再討論醫師和職護如何分工。正式特約與人員派任由符合規定的機構辦理。'],
  ['臨場健康服務一年多少錢？','先分別估算醫師及護理人員的場次，再請機構列出每場時間、單價、交通、紀錄及額外服務費。補助須另行申請，實際費用依正式報價確認。'],
- ['合約快到期，想更換合作醫師，要先準備什麼？','可先整理合約到期日、今年醫師已到場的次數，以及希望下次訪視的月份。職護若已另外安排，洽詢時一併說明即可。實際交接日期由承辦機構確認。'],
+ ['第一次洽詢臨場服務，要準備哪些資料？','請先提供工作地點、勞工總人數、主要作業和聯絡方式。若已有職護，可一併說明希望醫師到場的月份。請勿提供員工姓名、病歷或健檢報告。'],
 ];
 const paths = [
  ['新公司或新設工廠','第一次安排臨場服務要準備什麼？','new-factory-health-service'],
  ['員工剛滿 50 人','公司需要安排醫師和職護嗎？','workplace-health-50'],
  ['公司已有職護','可以只安排醫師到場嗎？','workplace-health-nurse'],
- ['合約即將到期','續約或更換醫師前要確認什麼？','workplace-health-contract'],
+ ['估算服務費用','醫師和職護的場次與費用怎麼算？','workplace-health-cost'],
 ];
 const topics = [
  ['人數與作業',[
  ['workplace-health-50','剛滿 50 人的判斷方式'],['workplace-health-100','100 人、200 人的服務頻率'],['special-health-hazards','哪些是特別危害健康作業？'],['new-factory-health-service','新廠第一次訪視準備'],['workplace-inspection-records','勞動檢查前的文件整理']]],
- ['找團隊與續約',[
+ ['服務安排與費用',[
  ['kaohsiung-pingtung-workplace-health','高雄、屏東怎麼找臨場服務？'],['workplace-health-nurse','已有職護，怎麼找臨場醫師？'],['workplace-health-cost','報價、預算與補助'],['workplace-health-contract','特約機構資格與合約'],['workplace-health-2027','2027 年新制與跨年度合約']]],
  ['臨場訪視與職場衛教',[
  ['workplace-health-guide','臨場健康服務入門'],['four-plans-occupational-health-overview','職安四大計畫總覽'],['hearing-conservation-program','聽力保護'],['overwork-prevention-plan','異常工作負荷'],['ergonomic-hazard-prevention-plan','人因性危害'],['workplace-violence-prevention-plan','職場不法侵害'],['maternity-protection-plan','母性健康保護']]],
 ] as const;
-const description='高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司、員工剛滿 50 人、已有職護或準備續約，都能先試算醫師與職護的到場次數，再討論時段與費用。';
+const description='高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司或員工剛滿 50 人，可先試算到場次數，再詢問費用。已有職護的企業可單獨洽詢醫師到場，尚未安排的企業可同時洽詢醫師與職護。';
 const schema = [
  workplaceService,
  {'@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
@@ -43,7 +43,7 @@ const schema = [
         <p class="label">高雄市　／　屏東縣</p>
         <h1>企業臨場健康服務</h1>
         <h2>高雄、屏東的公司，怎麼找臨場醫師？</h2>
-        <p class="copy">公司第一次安排臨場服務，或員工剛滿 50 人，可以先試算醫師和職護一年各要來幾次。已有職護，或打算在合約到期後更換醫師，也可以直接向陳昱彰醫師洽詢。</p>
+        <p class="copy">公司剛成立，或員工剛滿 50 人，可以先試算醫師和職護一年各要來幾次。公司已有職護，可單獨向陳昱彰醫師洽詢到場時間與費用。若兩者都還沒安排，也可以一起詢問。</p>
         <div class="actions">
           <a class="action" href="#contact" data-site-target="workplace_contact">洽詢陳醫師到場及費用 <span aria-hidden="true">→</span></a>
           <a class="action outline" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算臨場服務次數</a>
@@ -69,13 +69,13 @@ const schema = [
       </div>
       <div>
         <h3>公司已有職護</h3>
-        <p>公司已聘有職護，或原合約只包含護理服務，可單獨洽詢醫師到場。尚未安排職護，也可<a href="#contact-team" data-site-target="workplace_contact">一起洽詢醫師與職護</a>。</p>
+        <p>公司自行聘用職護，或現有合約只包含護理服務，可單獨洽詢醫師到場。請說明希望開始的月份和方便訪視的時段。</p>
         <a href="#contact-nurse" data-site-target="workplace_contact">洽詢陳昱彰醫師到場</a>
       </div>
       <div>
-        <h3>續約或更換合作醫師</h3>
-        <p>先核對現有合約到期日和今年已完成的場次。填表時可在選填欄位提供希望開始的月份，方便確認下次訪視的時間。</p>
-        <a href="#contact-renewal" data-site-target="workplace_contact">洽詢續約或更換醫師</a>
+        <h3>醫師和職護一起安排</h3>
+        <p>如果兩者都還沒安排，可一次提出需求。承辦機構會依工作地點、人數和作業內容，分別確認醫師與職護的場次和費用。</p>
+        <a href="#contact-team" data-site-target="workplace_contact">洽詢醫師與職護的安排</a>
       </div>
     </div>
     <p class="hint">正式特約由企業委託<a href={reference.institution}>符合規定的機構</a>辦理，並由機構指派合格人員。實際人選、費用及訪視日期由承辦機構確認。</p>

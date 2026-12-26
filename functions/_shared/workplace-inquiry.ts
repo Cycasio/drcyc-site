@@ -5,7 +5,6 @@ export const topicLinks = {
   first: '首次安排臨場健康服務',
   nurse: '已有職護，希望安排醫師',
   team: '希望同時安排醫師與職護',
-  renewal: '年度續約或更換合作醫師',
   needs: '確認服務需求、次數與費用',
 };
 export const topics:string[] = Object.values(topicLinks);

@@ -49,7 +49,7 @@ export function initInquiry() {
   const field=(key:string)=>el<HTMLInputElement>(['region','workers','exposed','nurse'].includes(key)?'ask-'+key:key);
   function selectTopic() {
     // Preserve bookmarks from the former topic pages without offering those services.
-    const legacy = /^#contact-(plans|hazards|ergonomics|violence)$/.test(location.hash);
+    const legacy = /^#contact-(plans|hazards|ergonomics|violence|renewal)$/.test(location.hash);
     const option = legacy ? topicLinks.needs
       : Object.entries(topicLinks).find(([key])=>location.hash==='#contact-'+key)?.[1];
     if (!option || busy) return;

@@ -201,7 +201,7 @@ test('a statistics failure never changes a mail receipt or retries a message', a
 });
 
 test('only general employer arrangements are offered and each reaches the fixed subject unchanged',async()=>{
-  const expected = ['首次安排臨場健康服務','已有職護，希望安排醫師','希望同時安排醫師與職護','年度續約或更換合作醫師','確認服務需求、次數與費用'];
+  const expected = ['首次安排臨場健康服務','已有職護，希望安排醫師','希望同時安排醫師與職護','確認服務需求、次數與費用'];
   assert.deepEqual(topics,expected);
   for(const topic of expected) {
     let messages=0;
@@ -220,7 +220,7 @@ test('only general employer arrangements are offered and each reaches the fixed 
 test('retired standalone topics cannot reach verification, email or event collection',async()=>{
   const events:unknown[]=[];
   let calls=0;
-  for(const topic of ['職安四大計畫與現場評估','人因性危害評估與工作改善','職場不法侵害預防及後續關懷','作業風險及人數確認','勞工健檢異常追蹤與健康分級管理']){
+  for(const topic of ['年度續約或更換合作醫師','年度續約或報價','職安四大計畫與現場評估','人因性危害評估與工作改善','職場不法侵害預防及後續關懷','作業風險及人數確認','勞工健檢異常追蹤與健康分級管理']){
     const request=post({...payload,fields:{...fields,topic}});
     request.headers.set('X-Inquiry-Page','workplace');
     const response=await handleInquiry(request,collect(events),async()=>{calls++;return blocked();});
