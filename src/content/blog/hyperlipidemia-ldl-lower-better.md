@@ -2,7 +2,7 @@
 title: "高血脂：LDL 越低越好嗎？2026 健保新制、目標值與 Lp(a)"
 description: "LDL 目標要看心血管風險，不能只看報告紅字。整理 LDL 目標值、台灣口服降血脂藥健保規定，並釐清 Lp(a) 檢驗、ApoB 與 PCSK9 針劑給付的差別，附原始來源。"
 pubDate: 2026-07-01
-updatedDate: 2026-12-15
+updatedDate: 2026-12-26
 author: "陳昱彰醫師"
 tags:
   - 高血脂
@@ -92,6 +92,19 @@ LDL 在血中待得越久、濃度越高，斑塊就堆得越多。所以血脂�
 一項納入 18,288 人的世代研究發現，即使考慮中年時的 LDL-C，過去累積暴露較高仍與之後的冠心病風險有關。這是觀察研究，不是證明所有年輕人都應立刻吃藥的試驗。[Zhang 等，JAMA Cardiology 2021](https://jamanetwork.com/journals/jamacardiology/fullarticle/2784038)
 
 實際意義是：不要只因這次報告沒有紅字，就忽略過去長期偏高；及早維持健康生活、追蹤血脂，必要時和醫師討論治療。降低 LDL-C 可以減少往後的累積，但不等於把過去的暴露歸零。
+
+<h3 id="ldl-dementia" class="scroll-mt-24">中年 LDL 膽固醇偏高，跟失智症有關嗎？</h3>
+
+**有關。** 2024 年《The Lancet》失智症委員會把中年 LDL 膽固醇偏高列為失智症的風險因子。報告中，這一項和[中年聽力損失](/blog/hearing-test-noise/#dementia-risk)都標了 7%。
+
+<figure id="dementia-risk" style="margin:1.5rem auto;max-width:30rem;scroll-margin-top:6rem">
+  <img src="/images/dementia-risk-2024-zh-tw.svg" width="400" height="640" loading="lazy" style="width:100%;height:auto" alt="失智症的 14 項可改變風險因子。早年受教育年數較少 5%。中年聽力損失和 LDL 膽固醇偏高各 7%，憂鬱症和腦外傷各 3%，身體活動不足、糖尿病、吸菸和高血壓各 2%，肥胖和過量飲酒各 1%。晚年社交孤立 5%，空氣污染 3%，未治療的視力損失 2%。全球整體估計約 45%。" />
+  <figcaption style="margin-top:.7rem;font-size:.9375rem;line-height:1.7;color:#40556b">依 2024 年《The Lancet》失智症委員會報告表 1 的資料繪製。聽力損失為 7.0%，LDL 膽固醇偏高為 6.9%，取整數後兩者並列最高。<a href="https://www.dementiaresearcher.nihr.ac.uk/wp-content/uploads/2024/08/image.pdf">英文原圖（PDF）</a></figcaption>
+</figure>
+
+**把 LDL 降下來，我的失智風險就會少 7% 嗎？** 無法這樣推算。假設全球原本會出現 100 例失智症，依研究模型估算，如果能完全避免中年 LDL 膽固醇偏高，其中約 7 例或許可以預防或延後發生。
+
+這個數字稱為「族群可歸因比例」，會受到人群中有多少人 LDL 偏高的影響。研究並未用這個比例衡量降血脂藥預防失智症的效果。至於自己的 LDL 要降到多少，仍要看心血管疾病風險。
 
 ---
 
@@ -221,6 +234,7 @@ Lp(a)、ApoB、ApoA1 的差別、單位判讀、義大加選項目與新藥研�
 8. **衛生福利部。[健保精進藥品給付　提升慢性病及罕見疾病治療照護](https://www.mohw.gov.tw/cp-16-87716-1.html)。2026-08-31。**
 9. 2025 台灣血脂管理臨床路徑共識（中華民國血脂及動脈硬化學會 / 心臟學會）。
 10. Memorandum from the White House Physician on President Donald J. Trump's Annual Physical Examination Results. April 2025.（總膽固醇 140、LDL 51、rosuvastatin ＋ ezetimibe）
+11. Livingston G, Huntley J, Liu KY, et al. [Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission](https://doi.org/10.1016/S0140-6736(24)01296-0). *Lancet*. 2024;404:572–628. 圖 9、表 1。
 
 ---
 

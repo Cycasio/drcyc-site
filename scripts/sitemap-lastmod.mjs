@@ -28,7 +28,7 @@ export function articleDates(directory, prefix = '') {
 
 // Dates represent actual content edits, never the date of a build.
 export const staticDates = new Map([
-  ['/blog/', '2026-12-18'],
+  ['/blog/', '2026-12-26'],
   ['/blog/health-tools/cardiovascular-risk-estimator/', '2026-12-15'],
   ['/checkup-report/', '2026-12-15'],
   ['/about/', '2026-12-15'],
@@ -44,7 +44,7 @@ export const staticDates = new Map([
   ['/workplace-health/estimator/', '2026-12-25'],
   ['/workplace-health/', '2026-12-25'],
   ['/speaking/', '2026-12-25'],
-  ['/', '2026-12-15'],
+  ['/', '2026-12-26'],
   ['/faq/', '2026-12-18'],
   ['/conditions/', '2026-12-14'],
   ['/tools/bmr/', '2026-12-15'],

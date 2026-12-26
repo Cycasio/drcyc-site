@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="640" viewBox="0 0 400 640" xml:lang="zh-Hant-TW" role="img" aria-labelledby="name description">
+  <title id="name">失智症的 14 項可改變風險因子</title>
+  <desc id="description">2024 年 Lancet 失智症委員會全球估算。中年聽力損失和 LDL 膽固醇偏高的加權族群可歸因比例取整數後各為 7%，是 14 項中最高的兩項。無法用來預測個人風險。</desc>
+  <style>
+    text {font-family:"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;fill:#19354d;font-size:15px;font-weight:500}
+    .head{fill:#fff;font-size:21px;font-weight:700}
+    .over{fill:#9fe4da;font:600 12px Arial,sans-serif;letter-spacing:1.5px}
+    .intro{fill:#e1f1f5;font-size:14px}
+    .group{fill:#42667b;font-weight:700;font-size:13px;letter-spacing:2px}
+    .val{font:700 16px Arial,sans-serif;font-variant-numeric:tabular-nums}
+    .key{font-weight:700;fill:#006458}
+    .val.key{font-size:18px}
+    .sum{fill:#07574e;font-size:16px;font-weight:700}
+    .big{font:700 32px Arial,sans-serif;fill:#006458}
+    .note{fill:#264c56;font-size:14px}
+    .ref{font:500 11.7px Arial,sans-serif;fill:#476478}
+  </style>
+  <rect x=".5" y=".5" width="399" height="639" rx="15" fill="#fff" stroke="#cfdee5"/>
+  <path d="M0 15Q0 0 15 0H385Q400 0 400 15V101H0Z" fill="#0d3150"/>
+  <text x="20" y="25" class="over">DEMENTIA  /  2024</text>
+  <text x="20" y="55" class="head">失智症的 14 項可改變風險因子</text>
+  <text x="20" y="83" class="intro">若能消除其中一項，全球失智病例可能減少多少？</text>
+  <g stroke="#94ded3" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(333 13)">
+    <path d="M23 44C18 49 10 46 9 39C2 38 0 29 4 24C0 17 4 11 10 10C11 3 19 0 23 5C27 0 35 3 36 10C42 11 46 17 42 24C46 29 44 38 37 39C36 46 28 49 23 44ZM23 5V44M10 10Q9 17 15 17M36 10Q37 17 31 17M4 24Q11 21 13 28M42 24Q35 21 33 28M9 39Q9 34 15 34M37 39Q37 34 31 34M23 25Q17 25 17 31M23 22Q29 22 29 16"/>
+  </g>
+  <text x="20" y="124" class="group">早年</text><path d="M58 119H380" stroke="#d7e4ea"/>
+  <g transform="translate(0 144)">
+    <text x="20" y="5">受教育年數較少</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="132.86" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">5%</text>
+  </g>
+  <text x="20" y="176" class="group">中年</text><path d="M58 171H380" stroke="#d7e4ea"/>
+  <rect x="10" y="184" width="380" height="50" rx="7" fill="#e6f6f1"/>
+  <g transform="translate(0 197)">
+    <text x="20" y="5" class="key">聽力損失</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#006e63"/>
+    <text x="380" y="5.5" text-anchor="end" class="val key">7%</text>
+  </g>
+  <g transform="translate(0 221)">
+    <text x="20" y="5" class="key">LDL 膽固醇偏高</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#006e63"/>
+    <text x="380" y="5.5" text-anchor="end" class="val key">7%</text>
+  </g>
+  <g transform="translate(0 245)">
+    <text x="20" y="5">憂鬱症</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="79.71" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">3%</text>
+  </g>
+  <g transform="translate(0 269)">
+    <text x="20" y="5">腦外傷</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="79.71" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">3%</text>
+  </g>
+  <g transform="translate(0 293)">
+    <text x="20" y="5">身體活動不足</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="53.14" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">2%</text>
+  </g>
+  <g transform="translate(0 317)">
+    <text x="20" y="5">糖尿病</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="53.14" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">2%</text>
+  </g>
+  <g transform="translate(0 341)">
+    <text x="20" y="5">吸菸</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="53.14" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">2%</text>
+  </g>
+  <g transform="translate(0 365)">
+    <text x="20" y="5">高血壓</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="53.14" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">2%</text>
+  </g>
+  <g transform="translate(0 389)">
+    <text x="20" y="5">肥胖</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="26.57" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">1%</text>
+  </g>
+  <g transform="translate(0 413)">
+    <text x="20" y="5">過量飲酒</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="26.57" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">1%</text>
+  </g>
+  <text x="20" y="446" class="group">晚年</text><path d="M58 441H380" stroke="#d7e4ea"/>
+  <g transform="translate(0 468)">
+    <text x="20" y="5">社交孤立</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="132.86" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">5%</text>
+  </g>
+  <g transform="translate(0 492)">
+    <text x="20" y="5">空氣污染</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="79.71" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">3%</text>
+  </g>
+  <g transform="translate(0 516)">
+    <text x="20" y="5">未治療的視力損失</text>
+    <rect x="151" y="-5" width="186" height="10" rx="4" fill="#edf2f6"/>
+    <rect x="151" y="-5" width="53.14" height="10" rx="4" fill="#668aa9"/>
+    <text x="380" y="5.5" text-anchor="end" class="val">2%</text>
+  </g>
+  <rect x="10" y="538" width="380" height="68" rx="9" fill="#e6f6f1"/>
+  <text x="22" y="567" class="sum">14 項合計約</text>
+  <text x="128" y="568" class="big">45%</text>
+  <text x="22" y="592" class="note">這是整體族群的估計，無法預測個人的失智機率。</text>
+  <text x="20" y="626" class="ref">Livingston et al. The Lancet, 2024  ·  Fig. 9 &amp; Table 1</text>
+  <text x="380" y="626" text-anchor="end" class="ref">drcyc.io</text>
+</svg>
