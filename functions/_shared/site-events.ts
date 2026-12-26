@@ -53,7 +53,7 @@ const allowedPages: Partial<Record<Target, readonly string[]>> = {
   workplace_social: ['workplace','wh_estimate'],
   workplace_checklist: ['workplace','wh_cost','wh_factory'],
   workplace_estimator: ['workplace','services','tools','faq',...employerArticles],
-  workplace_contact: ['workplace','wh_estimate','faq',...employerArticles],
+  workplace_contact: ['workplace','wh_estimate','faq','services',...employerArticles],
   weight_clinic: ['tdee', 'dashboard', 'bmi', 'bmr', 'waist', 'ideal_weight', 'body_fat', 'progress', 'glp1_tool'],
 };
 function allowed(target: Target, page: string) {

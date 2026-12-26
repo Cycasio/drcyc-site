@@ -1,6 +1,6 @@
 import { challengeAction, inquiryOrigin, inquiryPath, topicLinks, validateInquiry, type Inquiry } from '../_shared/workplace-inquiry.ts';
 
-interface Env {
+interface Env extends Partial<SiteEventsEnv> {
   INQUIRY_ENABLED?: string;
   INQUIRY_ACCOUNT_ID?: string;
   INQUIRY_SITE_KEY?: string;
@@ -72,20 +72,33 @@ export async function handleInquiry(request:Request, env:Env, send:Transport=fet
   } catch { return invalid(); }
   finally { reader.releaseLock(); }
 
+  // Count a single fixed outcome. Never forward message fields or provider identifiers.
+  const codes = {delivered:200, queued:202, rejected:502, unknown:504, unavailable:503};
+  const outcome = (status:keyof typeof codes) => {
+    const page = request.headers.get('X-Inquiry-Page');
+    if ((page === 'workplace' || page === 'wh_estimate') && env.SITE_EVENTS_ENABLED === 'true'
+        && request.headers.get('DNT') !== '1' && request.headers.get('Sec-GPC') !== '1') {
+      try {
+        env.SITE_EVENTS?.writeDataPoint({blobs:['inquiry_result',page,status,'server'],doubles:[1]});
+      } catch { /* A measurement failure must never change a response or cause a retry. */ }
+    }
+    return result(codes[status],status);
+  };
+
   // Older Workers reject redirect: 'error'. Use manual for both POSTs and reject 3xx via .ok.
   try {
     const check=await send('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
       method:'POST', redirect:'manual', signal:AbortSignal.timeout(6000),headers:{'Content-Type':'application/json'},
       body:JSON.stringify({secret:env.INQUIRY_TURNSTILE_SECRET,response:data.token}),
     });
-    if (!check.ok) return unavailable();
+    if (!check.ok) return outcome('unavailable');
     const verdict=await check.json() as {success:boolean,hostname:string,action:string,'error-codes'?:string[]};
-    if (verdict['error-codes']?.some(code=>['invalid-input-secret','missing-input-secret','internal-error','bad-request'].includes(code))) return unavailable();
+    if (verdict['error-codes']?.some(code=>['invalid-input-secret','missing-input-secret','internal-error','bad-request'].includes(code))) return outcome('unavailable');
     if (verdict.success!==true || verdict.hostname!==url.hostname || verdict.action!==challengeAction) return deny();
-  } catch { return unavailable(); }
+  } catch { return outcome('unavailable'); }
 
-  const unknown=()=>result(504,'unknown');
-  const rejected=()=>result(502,'rejected');
+  const unknown=()=>outcome('unknown');
+  const rejected=()=>outcome('rejected');
   try {
     const response=await send('https://api.cloudflare.com/client/v4/accounts/'+env.INQUIRY_ACCOUNT_ID+'/email/sending/send',{
       method:'POST', redirect:'manual', signal:AbortSignal.timeout(10000),
@@ -106,8 +119,8 @@ export async function handleInquiry(request:Request, env:Env, send:Transport=fet
         buckets.reduce((n,bucket)=>n+bucket.length,0)!==1) return unknown();
     if (bounced.includes(recipient) || suppressed.includes(recipient)) return rejected();
     if (typeof r.message_id!=='string' || !r.message_id.trim()) return unknown();
-    if (delivered.includes(recipient)) return result(200,'delivered');
-    if (queued.includes(recipient)) return result(202,'queued');
+    if (delivered.includes(recipient)) return outcome('delivered');
+    if (queued.includes(recipient)) return outcome('queued');
     return unknown();
   } catch { return unknown(); }
 }
