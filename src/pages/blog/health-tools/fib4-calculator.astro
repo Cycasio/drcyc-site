@@ -81,7 +81,7 @@ const faqSchema = {
       name: 'FIB-4 算出來偏高，我該怎麼辦？',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '別自己嚇自己，但也別忽略。中間地帶（1.3–2.67，65 歲以上 2.0–2.67）建議安排 FibroScan（肝纖維化超音波）進一步評估；高風險（> 2.67）建議儘快至肝膽腸胃科評估。同時無論分數高低，控制體重與代謝（血糖、血壓、血脂）都是脂肪肝治療的核心。',
+        text: '中間地帶（1.3–2.67，65 歲以上 2.0–2.67）建議安排 FibroScan（肝纖維化超音波）進一步評估；高風險（> 2.67）建議儘快至肝膽腸胃科評估。同時無論分數高低，控制體重與代謝（血糖、血壓、血脂）都是脂肪肝治療的核心。',
       },
     },
   ],
@@ -314,7 +314,7 @@ const faqSchema = {
         <strong>不能取代醫師診斷或治療建議</strong>。FIB-4 是篩檢分流工具而非確診工具，結果須由醫師結合病史、其他檢查綜合判讀。
       </p>
       <p class="mt-2">
-        本網站不儲存任何個人資料，所有輸入僅在你的瀏覽器即時運算，不會上傳。
+        這項工具在瀏覽器內計算，不會上傳輸入的資料。
       </p>
     </footer>
 
@@ -394,7 +394,7 @@ const faqSchema = {
       grade.className = 'text-2xl font-bold text-rose-700';
       grade.textContent = '高風險';
       nextStep.className = 'rounded-xl p-4 mb-4 text-sm chinese-line-height bg-white border border-rose-200 text-rose-900';
-      nextStep.innerHTML = '<strong>有可能</strong>存在進階肝纖維化，<strong>建議儘快至肝膽腸胃科評估</strong>（可能安排 FibroScan 或其他檢查確認）。高分只是「提高機率、需進一步確認」，在一般民眾族群陽性預測力有限，並不等於已經肝硬化——別自己嚇自己，但務必就醫。';
+      nextStep.innerHTML = '這個分數表示進階肝纖維化的風險較高，單靠 FIB-4 無法確診肝硬化。<strong>請儘快至肝膽腸胃科評估</strong>，醫師可能會安排 FibroScan 或其他檢查。';
     }
 
     if (age < 35) {

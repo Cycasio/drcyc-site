@@ -99,9 +99,9 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
         whrCard.classList.add('opacity-50');
         (root.querySelector('[data-whr]') as HTMLElement).textContent = '—';
         const whrBadge = root.querySelector('[data-whr-badge]') as HTMLElement;
-        whrBadge.textContent = '需要臀圍';
+        whrBadge.textContent = '填寫臀圍後可計算腰臀比。';
         whrBadge.className = 'inline-block mt-2 px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-600';
-        (root.querySelector('[data-whr-cutoff]') as HTMLElement).textContent = '請輸入臀圍以計算';
+        (root.querySelector('[data-whr-cutoff]') as HTMLElement).textContent = '';
       }
 
       const twWarning = root.querySelector('[data-tw-warning]') as HTMLElement;

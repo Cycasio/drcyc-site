@@ -101,10 +101,10 @@ const categoryCta = (() => {
   }
 
   return {
-    title: '預約您的健康諮詢',
-    description: '想進一步了解如何改善個人健康？歡迎預約門診時段。',
+    title: null,
+    description: null,
     href: 'https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675',
-    label: '立即線上掛號',
+    label: '預約家醫科門診',
     external: true,
   };
 })();
@@ -276,10 +276,6 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
           </div>
         )}
 
-        {!isWorkplace && <aside class="mb-8 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 chinese-line-height" aria-label="衛教提醒">
-          <strong class="text-slate-700">衛教提醒：</strong>本文供衛教參考，不取代個別診療；用藥或症狀請由醫師評估。
-        </aside>}
-
         <!-- Article Content -->
         <div class="article-content" data-compact-tables={isWorkplaceCase || undefined}>
           <Content />
@@ -333,11 +329,9 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
         )}
 
         <!-- Bottom CTA Card -->
-        <section class="mt-20 p-5 sm:p-10 bg-linear-to-br/srgb from-primary to-primary-container rounded-2xl text-on-primary text-center">
-          <h3 class="text-2xl md:text-3xl font-bold mb-4 font-headline">{categoryCta.title}</h3>
-          <p class="text-on-primary-container mb-8 max-w-md mx-auto">
-            {categoryCta.description}
-          </p>
+        <section class:list={["text-center", categoryCta.title ? "mt-20 p-5 sm:p-10 bg-linear-to-br/srgb from-primary to-primary-container rounded-2xl text-on-primary" : "mt-10"]} aria-label={categoryCta.title ?? categoryCta.label}>
+          {categoryCta.title && <h3 class="text-2xl md:text-3xl font-bold mb-4 font-headline">{categoryCta.title}</h3>}
+          {categoryCta.description && <p class="text-on-primary-container mb-8 max-w-md mx-auto">{categoryCta.description}</p>}
           <a
             href={categoryCta.href}
             data-site-target={isWorkplace && !guideOnly ? 'workplace_contact' : undefined}

@@ -236,7 +236,9 @@ for (const [slug,example] of [['workplace-health-50','乙公司有 8 人'],['new
   const body=read('/blog/'+slug+'/').split('class="article-content"')[1];
   const paragraphs=body.split(example)[1]?.split('<h2')[0] ?? '';
   assert.match(paragraphs,/href="\/workplace-health\/estimator\/" data-site-target="workplace_estimator"/,slug);
-  assert.ok(paragraphs.includes('帶入洽詢表') && paragraphs.includes('健檢'),slug);
+  assert.match(paragraphs, /醫師和職護(?:到廠的次數|的到場次數)/,slug);
+  assert.match(paragraphs, /員工健檢(?:的週期另有規定|另有週期)/,slug);
+  assert.doesNotMatch(paragraphs, /帶入洽詢表|選「65 人」|分別填入/,slug);
 }
 for (const slug of ['workplace-health-nurse','kaohsiung-pingtung-workplace-health']) {
   const start=read('/blog/'+slug+'/').split('class="article-content"')[1].split('<h2').slice(0,2).join('');
