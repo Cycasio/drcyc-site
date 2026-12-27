@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { CLINIC_SCHEDULE } from '../data/clinic';
 import PublicContactText from '../components/PublicContactText.astro';
 import BlogCard from '../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
@@ -16,19 +17,17 @@ const posts = (await getCollection('blog'))
 const faqs = [
   {
     q: '陳醫師有哪些看診地點？',
-    a: '兩個地點，同一位醫師。(1) 義大醫院家庭暨社區醫學部 / 義大健診中心 / 義大減重中心：週一、週二上午高階健檢報告解說（須由健診中心預約安排）；週五上午家醫科門診；週五下午減重中心（掛號請選「內科減重」）。(2) 旗山大政診所：每週五 18:00–21:00 夜診，提供家醫科、三高慢性病追蹤與藥物減重。',
+    a: CLINIC_SCHEDULE,
     locations: [
       {
         symbol: 'local_hospital',
         name: '義大醫院',
-        subtitle: '家醫科・健診中心・減重中心',
+        subtitle: '家醫科・減重中心',
         slots: [
-          { day: '週一', time: '上午', focus: '高階健檢報告解說（預約制）' },
-          { day: '週二', time: '上午', focus: '高階健檢報告解說（預約制）' },
           { day: '週五', time: '上午', focus: '家醫科門診' },
           { day: '週五', time: '下午', focus: '減重中心（內科減重）' },
         ],
-        bookingLabel: '義大線上掛號',
+        bookingLabel: '義大週五門診掛號',
         bookingHref: 'https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675',
         bookingSymbol: 'calendar_month',
       },
@@ -387,7 +386,7 @@ const homepageFaqSchema = {
               class="inline-flex items-center gap-2 bg-secondary text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-on-secondary-container transition-all shadow-xl no-underline"
             >
               <span class="material-symbols-outlined" aria-hidden="true" style="font-size:22px;">calendar_month</span>
-              義大線上掛號
+              義大週五門診掛號
             </a>
             <a
               href="tel:+88676622588"
@@ -398,7 +397,7 @@ const homepageFaqSchema = {
             </a>
           </div>
           <p class="text-on-primary-container/70 text-xs mt-6">
-            義大週一、週二上午由健診中心預約安排報告解說。週五上午家醫科，下午請選「內科減重」。旗山大政診所週五夜診 18:00–21:00。
+            義大週五上午家醫科，下午請選「內科減重」。旗山大政診所週五夜診 18:00–21:00。
           </p>
         </div>
       </div>

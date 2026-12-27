@@ -16,16 +16,34 @@ assert.ok(read('/health-checkup/').includes('id="booking"'));
 assert.ok(read('/health-checkup/').includes('id="next-step"'));
 // Scheduled outpatient access and appointment-only checkups must not be mixed.
 const serviceHtml = read('/services/');
-const serviceNodes = [...serviceHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+const schemaNodes = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .flatMap(m => { const value = JSON.parse(m[1]); return value['@graph'] ?? [value]; });
+const serviceNodes = schemaNodes(serviceHtml);
 const clinic = serviceNodes.find(n => n['@id'] === 'https://www.drcyc.io/#edah-clinic');
 assert.ok(clinic.openingHoursSpecification.length > 0);
 assert.ok(clinic.openingHoursSpecification.every(h => h.dayOfWeek === 'Friday'), 'appointment-only checkups must not be general clinic opening hours');
-const checkup = serviceNodes.find(n => n['@id'] === 'https://www.drcyc.io/#edah-checkup-service');
+const checkup = schemaNodes(read('/health-checkup/')).find(n => n['@id'] === 'https://www.drcyc.io/#edah-checkup-service');
 assert.equal(checkup['@type'], 'Service');
 assert.ok(checkup.description.includes('須由健診中心安排'));
 assert.equal(checkup.availableChannel.serviceUrl, 'https://www.drcyc.io/health-checkup/#booking');
-assert.ok(serviceHtml.includes('不是直接掛一般門診'));
+const eligibility = '僅限已在義大醫院完成高階健檢者，無法單獨預約';
+assert.ok(checkup.description.includes(eligibility));
+assert.ok(!checkup.name.includes('解說預約'));
+const withoutScripts = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+const checkupContent = withoutScripts(read('/health-checkup/'));
+assert.ok(checkupContent.includes(eligibility) && checkupContent.includes('須由健診中心安排'));
+assert.ok(checkupContent.includes('data-site-target="checkup_phone"') && checkupContent.includes('5708'));
+assert.ok(serviceHtml.includes('href="/health-checkup/#booking"'));
+for (const route of ['/', '/conditions/', '/services/', '/faq/', '/checkup-report/']) {
+  assert.doesNotMatch(read(route), /高階健檢報告解說|預約陳醫師解說|週一、週二上午健檢報告解說|#edah-checkup-service/, route);
+}
+for (const file of ['llms.txt', 'llms-full.txt']) {
+  const lines = readFileSync('dist/' + file, 'utf8').split('\n');
+  const guide = lines.find(line => line.includes('](/health-checkup/)'));
+  const followup = lines.find(line => line.includes('](/checkup-report/)'));
+  assert.ok(guide?.includes(eligibility), file + ' must include the checkup prerequisite on the guide');
+  assert.ok(followup?.includes('家醫科門診') && !followup.includes('解說'), file + ' follow-up only');
+}
 assert.ok(!read('/qishan-clinic/').includes('"@type":"FAQPage"'));
 const entries = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
 const dates = new Map([...articleDates('src/content/blog'), ...staticDates]);
@@ -70,10 +88,12 @@ for (const route of ['/blog/mounjaro-weight-loss/', '/blog/glp1-medications-comp
 }
 console.log('GLP-1 checks passed: preserved title, both TOCs, five references/backlinks, summary, clinical guidance and four inbound links.');
 
-const report = read('/checkup-report/');
-for (const phrase of ['健檢報告有紅字', '週五上午家醫科', '須由健診中心安排', '轉 5708', 'data-site-target="checkup_phone"']) {
-  assert.ok(report.includes(phrase), 'report guide must explain both appointment routes: ' + phrase);
-}
+const report = withoutScripts(read('/checkup-report/'));
+assert.doesNotMatch(report, /報告解說|轉 5708|data-site-target="checkup_phone"/);
+const booking = report.match(/<section[^>]*aria-labelledby="booking"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(booking?.includes('週五上午家醫科') && report.includes('健檢報告有紅字'));
+assert.deepEqual([...booking.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]),
+  ['https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675'], 'Only family medicine registration belongs on the follow-up card');
 for (const route of ['/health-checkup/', '/services/', '/blog/lpa-apob-health-checkup/', '/blog/hyperlipidemia-ldl-lower-better/', '/blog/health-tools/cardiovascular-risk-estimator/']) {
   assert.ok(read(route).includes('href="/checkup-report/"'), 'missing report link on ' + route);
 }

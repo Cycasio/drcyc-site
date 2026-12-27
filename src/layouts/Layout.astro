@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { employerIdentity, employerContact, speakingContact, physicianEmail } from '../data/enterprise-contact';
-import { EDAH } from '../data/clinic';
+import { EDAH, CHECKUP_REPORT } from '../data/clinic';
 import SiteEvents from '../components/SiteEvents.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -141,7 +141,7 @@ const edahClinicSchema = {
   '@id': `${SITE}/#edah-clinic`,
   name: '義大醫院 家庭暨社區醫學部 / 減重中心(陳昱彰醫師)',
   url: `${SITE}/services/#booking`,
-  description: '陳昱彰醫師週五上午家庭醫學門診、週五下午減重中心門診；實際開診與掛號以院方公告為準。週一、週二上午的高階健檢須由健診中心另行安排，不屬於一般門診掛號時段。',
+  description: '陳昱彰醫師週五上午家庭醫學門診、週五下午減重中心門診；實際開診與掛號以院方公告為準。',
   telephone: '+886-7-615-0011',
   hasMap: EDAH.mapUrl,
   medicalSpecialty: ['https://schema.org/PrimaryCare'],
@@ -184,11 +184,11 @@ const edahCheckupSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${SITE}/#edah-checkup-service`,
-  name: '義大醫院高階健檢與報告解說預約',
-  serviceType: '預約制健康檢查與報告解說',
+  name: '義大醫院高階健檢',
+  serviceType: '高階健康檢查',
   url: `${SITE}/health-checkup/#booking`,
   provider: { '@type': 'Hospital', name: '義大醫院', url: 'https://www.edah.org.tw' },
-  description: '陳昱彰醫師週一、週二上午的高階健檢服務須由健診中心安排，不是直接掛一般門診。請先洽健診中心確認方案、費用、日期及由陳醫師解說報告的安排。',
+  description: '高階健檢方案、費用及檢查日期請洽義大醫院健診中心。' + CHECKUP_REPORT.eligibility + CHECKUP_REPORT.schedule,
   availableChannel: {
     '@type': 'ServiceChannel',
     serviceUrl: `${SITE}/health-checkup/#booking`,
@@ -249,7 +249,8 @@ const schemaGraph = {
   '@context': 'https://schema.org',
   '@graph': [
     personSchema,
-    ...(workplaceContext ? [] : [edahClinicSchema, edahCheckupSchema, qishanClinicSchema]),
+    ...(workplaceContext ? [] : [edahClinicSchema, qishanClinicSchema]),
+    ...(Astro.url.pathname === '/health-checkup/' ? [edahCheckupSchema] : []),
     websiteSchema,
     ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
   ],
