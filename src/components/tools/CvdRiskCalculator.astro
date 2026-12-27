@@ -83,7 +83,7 @@ const yesNoFields = [
   {
     name: 'statinUse',
     legend: '目前是否使用 statin（史達汀類降血脂藥）？',
-    help: '此 1.0.0 版本問的是 statin，不是所有類型的降血脂藥物。',
+    help: '若只服用其他種類的降血脂藥，請選「否」。',
   },
 ] as const;
 ---
@@ -101,8 +101,7 @@ const yesNoFields = [
         10 年與 30 年心血管風險估算
       </h2>
       <p class="text-sm text-slate-700 chinese-line-height max-w-3xl">
-        適用於 30–79 歲、沒有既往 ASCVD 或心臟衰竭的成人。資料透過加密連線送至本站同源端點，
-        只完成這次運算；本站應用程式不寫入資料庫、瀏覽器儲存空間或程式日誌。
+        適用於 30–79 歲、沒有既往 ASCVD 或心臟衰竭的成人。資料會加密傳到本站伺服器，只用於這次計算。本站應用程式不寫入資料庫、瀏覽器儲存空間或程式日誌。
       </p>
     </header>
 
@@ -163,7 +162,7 @@ const yesNoFields = [
 
       <section aria-labelledby="cvd-risk-values-title">
         <h3 id="cvd-risk-values-title" class="text-lg font-bold text-blue-950 font-headline mb-1">2. 填寫近期臨床數值</h3>
-        <p class="text-xs text-slate-600 mb-4">超出官方臨床計算範圍時不會自行截斷或代填。</p>
+        <p class="text-xs text-slate-600 mb-4">如果數值超出適用範圍，請和醫師討論，勿自行更改數值。</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           {numericFields.map((field) => (
             <div>

@@ -56,7 +56,7 @@ faq:
 
 <aside id="lpa-coverage" class="scroll-mt-24">
 
-**查詢「Lp(a)／lipoprotein(a) 健保」的人，先看這裡：** 這裡查詢的是 Lp(a) 抽血檢驗，不是降血脂藥的給付。本文整理的口服藥給付擴增，不能當作 Lp(a) 檢驗已納入給付的依據；是否可申報或需自費，須由就醫院所依檢驗目的與當時規定確認。檢驗名稱、單位、義大健檢加選及詢價方式，請見 [Lp(a)、ApoB 與 ApoA1 健檢指南](/blog/lpa-apob-health-checkup/)。
+**Lp(a) 抽血檢驗有健保給付嗎？** 檢驗和降血脂藥物的給付規定不同。即使口服藥給付範圍擴大，Lp(a) 檢驗是否需要自費，仍須由就醫院所依檢驗目的和當時規定確認。檢驗名稱、單位、義大健檢加選及詢價方式，請見 [Lp(a)、ApoB 與 ApoA1 健檢指南](/blog/lpa-apob-health-checkup/)。
 
 </aside>
 
