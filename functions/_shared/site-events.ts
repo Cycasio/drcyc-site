@@ -49,7 +49,7 @@ export const eventsByTarget = {
 } as const;
 type Target = keyof typeof eventsByTarget;
 const allowedPages: Partial<Record<Target, readonly string[]>> = {
-  checkup_phone: ['checkup', 'checkup_report'],
+  checkup_phone: ['checkup'],
   speaking_email: ['speaking'], speaking_social: ['speaking'],
   workplace_email: ['workplace','wh_estimate','wh_plans','wh_guide','wh_maternity','wh_overwork','hearing','ergonomics','violence'],
   workplace_social: ['workplace','wh_estimate'],

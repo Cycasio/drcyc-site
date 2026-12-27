@@ -1,5 +1,12 @@
 // 陳昱彰醫師門診地點資訊
-// 最後更新:2026-12-15
+// 最後更新:2026-12-28
+
+export const CLINIC_SCHEDULE = '陳昱彰醫師週五在義大醫院看診，上午是家醫科，下午是減重門診（掛號請選「內科減重」）。週五 18:00–21:00 在旗山大政診所看診。';
+
+export const CHECKUP_REPORT = {
+  eligibility: '報告解說僅限已在義大醫院完成高階健檢者，無法單獨預約。',
+  schedule: '陳昱彰醫師的解說時段為週一、週二上午，須由健診中心安排。',
+};
 
 export interface ClinicLocation {
   id: string;
@@ -58,7 +65,7 @@ export const EDAH: ClinicLocation = {
       dayLabel: '週一',
       opens: '08:30',
       closes: '12:00',
-      focus: '高階健檢・報告解說',
+      focus: '義大高階健檢後的報告解說（限已完成檢查者）',
     },
     {
       label: '週二上午・義大健診中心',
@@ -67,7 +74,7 @@ export const EDAH: ClinicLocation = {
       dayLabel: '週二',
       opens: '08:30',
       closes: '12:00',
-      focus: '高階健檢・報告解說',
+      focus: '義大高階健檢後的報告解說（限已完成檢查者）',
     },
     {
       label: '週五上午・家醫科門診',
@@ -90,7 +97,7 @@ export const EDAH: ClinicLocation = {
   ],
   services: [
     '家庭醫學科門診',
-    '高階健康檢查與報告解說',
+    '高階健康檢查及檢後報告解說',
     '慢性病(高血壓、糖尿病、高血脂)整合管理',
     '藥物減重門診（含非 GLP-1 口服藥 Contrave、GIP/GLP-1 雙受體促效劑猛健樂與 GLP-1 類藥物）',
     '骨質疏鬆評估',

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { CLINIC_SCHEDULE } from '../data/clinic';
 import PublicContactText from '../components/PublicContactText.astro';
 
 const SITE = 'https://www.drcyc.io';
@@ -13,7 +14,7 @@ const categories = [
     faqs: [
       {
         q: '陳醫師有哪些看診地點？',
-        a: '兩個地點，同一位醫師。(1) 義大醫院家庭暨社區醫學部：週一、週二上午高階健檢報告解說；週五上午家醫科門診；週五下午減重中心（掛號請選「內科減重」）。(2) 旗山大政診所：每週五 18:00–21:00 夜診，提供家醫科、三高慢性病追蹤與藥物減重。',
+        a: CLINIC_SCHEDULE,
       },
       {
         q: '義大醫院跟旗山大政診所，哪邊比較適合我？',
@@ -29,7 +30,7 @@ const categories = [
       },
       {
         q: '如何預約陳醫師？',
-        a: '義大醫院門診可透過義大醫院官網線上掛號；旗山大政診所請電話預約 07-662-2588。也可透過 Facebook 粉專 @lazydr 或電子信箱 cyc@edfm.org 聯絡諮詢。',
+        a: '義大醫院可線上掛號，週五上午請選「家醫科」，下午請選「內科減重」。旗山大政診所請電話預約 07-662-2588。也可透過 Facebook 粉專 @lazydr 或電子信箱 cyc@edfm.org 聯絡諮詢。',
       },
     ],
   },
@@ -111,10 +112,6 @@ const categories = [
       {
         q: '為什麼無痛胃腸鏡當天不能自己開車？',
         a: '無痛胃腸鏡會使用麻醉鎮靜藥物（通常是 propofol 或 midazolam），即使結束後感覺清醒，判斷力與反應速度在 24 小時內仍可能下降。請務必安排家人接送或搭乘大眾運輸。',
-      },
-      {
-        q: '健檢報告出來後可以找陳醫師解說嗎？',
-        a: '可以。預約時直接向義大健診中心表達「希望由家醫科陳昱彰醫師解說報告」即可。具備家庭醫學、實證醫學與行為科學訓練的醫師可把數字跟個人病史、生活型態連結，而不是逐項對照正常值。',
       },
       {
         q: '有吸菸史但年紀還不到 50，需要做 LDCT 嗎？',

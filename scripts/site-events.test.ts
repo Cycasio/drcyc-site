@@ -88,6 +88,14 @@ test('lastmod uses content dates, not build dates', () => {
   assert.throws(() => contentDate('---\npubDate: 2099-01-01\n---\n'));
 });
 
+test('follow-up visits retain booking clicks but not checkup center calls', () => {
+  const page = pageId('/checkup-report/');
+  assert.equal(page, 'checkup_report');
+  assert.equal(linkTarget('https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675', undefined, page), 'edah_booking');
+  assert.equal(linkTarget('tel:+88676150011', 'checkup_phone', page), undefined);
+  assert.equal(validEvent({ ...sample, page, target: 'checkup_phone', event: 'checkup_call_click' }), false);
+});
+
 test('new sources and explicit action markers stay scoped and anonymous', async () => {
   for (const [host, category] of [['gemini.google.com','gemini'], ['claude.ai','claude'],
     ['copilot.microsoft.com','copilot'], ['copilot.com','copilot'], ['bing.com','other'], ['claude.ai.example','other']]) {
@@ -95,7 +103,7 @@ test('new sources and explicit action markers stay scoped and anonymous', async 
   }
   const { points, env } = mock();
   for (const [route, href, target, event] of [
-    ['/checkup-report/', 'tel:+88676150011', 'checkup_phone', 'checkup_call_click'],
+    ['/health-checkup/', 'tel:+88676150011', 'checkup_phone', 'checkup_call_click'],
     ['/speaking/', 'mailto:cyc@edfm.org?subject=private', 'speaking_email', 'inquiry_click'],
     ['/workplace-health/', 'https://www.facebook.com/lazydr', 'workplace_social', 'inquiry_click'],
     ['/tools/dashboard/', SITE_ORIGIN + '/weight-loss/', 'weight_clinic', 'clinic_link_click'],

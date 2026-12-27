@@ -1,3 +1,4 @@
+import { CHECKUP_REPORT } from '../data/clinic';
 import { employerIdentity, physicianEmail } from '../data/enterprise-contact';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
@@ -34,8 +35,8 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - [企業臨場健康服務](/workplace-health/) — 高雄、屏東新設工廠、擴編企業與既有職護可洽陳昱彰醫師討論需求。正式特約與派任由符合規定的機構辦理。
 - [臨場健康服務次數免費試算｜醫師和職護一年要來幾次？](https://www.drcyc.io/workplace-health/estimator/) — 依事業類別、勞工人數與特別危害健康作業人數，分別估算醫師和職護的年度到場次數。免登入，可看 50、65、100、150 人範例，或用自己的資料試算後向陳昱彰醫師洽詢。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
 - [企業年度規劃清單（PDF）](/workplace-planning.pdf) — 整理場次、預算與改善追蹤
-- [高雄健檢報告解讀與血脂評估](/checkup-report/) — 陳昱彰醫師，週一、週二上午高階健檢解說由健診中心安排，週五上午家醫科門診追蹤異常值。
-- [義大健檢指南](/health-checkup/) — 義大醫院 ${PACKAGE_COUNT} 個參考健檢方案（公開標價核對日 ${PACKAGE_PRICE_LAST_CHECKED}；整份套餐內容前次核對日 ${PACKAGE_LAST_CHECKED}）；台灣公費篩檢、USPSTF 建議與自費套餐分開說明，實際價格、內容及供應情況請向健診中心確認
+- [高雄健檢報告解讀與血脂評估](/checkup-report/) — 週五上午可掛陳昱彰醫師的家醫科門診追蹤異常值。
+- [義大健檢指南](/health-checkup/) — 義大醫院 ${PACKAGE_COUNT} 個參考健檢方案（公開標價核對日 ${PACKAGE_PRICE_LAST_CHECKED}；整份套餐內容前次核對日 ${PACKAGE_LAST_CHECKED}）；台灣公費篩檢、USPSTF 建議與自費套餐分開說明，實際價格、內容及供應情況請向健診中心確認。健診中心的${CHECKUP_REPORT.eligibility}${CHECKUP_REPORT.schedule}
 - [旗山大政診所夜診](/qishan-clinic/) — 週五 18:00–21:00 夜診（高雄市旗山區瑞吉里延平一路 337 號）：藥物減重、三高慢性病追蹤、家醫科，適合旗山/美濃/田寮/內門居民與下班後就診的上班族
 - [衛教演講 / 企業健康講座](/speaking/) — 曾合作中鋼、中油、國巨、李長榮、英特格、麥當勞、東海/義大/高科大/中正大學等；主題含減重、三高、骨鬆、行為科學、職場健康四大計畫；南部為主、線上可接；邀約 cyc@edfm.org
 - [衛教專欄](/blog/) — 健康衛教文章
@@ -98,7 +99,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 ## 看診地點
 
-- **義大醫院 家庭暨社區醫學部 / 減重中心**：高雄市燕巢區角宿里義大路 1 號 A 棟。電話 07-615-0011。週一、週二上午（健檢報告解說）、週五上午（家醫科）、週五下午（減重中心，掛號請選「內科減重」）。
+- **義大醫院 家庭暨社區醫學部 / 減重中心**：高雄市燕巢區角宿里義大路 1 號 A 棟。電話 07-615-0011。週五上午（家醫科）、週五下午（減重中心，掛號請選「內科減重」）。
 - **大政診所（週五夜診）**：高雄市旗山區瑞吉里延平一路 337 號。電話 07-662-2588。週五 18:00–21:00。
 
 ## 關鍵字

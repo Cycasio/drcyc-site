@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { CHECKUP_REPORT } from '../data/clinic';
 import {
   PACKAGES,
   EVIDENCE,
@@ -29,7 +30,7 @@ import {
 const SITE = 'https://www.drcyc.io';
 const pageUrl = `${SITE}/health-checkup/`;
 // 頁面內容更新與套餐、USPSTF 資料核對日期分開，避免暗示全部資訊均重新查核。
-const PAGE_UPDATED = '2026-12-15';
+const PAGE_UPDATED = '2026-12-28';
 
 const publicPackages = PACKAGES.filter((p) => p.group === '公教人員專案');
 const premiumPackages = PACKAGES.filter((p) => p.group === '健診中心精選');
@@ -162,7 +163,7 @@ const breadcrumbSchema = {
 
 const title = '義大醫院健檢費用與套餐比較｜公費篩檢、加選與預約指南｜陳昱彰醫師';
 const description =
-  `義大醫院全身健康檢查費用怎麼看？比較 ${PACKAGE_COUNT} 個參考套餐、公教專案與健診中心方案，附預約電話、檢查準備及醫師解說。價格核對日 ${PACKAGE_PRICE_LAST_CHECKED}，非現行報價，預約前須向院方確認。`;
+  `義大醫院全身健康檢查費用怎麼看？比較 ${PACKAGE_COUNT} 個參考套餐、公教專案與健診中心方案，附健檢預約電話及檢查前準備事項。價格核對日 ${PACKAGE_PRICE_LAST_CHECKED}，非現行報價，預約前須向院方確認。`;
 ---
 
 <Layout
@@ -191,7 +192,7 @@ const description =
         年度的 <strong>{PACKAGE_COUNT} 個參考方案</strong>放在一起比較。
         先確認<strong>台灣公費篩檢</strong>，再看符合個人風險的建議，最後才決定是否加選自費檢查。
       </p>
-      <a href="/checkup-report/" class="mt-5 inline-flex min-h-11 items-center rounded-xl bg-teal-50 px-5 py-3 font-bold text-teal-900 underline underline-offset-4">已拿到健檢報告？看紅字判讀、血脂評估與預約方式 →</a>
+      <a href="/checkup-report/" class="mt-5 inline-flex min-h-11 items-center rounded-xl bg-teal-50 px-5 py-3 font-bold text-teal-900 underline underline-offset-4">健檢報告有紅字？看血脂評估與家醫科掛號方式 →</a>
     </header>
 
     <section id="fees" aria-labelledby="fees-title" class="scroll-mt-24 rounded-2xl border border-teal-200 bg-teal-50/60 p-5 md:p-7 mb-8">
@@ -202,7 +203,7 @@ const description =
         <div class="rounded-xl bg-white border border-teal-100 p-4"><dt class="text-sm text-slate-600">健診中心精選參考方案</dt><dd class="mt-1 text-xl font-bold text-blue-950">{priceRange(premiumPackages)}</dd><dd class="mt-1 text-sm text-slate-600">加選、麻醉等費用是否包含，請逐項詢問</dd></div>
       </dl>
       <p class="text-sm text-slate-700 leading-relaxed mb-4">「全身健檢」沒有一套適合所有人的固定清單。先確認公費資格與個人風險，再選需要的項目；有症狀或報告異常時，可先至門診評估。</p>
-      <div class="flex flex-wrap gap-3"><a href="#comparison" class="inline-flex min-h-11 items-center rounded-full bg-teal-700 px-5 py-2 text-white font-bold">比較 {PACKAGE_COUNT} 個參考方案</a><a href="#booking" class="inline-flex min-h-11 items-center rounded-full border border-teal-300 px-5 py-2 font-bold text-teal-800">健檢電話預約與報告解說</a></div>
+      <div class="flex flex-wrap gap-3"><a href="#comparison" class="inline-flex min-h-11 items-center rounded-full bg-teal-700 px-5 py-2 text-white font-bold">比較 {PACKAGE_COUNT} 個參考方案</a><a href="#booking" class="inline-flex min-h-11 items-center rounded-full border border-teal-300 px-5 py-2 font-bold text-teal-800">健檢預約方式</a></div>
     </section>
 
     <nav aria-label="健檢指南章節" class="flex flex-wrap gap-3 mb-8 text-sm">
@@ -264,9 +265,9 @@ const description =
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-5">
           <div class="text-3xl font-extrabold text-teal-700 mb-2">3</div>
-          <h3 class="font-bold text-blue-950 mb-1">確認預約與報告解說</h3>
+          <h3 class="font-bold text-blue-950 mb-1">預約高階健檢</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            致電 {BOOKING_PHONE} 分機 {BOOKING_EXTENSIONS.join(' / ')},可詢問由陳醫師解說報告的安排。
+            致電 {BOOKING_PHONE} 分機 {BOOKING_EXTENSIONS.join(' / ')}，向健診中心確認檢查日期及費用。
           </p>
         </div>
       </div>
@@ -544,20 +545,17 @@ const description =
         </div>
         <div>
           <h3 class="font-bold text-blue-950 mb-2">已有報告，想討論異常值</h3>
-          <p>準備完整報告（含單位與日期）、歷次紀錄、藥物清單與家族病史。一般異常值及慢性病追蹤可先確認適合的門診；高階健檢報告解說仍由健診中心安排。</p>
-          <a href="/checkup-report/" class="inline-flex min-h-11 items-center text-teal-800 font-bold underline">看報告解讀與掛號方式 →</a>
+          <p>準備完整報告（含單位與日期）、歷次紀錄、藥物清單與家族病史。不確定該掛哪一科，可以先看家醫科。</p>
+          <a href="/checkup-report/" class="inline-flex min-h-11 items-center text-teal-800 font-bold underline">健檢報告有紅字，該掛哪一科？ →</a>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
-    <section id="booking" class="scroll-mt-24 rounded-2xl bg-linear-to-br/srgb from-blue-950 to-teal-700 text-white p-10 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">預約時可詢問陳醫師解說報告的安排</h2>
+    <section id="booking" class="scroll-mt-24 rounded-2xl bg-linear-to-br/srgb from-blue-950 to-teal-700 text-white p-6 md:p-10 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">預約義大高階健檢</h2>
       <p class="text-white/80 mb-4 max-w-2xl mx-auto leading-relaxed chinese-line-height">
-        解說報告時，我會和你一起看哪些數值有變化、哪些項目需要追蹤，以及下次什麼時候該再檢查。
-      </p>
-      <p class="text-white/60 text-sm mb-6 max-w-xl mx-auto chinese-line-height">
-        週一、週二上午為高階健檢報告解說時段。若您已完成高階健檢並希望由陳醫師親自解說報告，請透過健檢中心安排預約；此時段不開放一般門診掛號。
+        健檢方案、費用及日期請洽健診中心。
       </p>
       <div class="flex flex-wrap gap-3 justify-center text-sm">
         <a
@@ -567,24 +565,19 @@ const description =
         >
           📞 {BOOKING_PHONE}
         </a>
-        <!--email_off--><a
-          href="mailto:cyc@edfm.org"
-          class="inline-block bg-white/10 border border-white/40 text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 no-underline"
-        >
-          📧 cyc@edfm.org
-        </a><!--/email_off-->
-        <a
-          href="https://www.facebook.com/lazydr"
-          target="_blank"
-          rel="noopener"
-          class="inline-block bg-white/10 border border-white/40 text-white px-6 py-3 rounded-full font-bold hover:bg-white/20 no-underline"
-        >
-          Facebook @lazydr
-        </a>
       </div>
-      <p class="text-xs text-white/60 mt-6">
-        健診中心分機 {BOOKING_EXTENSIONS.join(' / ')}｜週一至週五 07:30–16:00、週六 07:30–12:00
-      </p>
+      <div class="mt-4 text-sm text-white/90 leading-relaxed">
+        <p>分機 {BOOKING_EXTENSIONS.join('、')}</p>
+        <p class="mt-2 flex flex-wrap justify-center gap-x-4">
+          <span>週一至週五 07:30–16:00</span>
+          <span>週六 07:30–12:00</span>
+        </p>
+      </div>
+      <div class="mt-6 border-t border-white/30 pt-5 text-left max-w-2xl mx-auto">
+        <h3 class="text-lg font-bold mb-2">高階健檢報告解說</h3>
+        <p class="leading-relaxed text-balance font-semibold">{CHECKUP_REPORT.eligibility}</p>
+        <p class="mt-2 leading-relaxed text-balance">{CHECKUP_REPORT.schedule}</p>
+      </div>
     </section>
   </main>
 </Layout>
