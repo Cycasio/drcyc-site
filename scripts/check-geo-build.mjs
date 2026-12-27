@@ -228,6 +228,9 @@ for (const html of [hub,estimator]) {
 }
 assert.ok(estimator.includes('<title>臨場健康服務次數免費試算｜醫師和職護一年要來幾次？｜陳昱彰醫師</title>'));
 assert.ok(estimator.includes('"isAccessibleForFree":true'));
+const examplesPanel=estimator.split('id="intro"')[1]?.split('id="answer"')[0];
+assert.ok(examplesPanel?.includes('data-example='));
+assert.doesNotMatch(examplesPanel, /範例(?:只用來|僅用來|不會)|不會(?:改動|更動|帶入)|請選一個範例/, 'Keep the example choices free of redundant instructions');
 assert.equal((estimator.match(/data-example="/g) ?? []).length,4);
 for (const [slug,example] of [['workplace-health-50','乙公司有 8 人'],['new-factory-health-service','目前僱用 38 人']]) {
   const body=read('/blog/'+slug+'/').split('class="article-content"')[1];

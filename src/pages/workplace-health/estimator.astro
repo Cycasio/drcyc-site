@@ -15,7 +15,7 @@ const description = '新設公司或員工增加到 100 人，醫師和職護一
     <a class="back" href="/workplace-health/">← 高雄、屏東企業臨場健康服務</a>
     <h1>{name}</h1>
     <p class="copy">醫師和職護一年要來幾次？填入事業單位的勞工總人數和作業情形，分別估算兩者的到場次數。員工個人的健檢週期另有規定。</p>
-    <p class="hint">免登入，試算在您的裝置上完成。可直接洽詢陳昱彰醫師，也可試算後再選擇是否帶入資料。</p>
+    <p class="hint">免登入，試算在您的裝置上完成。</p>
     <a href="#result" class="jump">先看 50、65、100、150 人範例 ↓</a>
     <div class="split calc">
       <form class="card" id="estimator" autocomplete="off">
@@ -51,14 +51,13 @@ const description = '新設公司或員工增加到 100 人，醫師和職護一
       <aside id="result" tabindex="-1" aria-live="polite" aria-atomic="true">
         <div id="intro">
           <p class="label">試算範例</p><h2>新設公司與擴編後的臨場服務</h2>
-          <p>以下都假設只有一個自主管理的工作場所。請選一個範例，看醫師與職護各要來幾次。</p>
+          <p>以下均以單一自主管理工作場所為例。</p>
           {visitExamples.map((example,index)=>example.workers===65 && example.exposed===0 ? null :
             <button type="button" data-example={index}>
               <span><strong>{exampleTitle(example)}</strong><small>{exposureLabel(example.exposed)}</small></span>
               <span aria-hidden="true">試算 →</span>
             </button>
           )}
-          <p class="hint">範例不會更動您填寫的資料，也不會帶入洽詢表。</p>
         </div>
         <div id="answer" hidden>
           <p class="label" id="state"></p><p id="assumptions" hidden></p><h2 id="headline"></h2>
