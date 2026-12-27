@@ -80,7 +80,7 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} jsonLd={[breadcrumbSchema, medicalWebPage, softwareApp, faqSchema]}>
+<Layout workplaceArticle={true} title={title} description={description} jsonLd={[breadcrumbSchema, medicalWebPage, softwareApp, faqSchema]}>
   <main class="max-w-4xl mx-auto px-6 md:px-10 py-12">
 
     <nav class="text-xs text-slate-500 mb-6" aria-label="breadcrumb">
@@ -502,14 +502,19 @@ const faqSchema = {
       </section>
     </article>
 
+    <p class="mt-8 text-sm leading-relaxed text-slate-700">想討論自己的健康狀況，可以帶著工時紀錄和健檢報告到<a href="/services/#booking" class="text-teal-800 underline">家醫科門診</a>和我談。</p>
+
     <!-- CTA -->
     <section class="mt-12 rounded-2xl bg-linear-to-br/srgb from-primary to-primary-container text-on-primary p-6 md:p-8">
       <h2 class="text-xl md:text-2xl font-bold mb-2 font-headline">高雄、屏東企業如何安排臨場醫師？</h2>
       <p class="text-on-primary-container chinese-line-height mb-5">
-        公司可以先試算醫師和職護一年各要到場幾次，再向陳昱彰醫師洽詢時間與費用。已有職護也可以單獨洽詢醫師到場。
+        如果公司已有職護，想安排醫師到廠和同事面談，可以先告訴我工作地點、班別和大約有多少人。請勿在洽詢表填寫個別員工的姓名、病史或試算結果。
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="/workplace-health/" class="inline-block bg-white text-primary px-6 py-3 rounded-full font-bold text-sm tracking-tight hover:opacity-90 transition-opacity no-underline">
+        <a href="/workplace-health/#contact-nurse" class="inline-block bg-white text-primary px-6 py-3 rounded-full font-bold text-sm tracking-tight hover:opacity-90 transition-opacity no-underline">
+          已有職護，洽詢醫師到場
+        </a>
+        <a href="/workplace-health/" class="inline-block bg-white/10 border border-white/30 text-white px-6 py-3 rounded-full font-bold text-sm tracking-tight hover:opacity-90 transition-opacity no-underline">
           瞭解企業臨場健康服務
         </a>
         <a href="/speaking/" class="inline-block bg-white/10 border border-white/30 text-white px-6 py-3 rounded-full font-bold text-sm tracking-tight hover:bg-white/15 transition-colors no-underline">
