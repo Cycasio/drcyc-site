@@ -19,7 +19,6 @@ function message(f:Inquiry) {
     '陳昱彰醫師您好，以下為官網收到的企業臨場服務洽詢。',
     '聯絡資料由填表人提供，尚未核實。',
     '洽詢項目　'+f.topic,
-    f.doctor && '希望由陳昱彰醫師到場',
     '聯絡方式　'+f.reply,
     f.person && '聯絡人　'+f.person,
     f.company && '公司　'+f.company,
