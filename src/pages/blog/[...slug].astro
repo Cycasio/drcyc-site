@@ -50,13 +50,16 @@ const firstTag = post.data.tags?.[0];
 const isWorkplaceCase = isWorkplace && post.data.tags?.includes('職場實務');
 const guideOnly = isWorkplaceCase || ['four-plans-occupational-health-overview','ergonomic-hazard-prevention-plan','workplace-violence-prevention-plan'].includes(post.id);
 const employerLinks:Record<string,[keyof typeof topicLinks,string,string]> = {
-  'workplace-health-nurse':['nurse','洽詢醫師到場時間','公司已有職護，可單獨洽詢醫師到場。請說明工作地點、主要作業及希望開始的月份。'],
+  'workplace-health-nurse':['nurse','洽詢醫師到場時間','公司已有職護，想知道醫師何時能到場？寫下問題，留下電子郵件或電話即可。地點、主要作業和希望開始的月份都可選填。'],
   'new-factory-health-service':['first','洽詢首次臨場服務','新公司或新廠第一次安排訪視，可先說明工作地點、人數和主要作業。'],
   'workplace-health-50':['needs','詢問到場次數與費用','公司剛滿 50 人，可向陳昱彰醫師說明主要作業與勞工人數，確認是否需要安排醫師和職護。'],
-  'workplace-health-cost':['needs','詢問臨場服務次數與費用','請提供工作地點、人數及目前的職護安排，方便討論醫師到場次數與費用。'],
-  'workplace-health-contract':['needs','詢問臨場服務次數與費用','請提供工作地點、人數、主要作業和目前的職護安排，方便討論醫師到場的次數與費用。'],
+  'workplace-health-cost':['needs','詢問臨場服務次數與費用','想先問每次到場的費用？寫下問題，留下電子郵件或電話即可。工作地點、人數和職護安排都可選填。'],
+  'workplace-health-contract':['needs','詢問臨場服務次數與費用','想確認合約應列哪些服務或場次？寫下問題，留下電子郵件或電話即可。公司資料可選填，請勿附上合約或員工個資。'],
 };
 const workplaceLink=employerLinks[post.id];
+const showStaffingOptions = !guideOnly && [
+  'workplace-health-100','new-factory-health-service','workplace-health-cost','kaohsiung-pingtung-workplace-health',
+].includes(post.id);
 const categoryCta = (() => {
   if (guideOnly) {
     return {
@@ -250,7 +253,15 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
         {isWorkplace && !isWorkplaceCase && (
           <aside class="mb-8 flex flex-wrap gap-3 items-center justify-between rounded-xl border border-teal-200 bg-white p-4" aria-label="企業工具">
             <a class="font-bold text-teal-800 underline underline-offset-4" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師與職護到場次數 →</a>
-            <a class="font-bold text-teal-800 underline underline-offset-4" href={categoryCta.href} data-site-target={guideOnly ? undefined : 'workplace_contact'}>{guideOnly ? '了解企業臨場服務' : workplaceLink?.[1] ?? '高雄、屏東企業洽詢'}</a>
+            {showStaffingOptions ? (
+              <div class="w-full border-t border-teal-100 pt-3">
+                <p class="mb-2 text-sm text-slate-700">高雄、屏東企業可向陳昱彰醫師洽詢。實際人員安排及費用由承辦機構確認。</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 font-bold text-teal-800">
+                  <a class="underline underline-offset-4 py-1" href="/workplace-health/#contact-team" data-site-target="workplace_contact">一起詢問醫師與職護的安排</a>
+                  <a class="underline underline-offset-4 py-1" href="/workplace-health/#contact-nurse" data-site-target="workplace_contact">已有職護，只詢問醫師到場</a>
+                </div>
+              </div>
+            ) : <a class="font-bold text-teal-800 underline underline-offset-4" href={categoryCta.href} data-site-target={guideOnly ? undefined : 'workplace_contact'}>{guideOnly ? '了解企業臨場服務' : workplaceLink?.[1] ?? '高雄、屏東企業洽詢'}</a>}
           </aside>
         )}
         <!-- Featured Image -->

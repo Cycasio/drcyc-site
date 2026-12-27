@@ -170,6 +170,15 @@ for (const route of ['/services/', '/workplace-health/', '/workplace-health/esti
   assert.equal(point.email,'cyc@edfm.org');
   assert.equal(point.url,domain+'/workplace-health/#contact');
   assert.equal(point.telephone,undefined);
+  if (route.startsWith('/workplace-health/') || workplacePosts.includes(route)) {
+    assert.equal(person.contactPoint.length,1,route);
+    assert.equal(person.workLocation,undefined,route);
+    assert.match(person.description,/家庭醫學科專科醫師.+勞工健康服務醫師資格.+職業醫學科訓練醫師.+尚未取得/,route);
+    assert.doesNotMatch(JSON.stringify(nodes),/ChooseDoctorTime|MedicalClinic|MedicalBusiness|#edah-clinic|#qishan-clinic|"telephone":/,route);
+    assert.ok(html.includes('陳昱彰醫師企業洽詢信箱'),route);
+  } else {
+    assert.ok(person.workLocation.length>0 && person.contactPoint.length===2,route);
+  }
   if (route==='/services/' || route==='/workplace-health/') {
     const service=nodes.find(n=>n['@id']===domain+'/workplace-health/#service');
     assert.equal(service['@type'],'Service');
@@ -219,6 +228,17 @@ for (const html of [hub,estimator]) {
 }
 assert.ok(estimator.includes('<title>臨場健康服務次數免費試算｜醫師和職護一年要來幾次？｜陳昱彰醫師</title>'));
 assert.ok(estimator.includes('"isAccessibleForFree":true'));
+assert.equal((estimator.match(/data-example="/g) ?? []).length,4);
+assert.ok(estimator.includes('免登入') && estimator.includes('id="ask-only"'));
+assert.ok(read('/about/').includes('href="/workplace-health/#contact"'));
+assert.ok(hub.includes('https://exdep.edah.org.tw/bmi/') && hub.includes('實際派任人員由承辦機構確認'));
+for (const slug of ['workplace-health-100','new-factory-health-service','workplace-health-cost','kaohsiung-pingtung-workplace-health']) {
+  const guide=read('/blog/'+slug+'/');
+  for (const key of ['team','nurse']) assert.ok(guide.includes('href="/workplace-health/#contact-'+key+'" data-site-target="workplace_contact"'),slug+' '+key);
+}
+for (const slug of ['workplace-health-contract','workplace-health-cost','workplace-health-nurse']) {
+  assert.match(read('/blog/'+slug+'/'),/寫下問題，留下電子郵件或電話即可。[^<]*選填/,slug);
+}
 for (const file of ['llms.txt','llms-full.txt']) {
   assert.ok(readFileSync('dist/'+file,'utf8').includes('https://www.drcyc.io/workplace-health/estimator/'));
 }

@@ -1,5 +1,6 @@
 ---
 import { physicianEmail } from '../data/enterprise-contact';
+const workplace = Astro.props.workplace;
 const employerPage = Astro.props.enterprise;
 ---
 
@@ -18,7 +19,7 @@ const employerPage = Astro.props.enterprise;
         <a href="https://www.instagram.com/lazydr.cyc" target="_blank" rel="noopener" aria-label="Instagram @lazydr.cyc" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-xs hover:shadow-md transition-shadow no-underline">
           📸
         </a>
-        <!--email_off--><a href="mailto:cyc@edfm.org" aria-label="寄信給陳昱彰醫師" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-xs hover:shadow-md transition-shadow no-underline">
+        <!--email_off--><a href={'mailto:'+physicianEmail} aria-label="寄信給陳昱彰醫師" class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-primary shadow-xs hover:shadow-md transition-shadow no-underline">
           📧
         </a><!--/email_off-->
       </div>
@@ -41,8 +42,15 @@ const employerPage = Astro.props.enterprise;
 
     <!-- Service Detail -->
     <div class="space-y-3">
-      <h2 class="font-bold text-blue-900 mb-2">服務與看診</h2>
+      <h2 class="font-bold text-blue-900 mb-2">{workplace ? '企業臨場服務' : '服務與看診'}</h2>
       <div class="flex flex-col gap-2.5">
+        {workplace ? <>
+          <a class="text-sm text-teal-800 hover:underline" href="/workplace-health/">高雄、屏東企業臨場健康服務</a>
+          <a class="text-sm text-teal-800 hover:underline" href="/workplace-health/estimator/">試算醫師和職護到場次數</a>
+          <a class="text-sm text-teal-800 hover:underline" href="/blog/workplace-health-50/">公司剛滿 50 人</a>
+          <a class="text-sm text-teal-800 hover:underline" href="/blog/workplace-health-nurse/">已有職護，如何安排醫師？</a>
+          <a class="text-sm text-teal-800 hover:underline" href="/blog/workplace-health-cost/">臨場服務費用</a>
+        </> : <>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/weight-loss/">高雄減重門診</a>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/osteoporosis/">骨質疏鬆門診</a>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/health-checkup/">義大健檢指南</a>
@@ -51,6 +59,7 @@ const employerPage = Astro.props.enterprise;
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/speaking/">衛教演講</a>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/community-health/">社區營造</a>
         <a class="text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline font-medium text-teal-700" href="https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675" target="_blank" rel="noopener">線上預約掛號 →</a>
+        </>}
       </div>
     </div>
 
@@ -73,7 +82,7 @@ const employerPage = Astro.props.enterprise;
       </>}
       <div class="flex items-start gap-3 text-slate-600 text-sm">
         📧
-        <!--email_off--><span>陳昱彰醫師信箱<br/><a href={'mailto:'+physicianEmail} class="hover:text-secondary underline underline-offset-4">{physicianEmail}</a></span><!--/email_off-->
+        <!--email_off--><span>{workplace ? '陳昱彰醫師企業洽詢信箱' : '陳昱彰醫師信箱'}<br/><a href={'mailto:'+physicianEmail} class="hover:text-secondary underline underline-offset-4">{physicianEmail}</a></span><!--/email_off-->
       </div>
       <div class="flex items-start gap-3 text-slate-600 text-sm">
         🌐

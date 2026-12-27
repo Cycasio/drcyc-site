@@ -1,10 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Inquiry from '../../components/WorkplaceInquiry.astro';
-import { reference, schedule } from '../../data/workplace';
+import { reference, schedule, visitExamples, exampleTitle, exposureLabel } from '../../data/workplace';
 import '../../styles/workplace.css';
 const name = '臨場健康服務次數免費試算';
-const description = '公司滿 50、100 或 200 人，勞工健康服務醫師和職護一年要來幾次？依《勞工健康保護規則》附表四免費估算醫師與護理人員各自到場的次數，可直接向陳昱彰醫師洽詢。';
+const description = '新設公司或員工增加到 100 人，醫師和職護一年要來幾次？可免費試算，免登入。附 50、65、100、150 人範例，已有職護可單獨向陳昱彰醫師洽詢醫師到場。';
 ---
 <Layout title={name + '｜醫師和職護一年要來幾次？｜陳昱彰醫師'} description={description}
   jsonLd={{'@context':'https://schema.org','@type':'WebApplication',name,description,
@@ -15,7 +15,8 @@ const description = '公司滿 50、100 或 200 人，勞工健康服務醫師�
     <a class="back" href="/workplace-health/">← 高雄、屏東企業臨場健康服務</a>
     <h1>{name}</h1>
     <p class="copy">醫師和職護一年要來幾次？填入事業單位的勞工總人數和作業情形，分別估算兩者的到場次數。員工個人的健檢週期另有規定。</p>
-    <p class="hint">試算在您的裝置上完成。需要確認場次或費用時，可將資料帶入下方洽詢表，確認後再送出。</p>
+    <p class="hint">免登入，試算在您的裝置上完成。可直接洽詢陳昱彰醫師，也可試算後再選擇是否帶入資料。</p>
+    <a href="#result" class="jump">先看 50、65、100、150 人範例 ↓</a>
     <div class="split calc">
       <form class="card" id="estimator" autocomplete="off">
         <div class="pair">
@@ -43,29 +44,38 @@ const description = '公司滿 50、100 或 200 人，勞工健康服務醫師�
           <label>所在地（選填）<select id="region"><option value="">尚未填寫</option><option>高雄市</option><option>屏東縣</option><option>其他縣市</option></select></label>
           <label>已有職護嗎？（選填）<select id="nurse"><option value="">尚未填寫</option><option>已有職護</option><option>尚未安排</option></select></label>
         </div>
-        <p class="hint">這兩項可以帶入洽詢表，不影響試算結果。</p>
+        <p class="hint">所在地和職護安排不影響次數。已有職護的公司可以只詢問醫師到場。</p>
         <div class="actions"><button class="action" type="submit">檢視試算結果 →</button><button type="reset" class="clear">清除重填</button></div>
         <noscript>請開啟 JavaScript 使用試算，或直接檢視下方頻率表。</noscript>
       </form>
       <aside id="result" tabindex="-1" aria-live="polite" aria-atomic="true">
         <div id="intro">
-          <p class="label">試算範例</p><h2>同樣是 65 人，安排有何不同？</h2>
-          <p>假設公司只有一個自主管理的工作場所。</p>
-          <button type="button" data-example="8"><span>8 人從事特別危害健康作業</span><span>試算 →</span></button>
-          <button type="button" data-example="0"><span>無特別危害健康作業</span><span>試算 →</span></button>
-          <p class="hint">範例只用來比較兩種情況，不會改動表單或帶入洽詢表。</p>
+          <p class="label">試算範例</p><h2>新設公司與擴編後的臨場服務</h2>
+          <p>以下都假設只有一個自主管理的工作場所。請選一個範例，看醫師與職護各要來幾次。</p>
+          {visitExamples.map((example,index)=>example.workers===65 && example.exposed===0 ? null :
+            <button type="button" data-example={index}>
+              <span><strong>{exampleTitle(example)}</strong><small>{exposureLabel(example.exposed)}</small></span>
+              <span aria-hidden="true">試算 →</span>
+            </button>
+          )}
+          <p class="hint">範例不會更動您填寫的資料，也不會帶入洽詢表。</p>
         </div>
         <div id="answer" hidden>
-          <p class="label" id="state"></p><h2 id="headline"></h2>
+          <p class="label" id="state"></p><p id="assumptions" hidden></p><h2 id="headline"></h2>
           <div id="totals" hidden>
+            <p id="doctor-only" hidden>公司已有職護，可單獨洽詢醫師到場。下列職護次數是全年總需求，可與現有安排核對。</p>
             <div class="visits"><div>醫師<strong id="physician"></strong><span id="df"></span></div><div>護理人員<strong id="nursing"></strong><span id="nf"></span></div></div>
             <p>以完整 12 個月估算，實際排程須配合服務起日與工作需求。</p>
           </div>
           <p id="detail"></p>
           <a href={reference.free} id="free" hidden>查詢職安署免費輔導 ↗</a>
-          <div class="actions" id="compare" hidden><button class="action" type="button" id="swap"></button><button type="button" id="own">改用公司資料</button></div>
+          <div class="actions" id="compare" hidden><button class="action" type="button" id="swap"></button><button type="button" id="examples">看其他範例</button><button type="button" id="own">改用公司資料</button></div>
           <a href="#workers" id="correct" hidden>返回修改人數</a>
-          <div class="actions" id="next"><a href="#contact" data-site-target="workplace_contact" id="transfer" class="action">將資料帶入洽詢表 ↓</a><a href="/blog/workplace-health-cost/">怎麼估預算？</a></div>
+          <div class="actions" id="next">
+            <a href="#contact" data-site-target="workplace_contact" id="transfer" class="action">將資料帶入洽詢表 ↓</a>
+            <a href="#contact" data-site-target="workplace_contact" id="ask-only">直接洽詢陳昱彰醫師</a>
+            <a href="/blog/workplace-health-cost/">怎麼估預算？</a>
+          </div>
         </div>
       </aside>
     </div>
@@ -85,18 +95,30 @@ const description = '公司滿 50、100 或 200 人，勞工健康服務醫師�
 </main>
 </Layout>
 <script>
-  import {estimate, type Workplace} from '../../data/workplace';
+  import { estimate, schedule, visitExamples, exampleTitle, exposureLabel, type Workplace } from '../../data/workplace';
+  const topicValue = (key:'needs'|'team'|'nurse') =>
+    document.querySelector<HTMLOptionElement>('#topic option[data-topic="'+key+'"]')!.value;
+  const topicLinks = {needs:topicValue('needs'),team:topicValue('team'),nurse:topicValue('nurse')};
   const byId = (id:string) => document.getElementById(id)!;
   const field = (id:string) => byId(id) as HTMLInputElement | HTMLSelectElement;
   const form = byId('estimator') as HTMLFormElement;
   const unknown = byId('unknown') as HTMLInputElement;
   const shared = ['workers','exposed','region','nurse'];
   const imported = new Map<string,string>();
+  const jump = document.querySelector<HTMLAnchorElement>('.jump')!;
+  const snapshot = () => JSON.stringify([...shared.map(id=>field(id).value),unknown.checked,field('group').value,field('site').value]);
+  let transferSnapshot = '';
+  let suggestedTopic = topicLinks.needs;
+  let topicChosen = false;
+  field('topic').addEventListener('input',()=>{topicChosen=true});
   function sync() {
+    transferSnapshot = '';
+    jump.hidden=false;
     if (imported.size) {
       for(const [key,value] of imported) {
         if (field(key).value === value) field(key).value='';
       }
+      if (!topicChosen) field('topic').value=topicLinks.needs;
       imported.clear();
       byId('context').textContent='';
       delete byId('context').dataset.group;
@@ -111,27 +133,42 @@ const description = '公司滿 50、100 或 200 人，勞工健康服務醫師�
   form.addEventListener('input',sync);
   form.addEventListener('change',sync);
   form.addEventListener('reset',()=>setTimeout(sync, 0));
-  byId('inquiry').addEventListener('reset',()=>imported.clear());
-  let alternate=0;
-  function calculate(example?:number) {
-    const demo = example !== undefined;
-    const workers = demo ? '65' : field('workers').value;
-    const exposed = field('exposed').value;
-    const data = estimate({workers:Number(workers),exposed:demo ? example : unknown.checked?null:Number(exposed),
-      group:field('group').value as Workplace['group'],site:demo ? 'single' : field('site').value as Workplace['site']});
+  byId('inquiry').addEventListener('reset',()=>{imported.clear();topicChosen=false});
+  let alternate:typeof visitExamples[number] | undefined;
+  function calculate(example?:typeof visitExamples[number]) {
+    const input:Workplace = example ?? {
+      workers:Number(field('workers').value),exposed:unknown.checked ? null : Number(field('exposed').value),
+      group:field('group').value as Workplace['group'],site:field('site').value as Workplace['site'],
+    };
+    const data = estimate(input);
+    const hasNurse = example ? example.hasNurse : field('nurse').value==='已有職護';
+    const doctorOnly = data.kind==='schedule' && hasNurse;
+    transferSnapshot = !example && data.kind!=='invalid' ? snapshot() : '';
+    suggestedTopic = doctorOnly ? topicLinks.nurse :
+      data.kind==='schedule' && field('nurse').value==='尚未安排' ? topicLinks.team : topicLinks.needs;
     byId('intro').hidden = true;
     byId('answer').hidden = false;
-    byId('compare').hidden=!demo;
-    if (demo) {
-      alternate = example ? 0 : 8;
-      byId('swap').textContent = alternate ? '比較有 8 人的情況' : '比較無特別危害的情況';
-    }
-    byId('correct').hidden=data.kind !== 'invalid';
-    byId('state').textContent = demo ? '範例 · 65 人中有 ' + example + ' 人從事特危作業' : data.kind === 'invalid' ? '人數有誤' : workers + ' 人 · ' + (data.kind === 'schedule' ? '年度初估 · 特危作業 ' + Number(exposed) + ' 人' : '初步判斷');
-    byId('headline').textContent = data.title;
+    byId('compare').hidden = !example;
+    jump.hidden=true;
+    alternate = example?.workers===65 ? visitExamples.find(other=>other.workers===65 && other.exposed!==example.exposed) : undefined;
+    byId('swap').hidden = !alternate;
+    if (alternate) byId('swap').textContent = alternate.exposed ? '改看其中有 8 人從事特別危害健康作業的情況' : '改看無特別危害健康作業的情況';
+    byId('correct').hidden = data.kind !== 'invalid';
+    byId('state').textContent = example ? '範例 · '+exampleTitle(example) : data.kind === 'invalid' ? '人數有誤' :
+      input.workers+' 人 · '+(data.kind === 'schedule' ? '年度初估 · 特危作業 '+input.exposed+' 人' : '初步判斷');
+    byId('assumptions').hidden = !example;
+    byId('assumptions').textContent = example ? '單一自主管理場所，'+exposureLabel(example.exposed)+'。' : '';
+    byId('doctor-only').hidden = !doctorOnly;
+    byId('totals').classList.toggle('has-nurse',doctorOnly);
+    byId('headline').textContent = data.kind==='schedule' && hasNurse
+      ? '醫師全年到場 '+data.doctor+' 次' : data.title;
+    if (doctorOnly && !example && input.workers>=100) byId('state').textContent += ' · '+schedule.find(row=>row.group===input.group)!.label;
     byId('totals').hidden = data.kind !== 'schedule';
     byId('free').hidden = data.kind !== 'support';
-    byId('next').hidden = demo || data.kind === 'invalid';
+    byId('next').hidden = data.kind === 'invalid';
+    byId('transfer').hidden = !transferSnapshot;
+    byId('transfer').textContent = doctorOnly ? '帶入資料，洽詢醫師到場 ↓' :
+      suggestedTopic===topicLinks.team ? '帶入資料，洽詢醫師與職護 ↓' : '將資料帶入洽詢表 ↓';
     byId('detail').textContent = data.note;
     if (data.kind === 'schedule') {
       byId('physician').textContent = data.doctor + ' 次';
@@ -144,14 +181,26 @@ const description = '公司滿 50、100 或 200 人，勞工健康服務醫師�
   }
   form.addEventListener('submit',e=>{e.preventDefault();calculate()});
   document.querySelectorAll<HTMLButtonElement>('[data-example]').forEach(button=>button.addEventListener('click',()=>{
-    calculate(Number(button.dataset.example));
+    calculate(visitExamples[Number(button.dataset.example)]);
   }));
-  byId('swap').addEventListener('click',()=>calculate(alternate));
+  byId('swap').addEventListener('click',()=>{if (alternate) calculate(alternate)});
+  byId('examples').addEventListener('click',()=>{
+    byId('intro').hidden=false;byId('answer').hidden=true;
+    jump.hidden=false;
+    byId('result').focus();byId('result').scrollIntoView({block:'start'});
+  });
   byId('own').addEventListener('click',()=>{
     byId('intro').hidden=false;byId('answer').hidden=true;
+    jump.hidden=false;
     field('workers').focus();form.scrollIntoView({block:'start'});
   });
-  byId('transfer').addEventListener('click',()=>{
+  byId('transfer').addEventListener('click',event=>{
+    if (!transferSnapshot || transferSnapshot!==snapshot() || !form.checkValidity()) {
+      event.preventDefault();
+      sync();
+      return;
+    }
+    if (!topicChosen) field('topic').value=suggestedTopic;
     byId('refresh').hidden=true;
     for (const id of shared) {
       field('ask-'+id).value=id==='exposed' && unknown.checked ? '' : field(id).value;
@@ -176,14 +225,21 @@ const description = '公司滿 50、100 或 200 人，勞工健康服務醫師�
   #result {border-radius:20px;background:#10384b;padding:clamp(22px,3vw,38px);color:white}
   #result :is(p,a:not(.action)) {color:#deefee}
   #result .label, #result strong {color:#9de6d3}
-  #intro button {display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border-bottom:1px solid #ffffff47;padding:19px 0}
+  .jump {display:none}
+  @media(max-width:790px){.jump{display:inline-block;margin-top:10px}}
+  #assumptions {margin-bottom:12px}
+  #intro button small {margin-top:3px;color:#deefee}
+  #intro button {display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border-bottom:1px solid #ffffff47;padding:14px 0}
   #intro button span:last-child {color:#9de6d3;flex-shrink:0}
-  #intro button:hover {color:#9de6d3}
+  #intro button:hover strong {text-decoration:underline;text-underline-offset:4px}
   #result .action {background:#abead8;color:#073743}
   .visits {display:grid;grid-template-columns:1fr 1fr;padding:20px 0;border-block:1px solid #ffffff40;margin:20px 0}
   .visits strong {display:block;font-size:clamp(1.7rem,4vw,2.75rem);line-height:1.4}
   .visits span {font-size:.93rem}
-  #own {padding:10px 0;text-decoration:underline;text-underline-offset:4px}
+  .has-nurse .visits>div:first-child {border-right:1px solid #ffffff40}
+  .has-nurse .visits>div:last-child {padding-left:16px;align-self:center}
+  #result .has-nurse .visits>div:last-child strong {font-size:1.35rem;color:white}
+  #own,#examples {padding:10px 0;text-decoration:underline;text-underline-offset:4px}
   #detail {margin-top:12px}
   table {width:100%;text-align:left;margin:20px 0}
   caption {font-weight:700;text-align:left;margin-bottom:8px}

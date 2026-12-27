@@ -1,4 +1,5 @@
 ---
+import { EDAH_TEAM_URL } from '../data/clinic';
 import { workplaceService } from '../data/enterprise-contact';
 import Layout from '../layouts/Layout.astro';
 import Inquiry from '../components/WorkplaceInquiry.astro';
@@ -107,8 +108,9 @@ const schema = [
     <div>
       <p class="label">在地服務與資格</p><h2>高雄、屏東的企業如何洽詢？</h2>
       <p>例如高雄楠梓、仁武、燕巢、前鎮或屏東市、內埔的企業，可在留言中補充廠區或辦公地點。若有早晚班，可一併說明希望訪視的時段。</p>
-      <p>陳昱彰醫師為義大醫院家庭醫學科主治醫師，具勞工健康服務醫師資格，現為職業醫學科訓練醫師，尚未取得該科專科醫師資格。依法須由職業醫學科專科醫師服務時，請由機構另行安排。</p>
-      <p><a href={reference.services}>職安署特約服務資源</a>　<a href="https://edhg.edah.org.tw/Divisions/ED/1C">義大醫院職業醫學科</a></p>
+      <p>陳昱彰醫師為義大醫院家庭暨社區醫學部主治醫師，具勞工健康服務醫師資格。<a href={EDAH_TEAM_URL}>義大醫院的醫師介紹</a>列有家庭醫學科專科資格及勞工健康服務醫師訓練紀錄。</p>
+      <p>陳醫師目前為職業醫學科訓練醫師，尚未取得該科專科醫師資格。依法須由職業醫學科專科醫師服務時，請由機構另行安排。</p>
+      <p>企業可從<a href={reference.services}>職安署特約服務資源</a>查詢承辦機構，或參考<a href="https://edhg.edah.org.tw/Divisions/ED/1C">義大醫院職業醫學科</a>的服務項目。實際派任人員由承辦機構確認。</p>
       <p class="hint">可直接<a href="#contact" data-site-target="workplace_contact">填表洽詢陳昱彰醫師</a>，也可參考<a href="/speaking/#public-records">公開演講紀錄</a>。</p>
     </div>
     <div><h2>企業常見問題</h2>
