@@ -49,7 +49,7 @@ const employerPage = Astro.props.enterprise;
           <a class="text-sm text-teal-800 hover:underline" href="/blog/workplace-health-cost/">臨場服務費用</a>
         </> : <>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/weight-loss/">高雄減重門診</a>
-        <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/osteoporosis/">骨質疏鬆門診</a>
+        <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/osteoporosis/">骨質疏鬆評估</a>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/health-checkup/">義大健檢指南</a>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/qishan-clinic/">旗山週五夜診</a>
         <a class="text-slate-600 text-sm hover:underline decoration-teal-500 underline-offset-4 transition-all no-underline" href="/workplace-health/">職場健康</a>
@@ -90,7 +90,9 @@ const employerPage = Astro.props.enterprise;
 
   <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-slate-200 text-center">
     <p class="text-slate-600 text-xs leading-relaxed chinese-line-height max-w-3xl mx-auto mb-3">
-      本網站所載資訊僅供衛教參考，不取代醫師個別診療建議。實際診療、用藥與費用請依現場醫師評估與義大醫院最新公告為準。
+      本網站所載資訊僅供衛教參考，不取代醫師個別診療建議。{workplace
+        ? '正式服務內容、費用與到場時間由承辦機構確認。'
+        : '診療與用藥請依醫師評估。就醫時請以各院所實際提供的服務及收費為準。'}
     </p>
     <p class="text-slate-600 text-sm">&copy; 2026 YC Chen, MD. All Rights Reserved.</p>
   </div>

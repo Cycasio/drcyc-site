@@ -321,6 +321,8 @@ const faqSchema = {
   </main>
 
 <script>
+  import { formatRatio } from '../../../scripts/tools/calculators';
+
   function calcFib4(age: number, ast: number, alt: number, plt: number): number {
     return (age * ast) / (plt * Math.sqrt(alt));
   }
@@ -355,6 +357,7 @@ const faqSchema = {
     const valid = inputStates.every((state) => state.valid);
 
     if (!valid) {
+      $('results').classList.add('hidden');
       err.textContent = '請確認四個欄位都已填寫且在合理範圍（年齡 18–100 歲、AST／ALT 1–2000、血小板 10–1000）。';
       err.classList.remove('hidden');
       inputStates.find((state) => !state.valid)?.input.focus();
@@ -366,7 +369,7 @@ const faqSchema = {
     const fib4 = calcFib4(age, ast, alt, plt);
     const band = interpret(fib4, age);
 
-    ($('fib4-value') as HTMLElement).textContent = fib4.toFixed(2);
+    ($('fib4-value') as HTMLElement).textContent = formatRatio(fib4, [age >= 65 ? 2.0 : 1.3, 2.67]);
 
     const card = $('result-card');
     const grade = $('risk-grade');
@@ -413,8 +416,7 @@ const faqSchema = {
     $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function resetForm() {
-    (document.getElementById('fib4-form') as HTMLFormElement).reset();
+  function clearResult() {
     document.querySelectorAll<HTMLInputElement>('#fib4-form input').forEach((input) => {
       input.setAttribute('aria-invalid', 'false');
     });
@@ -423,7 +425,11 @@ const faqSchema = {
     $('input-error').textContent = '';
   }
 
+  const form = $('fib4-form') as HTMLFormElement;
+  form.addEventListener('input', clearResult);
+  form.addEventListener('change', clearResult);
+  form.addEventListener('reset', clearResult);
   document.getElementById('calc-btn')!.addEventListener('click', calculate);
-  document.getElementById('reset-btn')!.addEventListener('click', resetForm);
+  document.getElementById('reset-btn')!.addEventListener('click', () => form.reset());
 </script>
 </Layout>

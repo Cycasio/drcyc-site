@@ -30,6 +30,7 @@ const { heading = 'TDEE 與減重熱量', showHeading = true } = Astro.props as 
       </div>
     </div>
 
+    <p data-underweight class="hidden mb-4 text-sm text-amber-900">你的 BMI 落在體重過輕的範圍，這裡只列出基礎代謝率和維持體重所需的熱量。</p>
     <p data-no-deficit class="hidden mb-4 text-sm text-amber-900">估計消耗量已達或低於工具設定的攝取下限，暫不提供減重熱量目標，請諮詢醫師或營養師。</p>
     <div data-plans>
       <h3 class="text-sm font-bold text-blue-950 mb-3">減重熱量目標</h3>
@@ -53,9 +54,9 @@ const { heading = 'TDEE 與減重熱量', showHeading = true } = Astro.props as 
       </div>
     </div>
     <div class="bg-surface-container rounded-xl p-4 print:bg-slate-50 print:border print:border-slate-200">
-      <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">陳醫師臨床點評</p>
+      <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">試算結果說明</p>
       <p class="text-sm text-slate-700 chinese-line-height">
-        熱量消耗是估計值。當兩種方案都觸及攝取下限，建議熱量會相同。實際體重變化因人而異，請與醫師或營養師討論合適的目標。
+        每天的活動量不同，消耗的熱量也會跟著變。實際需要吃多少，可以和醫師或營養師討論。
       </p>
     </div>
   </div>
@@ -63,7 +64,7 @@ const { heading = 'TDEE 與減重熱量', showHeading = true } = Astro.props as 
 
 <script>
   import { loadMetrics, onMetricsChange, type PatientMetrics } from '../../scripts/tools/metrics-store';
-  import { calcBmr, calcTdee, calcDeficit, fmtKcal } from '../../scripts/tools/calculators';
+  import { calcBmr, calcTdee, calcDeficit, canEstimateDeficit, fmtKcal } from '../../scripts/tools/calculators';
 
   const widgets = document.querySelectorAll('[data-tdee-widget]') as NodeListOf<HTMLElement>;
   if (widgets.length > 0) {
@@ -88,6 +89,13 @@ const { heading = 'TDEE 與減重熱量', showHeading = true } = Astro.props as 
       (root.querySelector('[data-bmr]') as HTMLElement).textContent = String(Math.round(bmr));
       (root.querySelector('[data-tdee]') as HTMLElement).textContent = String(Math.round(tdee));
 
+      const underweight = !canEstimateDeficit(m.heightCm, m.weightKg);
+      root.querySelector('[data-underweight]')!.classList.toggle('hidden', !underweight);
+      if (underweight) {
+        root.querySelector('[data-plans]')!.classList.add('hidden');
+        root.querySelector('[data-no-deficit]')!.classList.add('hidden');
+        return;
+      }
       const mild = calcDeficit(tdee, m.sex, 0.5);
       const noDeficit = mild.deficitKcal === 0;
       root.querySelector('[data-no-deficit]')!.classList.toggle('hidden', !noDeficit);

@@ -95,7 +95,7 @@ const categoryCta = (() => {
       title: '評估骨質疏鬆風險',
       description: '需要骨密度、骨折風險或治療評估？先了解門診可提供的協助。',
       href: '/osteoporosis/',
-      label: '了解骨質疏鬆門診',
+      label: '了解骨質疏鬆評估',
       external: false,
     };
   }
@@ -301,7 +301,7 @@ const postJsonLd = [medicalWebPageSchema, blogPostingSchema, breadcrumbSchema, .
 
         <!-- 醫療免責聲明(每篇文末顯性呈現,因 AI 摘要常只截正文不含 Footer) -->
         {isEmployerGuide ? <aside class="mt-10 text-sm text-slate-600 leading-relaxed">
-          本文依撰寫時已公布的法規整理，實際適用須核對施行日期及事業單位情況。正式特約由符合規定的機構辦理。
+          本文依撰寫時已公布的法規整理，實際適用須核對施行日期及事業單位情況。正式特約、報價及人員派任由承辦機構確認。
           <a class="font-bold text-teal-800 underline" href="/workplace-health/#guides">瀏覽企業臨場服務指南</a>
         </aside> : <aside class="mt-12 rounded-xl border-l-4 border-slate-300 bg-slate-50 p-5 text-sm text-slate-600 chinese-line-height" aria-label="醫療免責聲明">
           <p><strong class="text-slate-700">醫療免責聲明</strong>：本文由義大醫院家庭暨社區醫學部 <a href="/about/" rel="author" class="text-teal-700 underline">陳昱彰醫師</a> 整理，基於發表時的實證醫學文獻，僅供衛教參考，<strong>不能取代醫師對個別狀況的診斷與治療建議</strong>。實際用藥、檢查與治療請與您的主治醫師討論，並以醫療院所最新公告為準。</p>

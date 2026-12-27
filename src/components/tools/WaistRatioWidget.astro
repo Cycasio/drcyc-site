@@ -33,11 +33,11 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
     </div>
 
     <div data-tw-warning class="hidden mb-4 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-900">
-      ⚠️ 您的腰圍已超過國健署中央型肥胖標準（<span data-tw-cutoff>—</span>），即使 BMI 正常仍應警覺心血管與代謝風險。
+      ⚠️ 您的腰圍已達國健署中央型肥胖標準（<span data-tw-cutoff>—</span>），即使 BMI 正常仍應警覺心血管與代謝風險。
     </div>
 
     <div class="bg-surface-container rounded-xl p-4 print:bg-slate-50 print:border print:border-slate-200">
-      <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">陳醫師臨床點評</p>
+      <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">試算結果說明</p>
       <p class="text-sm text-slate-700 chinese-line-height">
         腰圍可協助評估腹部脂肪堆積，需搭配 BMI、血壓、血糖與血脂一起判讀。即使 BMI 正常，腰圍偏高仍值得注意。WHtR 的簡單記法是<strong>「腰圍小於身高的一半」</strong>；比例不是內臟脂肪的直接測量，也不是個人發病機率。
       </p>
@@ -47,7 +47,7 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
 
 <script>
   import { loadMetrics, onMetricsChange, type PatientMetrics } from '../../scripts/tools/metrics-store';
-  import { calcWaistMetrics, fmtNumber, type WaistRisk } from '../../scripts/tools/calculators';
+  import { calcWaistMetrics, formatRatio, type WaistRisk } from '../../scripts/tools/calculators';
 
   const RISK_LABEL: Record<WaistRisk, string> = {
     low: '低於 0.5，仍需綜合評估',
@@ -80,7 +80,7 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
 
       const w = calcWaistMetrics(m.waistCm, m.heightCm, m.hipCm ?? null, m.sex);
 
-      (root.querySelector('[data-whtr]') as HTMLElement).textContent = fmtNumber(w.whtR, 2);
+      (root.querySelector('[data-whtr]') as HTMLElement).textContent = formatRatio(w.whtR, [0.5, 0.6]);
       const whtRBadge = root.querySelector('[data-whtr-badge]') as HTMLElement;
       whtRBadge.textContent = RISK_LABEL[w.whtRRisk];
       whtRBadge.className = 'inline-block mt-2 px-2 py-0.5 rounded-full text-xs font-bold ' + RISK_TONE[w.whtRRisk];
@@ -88,7 +88,7 @@ const { heading = '腰圍指標', showHeading = true } = Astro.props as Props;
       const whrCard = root.querySelector('[data-whr-card]') as HTMLElement;
       if (w.whR != null && w.whRRisk != null) {
         whrCard.classList.remove('opacity-50');
-        (root.querySelector('[data-whr]') as HTMLElement).textContent = fmtNumber(w.whR, 2);
+        (root.querySelector('[data-whr]') as HTMLElement).textContent = formatRatio(w.whR, [m.sex === 'male' ? 0.9 : 0.85]);
         const whrBadge = root.querySelector('[data-whr-badge]') as HTMLElement;
         whrBadge.textContent = w.whRRisk === 'high' ? '達腰臀比風險切點' : '未達腰臀比風險切點';
         whrBadge.className = 'inline-block mt-2 px-2 py-0.5 rounded-full text-xs font-bold '

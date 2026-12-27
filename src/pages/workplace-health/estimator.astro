@@ -67,7 +67,8 @@ const description = '新設公司或員工增加到 100 人，醫師和職護一
             <p>以完整 12 個月估算，實際排程須配合服務起日與工作需求。</p>
           </div>
           <p id="detail"></p>
-          <a href={reference.free} id="free" hidden>查詢職安署免費輔導 ↗</a>
+          <p id="specialist-note" hidden>我目前是職業醫學科訓練醫師，尚未取得該科專科醫師資格。若有須由職業醫學科專科醫師執行的場次，請承辦機構確認人選。</p>
+          <a href={reference.free} id="free" hidden>職安署免費輔導說明 ↗</a>
           <div class="actions" id="compare" hidden><button class="action" type="button" id="swap"></button><button type="button" id="examples">看其他範例</button><button type="button" id="own">改用公司資料</button></div>
           <a href="#workers" id="correct" hidden>返回修改人數</a>
           <div class="actions" id="next">
@@ -164,6 +165,9 @@ const description = '新設公司或員工增加到 100 人，醫師和職護一
     if (doctorOnly && !example && input.workers>=100) byId('state').textContent += ' · '+schedule.find(row=>row.group===input.group)!.label;
     byId('totals').hidden = data.kind !== 'schedule';
     byId('free').hidden = data.kind !== 'support';
+    const specialistReview = data.kind !== 'invalid' && input.exposed !== null && input.exposed >= 50;
+    byId('specialist-note').hidden = !specialistReview;
+    byId('ask-only').textContent = specialistReview ? '詢問醫護人力配置' : '直接洽詢陳昱彰醫師';
     byId('next').hidden = data.kind === 'invalid';
     byId('transfer').hidden = !transferSnapshot;
     byId('transfer').textContent = doctorOnly ? '帶入資料，洽詢醫師到場 ↓' :
