@@ -22,6 +22,22 @@ export const schedule = [
   {group:'3', label:'第三類', small:[6,2], large:[4,3]},
 ] as const; // physician interval (months), nursing visits per month
 
+// Same inputs for the public examples and their interactive results.
+export const visitExamples = [
+  {workers:50, exposed:0, group:'unknown', site:'single', context:'新設公司', hasNurse:false},
+  {workers:65, exposed:8, group:'unknown', site:'single', context:'新廠', hasNurse:false},
+  {workers:65, exposed:0, group:'unknown', site:'single', context:'新廠', hasNurse:false},
+  {workers:100, exposed:0, group:'2', site:'single', context:'擴編至百人', hasNurse:false},
+  {workers:150, exposed:0, group:'3', site:'single', context:'已有職護', hasNurse:true},
+] as const;
+export function exampleTitle(example:typeof visitExamples[number]) {
+  const category = schedule.find(row=>row.group===example.group);
+  return example.workers+' 人 · '+example.context+(category ? ' · '+category.label+'事業' : '');
+}
+export function exposureLabel(exposed:number) {
+  return exposed ? exposed+' 人從事特別危害健康作業' : '無特別危害健康作業';
+}
+
 type Result = {kind: 'review' | 'support' | 'invalid'; title: string; note: string}
   | {kind: 'schedule'; title: string; note: string; doctor: number; nurse: number};
 export function estimate({workers,exposed,group,site}: Workplace): Result {

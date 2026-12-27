@@ -1,6 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { estimate, type Workplace } from '../src/data/workplace.ts';
+import { estimate, visitExamples, type Workplace } from '../src/data/workplace.ts';
+
+test('Examples keep the same headcount and hazard assumptions as their results', () => {
+  const expected = [
+    [50,0,'unknown',false,'support'], [65,8,'unknown',false,'schedule',1,12],
+    [65,0,'unknown',false,'support'], [100,0,'2',false,'schedule',3,36],
+    [150,0,'3',true,'schedule',2,24],
+  ];
+  assert.deepEqual(visitExamples.map(item=>{
+    assert.equal(item.site,'single');
+    const result=estimate(item);
+    return [item.workers,item.exposed,item.group,item.hasNurse,result.kind,
+      ...(result.kind==='schedule' ? [result.doctor,result.nurse] : [])];
+  }),expected);
+});
 
 const base: Workplace = { workers: 65, exposed: 8, group: '1', site: 'single' };
 function check(change: Partial<Workplace>) { return estimate({ ...base, ...change }); }

@@ -92,6 +92,8 @@ for (const [pathname, page, href, target, event] of [
   ['/services/', 'services', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
   ['/faq/', 'faq', '/workplace-health/estimator/', 'workplace_estimator', 'estimator_link_click'],
   ['/blog/hearing-conservation-program/', 'hearing', 'mailto:cyc@edfm.org?body=never-send', 'workplace_email', 'inquiry_click'],
+  ['/blog/workplace-health-100/', 'wh_100', '/workplace-health/#contact-team', 'workplace_contact', 'inquiry_link_click'],
+  ['/blog/new-factory-health-service/', 'wh_factory', '/workplace-health/#contact-nurse', 'workplace_contact', 'inquiry_link_click'],
   ['/blog/workplace-health-contract/', 'wh_contract', '/workplace-health/#contact-needs', 'workplace_contact', 'inquiry_link_click'],
   ['/blog/workplace-health-nurse/', 'wh_nurse', '/workplace-health/#contact-nurse', 'workplace_contact', 'inquiry_link_click'],
   ['/blog/kaohsiung-pingtung-workplace-health/', 'wh_local', '/workplace-health/#contact', 'workplace_contact', 'inquiry_link_click'],
