@@ -186,6 +186,9 @@ assert.ok(read('/blog/workplace-health-contract/').includes('合約裡容易漏�
 const arrangements = ['首次安排臨場健康服務','已有職護，希望安排醫師','希望同時安排醫師與職護','確認服務需求、次數與費用'];
 for (const html of [hub,estimator]) {
   assert.doesNotMatch(html, /id="doctor"/);
+  const inquiry=html.match(/<form [^>]*id="inquiry"[\s\S]*?<\/form>/)?.[0] ?? '';
+  assert.deepEqual([...inquiry.matchAll(/<(?:input|textarea|select) [^>]*id="([^"]+)"[^>]*\brequired\b/g)].map(m=>m[1]),['message','reply']);
+  assert.match(inquiry,/<textarea id="message"[^>]*maxlength="500"/);
   const options=html.match(/<select id="topic"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? '';
   assert.deepEqual([...options.matchAll(/<option[^>]*>([^<]*)<\/option>/g)].map(m=>m[1]),arrangements);
   assert.match(options,/<option selected[^>]*>確認服務需求、次數與費用<\/option>/);

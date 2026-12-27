@@ -35,7 +35,7 @@ export const staticDates = new Map([
   ['/weight-loss/', '2026-12-18'],
   ['/health-checkup/', '2026-12-15'],
   ['/qishan-clinic/', '2026-10-19'],
-  ['/privacy/', '2026-12-26'],
+  ['/privacy/', '2026-12-27'],
   ['/tools/', '2026-12-26'],
   ['/tools/bmi/', '2026-12-15'],
   ['/tools/dashboard/', '2026-12-15'],

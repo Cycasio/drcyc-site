@@ -7,7 +7,7 @@ const endpoint = origin + '/api/workplace-inquiry';
 const recipient = 'cyc@edfm.org';
 const fields = {
   region:'高雄市',industry:'金屬加工',workers:'65',exposed:'8',nurse:'已有職護',start:'2027-03',
-  company:'範例公司',person:'職安部',reply:'test@example.org',topic:topics[0],group:'2',site:'single',
+  message:'請問費用？',company:'範例公司',person:'職安部',reply:'test@example.org',topic:topics[0],group:'2',site:'single',
 };
 const payload = { fields, token:'sample' };
 const env = {
@@ -24,7 +24,7 @@ test('inquiry accepts a reply option and only matching workforce data', () => {
   for (const reply of ['test@example.org','07-1234567 分機 123','0912-345-678','+886 7 1234567 #12']) {
     assert.equal(validateInquiry({...fields,reply,exposed:'',site:'',group:'',start:'',person:'',company:''}),null);
   }
-  for (const extra of [{reply:''},{reply:'abc'},{reply:'a@b.c\nBcc:address@example.org'},{reply:'000'},{reply:'12345678'},{reply:'091234567'},
+  for (const extra of [{message:''},{message:'  '},{message:'字'.repeat(501)},{message:'a\u0000b'},{reply:''},{reply:'abc'},{reply:'a@b.c\nBcc:address@example.org'},{reply:'000'},{reply:'12345678'},{reply:'091234567'},
     {workers:'0'},{workers:'20e9'},{exposed:'66'},{industry:'  '},{person:'<b>'},{company:'x'.repeat(61)},
     {start:'2026-13'},{industry:'foo\nbar'},{group:'9'},{site:''},{doctor:'yes'},{doctor:''},{region:'bad'},
     {topic:'bad'},{to:'someone@example.org'},{text:'freeform'},{exposed:null}]) {
@@ -229,4 +229,21 @@ test('retired standalone topics cannot reach verification, email or event collec
   }
   assert.equal(calls,0);
   assert.deepEqual(events,[]);
+});
+
+test('a question and a reply address or phone suffice, without inventing company details',async()=>{
+  const minimal={...fields,person:'',company:'',workers:'',industry:'',region:'',nurse:'',exposed:'',group:'',site:'',start:''};
+  assert.equal(validateInquiry({...minimal,message:'字'.repeat(500)}),null);
+  for (const reply of ['test@example.org','07-1234567']) {
+    const message='您好，\n請問訪視費用？';
+    const res=await handleInquiry(post({...payload,fields:{...minimal,reply,message}}),env,async(url,opts)=>{
+      if (url.includes('siteverify')) return Response.json(verified);
+      const mail=JSON.parse(String(opts.body));
+      assert.equal(mail.to,recipient);
+      assert.ok(mail.text.endsWith(message));
+      assert.doesNotMatch(mail.text,/所在地|勞工總人數|產業或主要作業/);
+      return Response.json(accepted);
+    });
+    assert.equal(res.status,200);
+  }
 });

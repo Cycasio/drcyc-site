@@ -126,7 +126,7 @@ async function verifyForm(route, mode) {
     : ['local','loopback'].includes(mode) ? 'http://127.0.0.1' : 'https://www.drcyc.io';
   const location = new URL('/'+route+'/', origin);
   const navigator = {doNotTrack:mode === 'dnt' ? '1' : '0', globalPrivacyControl:mode === 'gpc'};
-  const values = {'ask-region':'高雄市',industry:'測試','ask-workers':'2',reply:'demo@example.org',topic:'確認服務需求、次數與費用'};
+  const values = {message:'請問費用？',reply:'demo@example.org',topic:'確認服務需求、次數與費用'};
   const nodes = new Map(), calls = [], urls = [];
   function element(id) {
     if (!nodes.has(id)) nodes.set(id, {
@@ -142,6 +142,8 @@ async function verifyForm(route, mode) {
   const fetch = async (url,options)=>{
     urls.push(url);
     calls.push(options.method === 'POST' ? options.headers['X-Inquiry-Page'] ?? 'no-header' : 'get');
+    if (options.method==='POST' && mode==='queued') return {status:202,ok:true,json:async()=>({status:'queued'})};
+    if (options.method==='POST' && mode==='unknown') return {status:504,ok:false,json:async()=>({status:'unknown'})};
     return {status:200,ok:true,json:async()=>({sitekey:'test',status:'delivered',localReceipt:'test'})};
   };
   if (mode !== 'off') element('inquiry').dataset.countResults='true';
@@ -150,11 +152,13 @@ async function verifyForm(route, mode) {
   await element('inquiry').submit({preventDefault(){}});
   const page = route.endsWith('estimator') ? 'wh_estimate' : 'workplace';
   const expected = ['preview','loopback'].includes(mode) ? [] : mode === 'local' ? ['no-header']
-    : ['get','challenge',mode === 'production' ? page : 'no-header'];
+    : ['get','challenge',['production','queued','unknown'].includes(mode) ? page : 'no-header'];
   assert.deepEqual(calls,expected,route+' '+mode);
+  if (['production','queued'].includes(mode)) assert.match(element('inquiry-status').textContent,/您的洽詢已送出，謝謝您的來信/);
+  if (mode==='unknown') assert.match(element('inquiry-status').textContent,/無法確認郵件是否已寄出/);
   assert.ok(urls.every(url=>url==='/api/workplace-inquiry'));
 }
 for (const route of ['workplace-health','workplace-health/estimator']) {
-  for (const mode of ['production','preview','loopback','local','dnt','gpc','off']) await verifyForm(route,mode);
+  for (const mode of ['production','queued','unknown','preview','loopback','local','dnt','gpc','off']) await verifyForm(route,mode);
 }
-console.log('Verified 14 bundled form scenarios without network access.');
+console.log('Verified 18 bundled form scenarios without network access.');
