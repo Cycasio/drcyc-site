@@ -7,7 +7,7 @@ const endpoint = origin + '/api/workplace-inquiry';
 const recipient = 'cyc@edfm.org';
 const fields = {
   region:'高雄市',industry:'金屬加工',workers:'65',exposed:'8',nurse:'已有職護',start:'2027-03',
-  company:'範例公司',person:'職安部',reply:'test@example.org',topic:topics[0],group:'2',site:'single',doctor:'yes',
+  company:'範例公司',person:'職安部',reply:'test@example.org',topic:topics[0],group:'2',site:'single',
 };
 const payload = { fields, token:'sample' };
 const env = {
@@ -26,7 +26,7 @@ test('inquiry accepts a reply option and only matching workforce data', () => {
   }
   for (const extra of [{reply:''},{reply:'abc'},{reply:'a@b.c\nBcc:address@example.org'},{reply:'000'},{reply:'12345678'},{reply:'091234567'},
     {workers:'0'},{workers:'20e9'},{exposed:'66'},{industry:'  '},{person:'<b>'},{company:'x'.repeat(61)},
-    {start:'2026-13'},{industry:'foo\nbar'},{group:'9'},{site:''},{doctor:'no'},{region:'bad'},
+    {start:'2026-13'},{industry:'foo\nbar'},{group:'9'},{site:''},{doctor:'yes'},{doctor:''},{region:'bad'},
     {topic:'bad'},{to:'someone@example.org'},{text:'freeform'},{exposed:null}]) {
     assert.ok(validateInquiry({...fields,...extra}));
   }
@@ -83,6 +83,7 @@ test('only the fixed inbox receives a constrained message; no personal data in r
     assert.deepEqual(Object.keys(calls[0].body).sort(),['response','secret']);
     assert.equal(calls[1].url,'https://api.cloudflare.com/client/v4/accounts/'+env.INQUIRY_ACCOUNT_ID+'/email/sending/send');
     const mail=calls[1].body;
+    assert.doesNotMatch(mail.text,/希望由陳昱彰醫師到場/);
     assert.equal(mail.to,recipient); assert.equal(mail.from,'workplace@drcyc.io');
     assert.equal(mail.reply_to,reply.includes('@')?reply:undefined);
     for(const word of [reply,'65 人','8 人','第二類','單一','已有職護','範例公司','陳昱彰醫師','金屬加工']) assert.ok(mail.text.includes(word),word);

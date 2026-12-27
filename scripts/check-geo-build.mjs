@@ -185,6 +185,7 @@ assert.ok(hub.includes('href="/blog/workplace-health-contract/"'));
 assert.ok(read('/blog/workplace-health-contract/').includes('合約裡容易漏掉的交接事項'));
 const arrangements = ['首次安排臨場健康服務','已有職護，希望安排醫師','希望同時安排醫師與職護','確認服務需求、次數與費用'];
 for (const html of [hub,estimator]) {
+  assert.doesNotMatch(html, /id="doctor"/);
   const options=html.match(/<select id="topic"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? '';
   assert.deepEqual([...options.matchAll(/<option[^>]*>([^<]*)<\/option>/g)].map(m=>m[1]),arrangements);
   assert.match(options,/<option selected[^>]*>確認服務需求、次數與費用<\/option>/);
@@ -203,6 +204,7 @@ for (const [slug,key] of [['workplace-health-contract','needs'],['workplace-heal
 }
 for (const html of [hub,estimator,read('/'),read('/services/'),read('/conditions/'),read('/faq/'),...workplacePosts.map(read),
     ...['llms.txt','llms-full.txt'].map(file=>readFileSync('dist/'+file,'utf8'))]) {
+  assert.doesNotMatch(html,/希望由陳昱彰醫師到場|若希望由陳醫師到場|若希望陳醫師本人到場/);
   assert.doesNotMatch(html,/#contact-(plans|ergonomics|violence|hazards|renewal)|年度續約或更換合作醫師|洽詢不法侵害|洽詢人因性危害|洽詢四大計畫|企業可提出健檢異常追蹤|可洽詢高雄、屏東企業健檢追蹤/);
 }
 assert.ok(hub.includes('0800-068-580') && hub.includes('已有職護') && hub.includes('正式特約'));

@@ -65,7 +65,6 @@ export function initInquiry() {
   function read():Inquiry {
     const entries=keys.map(key=>{
       if (key==='group' || key==='site') return [key,context.dataset[key] || ''];
-      if (key==='doctor' && !field(key).checked) return [key,''];
       return [key,field(key).value.trim()];
     });
     return Object.fromEntries(entries);

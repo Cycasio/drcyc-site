@@ -11,7 +11,7 @@ export const topics:string[] = Object.values(topicLinks);
 export const inquiryOrigin = 'https://www.drcyc.io';
 export const inquiryPath = '/api/workplace-inquiry';
 export const challengeAction = 'workplace';
-export const keys = ['region','industry','workers','exposed','nurse','start','company','person','reply','topic','group','site','doctor'] as const;
+export const keys = ['region','industry','workers','exposed','nurse','start','company','person','reply','topic','group','site'] as const;
 export type Inquiry = Record<(typeof keys)[number], string>;
 const error = (key:keyof Inquiry, message:string) => ({key,message});
 const email = /^[a-zA-Z0-9_+-]+(?:\.[a-zA-Z0-9_+-]+)*@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)+$/;
@@ -30,7 +30,7 @@ export function validateInquiry(value:unknown) {
       return error(key,'請檢查是否有多餘的空白、換行或特殊符號。');
     }
   }
-  if (!regions.includes(f.region) || !nurses.includes(f.nurse) || !topics.includes(f.topic) || !['','yes'].includes(f.doctor)) return bad;
+  if (!regions.includes(f.region) || !nurses.includes(f.nurse) || !topics.includes(f.topic)) return bad;
   if (!['','1','2','3','unknown'].includes(f.group) || !['','single','other'].includes(f.site) || Boolean(f.group)!==Boolean(f.site)) return bad;
   if (f.topic===topicLinks.nurse && f.nurse==='尚未安排') {
     return error('nurse',`您選了「${topicLinks.nurse}」，請確認職護配置或更改洽詢項目。`);
