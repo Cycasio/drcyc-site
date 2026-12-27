@@ -80,9 +80,12 @@ export function initInquiry() {
   }
   function clear() {
     clearReceipt();
-    for (const input of form.querySelectorAll<HTMLInputElement>('input,select')) input.setCustomValidity('');
+    for (const input of form.querySelectorAll<HTMLInputElement>('input,select,textarea')) input.setCustomValidity('');
     if (!busy && !challengeError) feedback('');
   }
+  form.addEventListener('invalid',event=>{
+    if (event.target instanceof HTMLElement && more.contains(event.target)) more.open=true;
+  },true);
   form.addEventListener('reset',()=>{
     clear();
     context.textContent='';
@@ -97,7 +100,7 @@ export function initInquiry() {
       const restart=fields.hidden;
       fields.hidden=false;again.hidden=true;
       if (restart) resetChallenge?.();
-      if (field('nurse').value) more.open=true;
+      if (context.dataset.group || field('workers').value || field('nurse').value) more.open=true;
     }
   });
   again.addEventListener('click',()=>{
@@ -155,9 +158,9 @@ export function initInquiry() {
         } else feedback('本機測試未能確認收件，請保留填寫內容。',true,true);
         return;
       }
-      if (res.status===200 && outcome==='delivered') finish('洽詢已寄出。陳醫師會透過您留下的電子郵件或電話回覆。');
-      else if (res.status===202 && outcome==='queued') finish('郵件正在等候寄送，尚未確認送達。請勿重複送出。');
-      else if (res.status===403) feedback('安全驗證未通過。請重新驗證後再送出。',true,true);
+      if ((res.status===200 && outcome==='delivered') || (res.status===202 && outcome==='queued')) {
+        finish('您的洽詢已送出，謝謝您的來信！陳醫師將透過您留下的電子郵件或電話與您聯絡。');
+      } else if (res.status===403) feedback('安全驗證未通過。請重新驗證後再送出。',true,true);
       else if (res.status===400) feedback('資料格式有誤，請檢查後再送出。',true,true);
       else if (res.status===503 || outcome==='rejected') feedback(unavailable,true,true);
       else feedback(unknown,true,true);

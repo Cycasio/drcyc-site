@@ -1,6 +1,6 @@
 ---
 import { physicianEmail } from '../data/enterprise-contact';
-import { regions, nurses, topics, topicLinks, inquiryPath } from '../../functions/_shared/workplace-inquiry';
+import { messageLimit, regions, nurses, topics, topicLinks, inquiryPath } from '../../functions/_shared/workplace-inquiry';
 ---
 <section class="wrap band" id="contact" aria-labelledby="inquiry-title">
   {Object.keys(topicLinks).map(key=><span class="topic-anchor" id={'contact-'+key} aria-hidden="true"></span>)}
@@ -8,7 +8,7 @@ import { regions, nurses, topics, topicLinks, inquiryPath } from '../../function
     <div class="intro">
       <p class="label">高雄市　／　屏東縣</p>
       <h2 id="inquiry-title">向陳昱彰醫師洽詢臨場服務與費用</h2>
-      <p>請提供工作地點、人數和主要作業，並留下電子郵件或電話，方便陳醫師回覆。</p>
+      <p>想了解費用、服務內容或到場時間，都可以直接留言。請留下電子郵件或電話，方便陳醫師回覆。</p>
       <p>正式特約由符合規定的機構辦理。實際到場時間與費用由承辦機構確認。</p>
     </div>
     <div class="alternatives">
@@ -23,20 +23,23 @@ import { regions, nurses, topics, topicLinks, inquiryPath } from '../../function
       <fieldset id="inquiry-fields" disabled>
         <legend class="sr-only">企業臨場服務洽詢表</legend>
         <label>洽詢項目<select id="topic">{topics.map(item=><option selected={item===topicLinks.needs}>{item}</option>)}</select></label>
-        <div class="pair">
-          <label>工作地點<select id="ask-region" required><option value="">請選擇縣市</option>{regions.map(item=><option>{item}</option>)}</select></label>
-          <label>產業或主要作業<input id="industry" maxlength="45" required placeholder="例如金屬加工"/></label>
-          <label>勞工總人數<input id="ask-workers" inputmode="numeric" pattern="[0-9]+" maxlength="8" required placeholder="請填人數"/></label>
-          <label>特別危害健康作業人數<input id="ask-exposed" inputmode="numeric" pattern="[0-9]+" maxlength="8" placeholder="不確定可留白" aria-describedby="ask-exposure-tip"/><small id="ask-exposure-tip">無人從事請填 0。</small></label>
-        </div>
-        <p class="hint" id="context"></p>
+        <label class="question">想詢問的內容（必填，最多 {messageLimit} 字）
+          <textarea id="message" required maxlength={messageLimit} rows="4" placeholder="例如：公司在岡山，想請問一次臨場服務的費用。"></textarea>
+        </label>
         <div class="pair">
           <label>聯絡人（選填）<input id="person" maxlength="25" placeholder="稱呼或職稱" autocomplete="name"/></label>
-          <label>電子郵件或電話<input id="reply" maxlength="120" required autocapitalize="none" spellcheck="false" placeholder="擇一填寫，市話請含區碼"/></label>
+          <label>電子郵件或電話（必填）<input id="reply" maxlength="120" required autocapitalize="none" spellcheck="false" placeholder="擇一填寫，市話請含區碼"/></label>
         </div>
         <details id="more">
-          <summary>公司名稱、職護配置及開始月份（選填）</summary>
+          <summary>補充公司資料（選填）</summary>
           <label>公司名稱<input id="company" maxlength="60" autocomplete="organization"/></label>
+          <div class="pair">
+            <label>工作地點<select id="ask-region"><option value="">請選擇縣市</option>{regions.map(item=><option>{item}</option>)}</select></label>
+            <label>產業或主要作業<input id="industry" maxlength="45" placeholder="例如金屬加工"/></label>
+            <label>勞工總人數<input id="ask-workers" inputmode="numeric" maxlength="8" placeholder="請填人數"/></label>
+            <label>特別危害健康作業人數<input id="ask-exposed" inputmode="numeric" maxlength="8" placeholder="不確定可留白" aria-describedby="ask-exposure-tip"/><small id="ask-exposure-tip">無人從事請填 0。</small></label>
+          </div>
+          <p class="hint" id="context"></p>
           <div class="pair">
             <label>職護配置<select id="ask-nurse">{nurses.map(item=><option value={item}>{item || '尚未確認'}</option>)}</select></label>
             <label>預計開始月份<input id="start" type="month" placeholder="年-月"/></label>
@@ -74,6 +77,8 @@ import { regions, nurses, topics, topicLinks, inquiryPath } from '../../function
   .notice{margin-bottom:16px;font-weight:650}
   #inquiry-status[data-error]{background:#fff2eb;color:#872a17}
   #inquiry-status:focus{outline:2px solid currentColor}
+  .question{display:block;margin-top:16px}
+  textarea{display:block;resize:vertical}
   #inquiry-fields{min-width:0}
   .contact-layout details{border-block:1px solid var(--line)}
   details[open]{padding-bottom:16px}

@@ -15,7 +15,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - 陳昱彰醫師企業洽詢信箱：cyc@edfm.org
 - [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約由符合規定的機構辦理。
 - [已有職護，洽詢陳昱彰醫師到場](https://www.drcyc.io/workplace-health/#contact-nurse) 已有職護的企業可單獨洽詢醫師到場。實際到場時間與費用由承辦機構確認。
-- [同時洽詢醫師與職護](https://www.drcyc.io/workplace-health/#contact-team) 請提供工作地點、勞工總人數與主要作業。
+- [同時洽詢醫師與職護](https://www.drcyc.io/workplace-health/#contact-team) 留言並留下電子郵件或電話即可。工作地點、人數與主要作業可選填。
 - [詢問臨場服務次數與費用](https://www.drcyc.io/workplace-health/#contact-needs) 可先試算場次，再填寫企業洽詢表。
 - [陳昱彰醫師健康講座邀約](https://www.drcyc.io/speaking/#invitation) 與企業特約、醫院門診掛號分開辦理。
 - Facebook: https://facebook.com/lazydr
