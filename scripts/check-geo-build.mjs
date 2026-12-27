@@ -178,7 +178,8 @@ console.log('Workplace navigation verified on ' + workplacePosts.length + ' arti
 
 // Keep corporate requests separate from hospital appointment channels.
 const domain = 'https://www.drcyc.io';
-for (const route of ['/services/', '/workplace-health/', '/workplace-health/estimator/', '/speaking/',...workplacePosts]) {
+const overworkRoute = '/blog/health-tools/overwork-risk-calculator/';
+for (const route of ['/services/', '/workplace-health/', '/workplace-health/estimator/', '/speaking/',overworkRoute,...workplacePosts]) {
   const html=read(route);
   const nodes=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     .flatMap(m=>{const v=JSON.parse(m[1]);return v['@graph'] ?? [v]});
@@ -190,7 +191,7 @@ for (const route of ['/services/', '/workplace-health/', '/workplace-health/esti
   assert.equal(point.email,'cyc@edfm.org');
   assert.equal(point.url,domain+'/workplace-health/#contact');
   assert.equal(point.telephone,undefined);
-  if (route.startsWith('/workplace-health/') || workplacePosts.includes(route)) {
+  if (route === overworkRoute || route.startsWith('/workplace-health/') || workplacePosts.includes(route)) {
     assert.equal(person.contactPoint.length,1,route);
     assert.equal(person.workLocation,undefined,route);
     assert.match(person.description,/家庭醫學科專科醫師.+勞工健康服務醫師資格.+職業醫學科訓練醫師.+尚未取得/,route);
@@ -285,3 +286,21 @@ for (const page of ['', 'faq/', 'services/', 'speaking/']) {
   const unprotected = main.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g,'');
   assert.doesNotMatch(unprotected,/cyc@edfm\.org/i,page+' unprotected address');
 }
+
+// Keep the named contact next to the matching form, including on article landing pages.
+for (const slug of ['kaohsiung-pingtung-workplace-health', 'new-factory-health-service',
+  'workplace-health-50', 'workplace-health-100', 'workplace-health-cost',
+  'workplace-health-contract', 'workplace-health-nurse']) {
+  const tools = read('/blog/'+slug+'/').split('aria-label="企業工具"')[1]?.split('</aside>')[0] ?? '';
+  assert.ok(tools.includes('陳昱彰醫師') && tools.includes('<!--email_off-->') &&
+    tools.includes('href="mailto:cyc@edfm.org"') && tools.includes('由承辦機構確認'), slug);
+  assert.ok(tools.includes('href="/workplace-health/#contact-'), slug);
+}
+assert.ok(estimator.split('</h1>')[1].split('<form')[0].includes('家庭醫學科專科醫師、具勞工健康服務醫師資格'));
+for (const [slug, topic] of [['workplace-health-50','needs'], ['workplace-health-100','team'], ['new-factory-health-service','first']]) {
+  const body=read('/blog/'+slug+'/').split('class="article-content"')[1].split('</article>')[0];
+  assert.ok(body.includes('href="/workplace-health/#contact-'+topic+'"'),slug);
+}
+const overworkMain = read(overworkRoute).split('<main')[1].split('</main>')[0];
+assert.ok(overworkMain.includes('href="/services/#booking"'));
+assert.ok(overworkMain.includes('href="/workplace-health/#contact-nurse"'));

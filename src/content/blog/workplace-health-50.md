@@ -20,7 +20,9 @@ faq: [{"q":"剛設立公司就要簽臨場服務合約嗎？","a":"要看公司�
 
 **乙公司有 8 人從事特別危害健康作業。** 依《勞工健康保護規則》附表四的一般規定，醫師每年到場 1 次，護理人員每月到場 1 次，每次至少 2 小時。若要估算一整年的費用，可請承辦機構分別報價，醫師共 1 次、護理人員共 12 次。
 
-<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師和職護的到場次數</a>。員工健檢的週期另有規定。
+如果你們廠裡的情況和乙公司類似，可以先<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師和職護的到場次數</a>。員工健檢的週期另有規定。
+
+高雄、屏東的公司也可以直接<a href="/workplace-health/#contact-needs" data-site-target="workplace_contact">向陳昱彰醫師詢問到場次數與費用</a>。像這個例子，寫「全廠 65 人，其中 8 人從事特別危害健康作業」就很清楚了。
 
 ## 50 人怎麼算？派遣和外包也算嗎？
 

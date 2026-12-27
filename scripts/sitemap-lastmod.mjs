@@ -54,5 +54,5 @@ export const staticDates = new Map([
   ['/tools/glp1-eligibility/', '2026-12-28'],
   ['/blog/health-tools/tdee-calculator/', '2026-12-28'],
   ['/blog/health-tools/cv-risk-calculator/', '2026-12-14'],
-  ['/blog/health-tools/overwork-risk-calculator/', '2026-12-26'],
+  ['/blog/health-tools/overwork-risk-calculator/', '2026-12-28'],
 ]);
