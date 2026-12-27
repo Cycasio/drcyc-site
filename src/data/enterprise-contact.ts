@@ -24,10 +24,9 @@ export const workplaceService = {
   '@type': 'Service',
   '@id': hub + '#service',
   name: employerContact.name,
-  serviceType: '企業臨場健康服務',
-  description: '高雄、屏東企業可向陳昱彰醫師洽詢首次臨場服務、到場次數與費用。已有職護可單獨洽詢醫師到場，也可同時提出醫師和職護的需求。正式特約與人員派任由符合規定的機構辦理。',
+  serviceType: employerContact.contactType,
+  description: '高雄、屏東企業可向陳昱彰醫師洽詢臨場健康服務需求。已有職護的公司可單獨洽詢醫師到場，也可同時提出醫師和職護的需求。正式特約、報價和人員派任由承辦機構確認。',
   url: hub,
-  provider: { '@id': site + '/#person' },
   areaServed: employerContact.areaServed,
   availableChannel: { '@type': 'ServiceChannel', serviceUrl: employerContact.url },
 };

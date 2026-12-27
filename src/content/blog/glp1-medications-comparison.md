@@ -2,7 +2,7 @@
 title: "減重藥物怎麼選？Mounjaro、Wegovy、Orlistat、Contrave 完整比較（2026）"
 description: "GIP/GLP-1 雙重受體促效劑猛健樂、GLP-1 類的 Wegovy、Ozempic、Rybelsus，以及非腸泌素類的 Orlistat 與 Contrave 有何差異？整理機轉、核准用途、試驗減重幅度、副作用與注意事項，協助就診前理解選項。"
 pubDate: 2026-05-31
-updatedDate: 2026-10-21
+updatedDate: 2026-12-28
 author: "陳昱彰醫師"
 tags:
   - Mounjaro
@@ -251,7 +251,7 @@ Contrave 因含 bupropion，仿單有自殺意念與行為的加框警語；開�
 
 **整套方法的本質**：藥物與生活型態治療處理的是不同面向。治療期間應建立能長期維持的飲食、活動與追蹤方式，但沒有固定「6～12 個月完成行為置換」就能避免復胖的保證。
 
-如果你考慮使用減重藥物，歡迎到[義大醫院家醫科 / 減重中心](/conditions/)門診評估，或先用 [GLP-1 減重藥物資格評估工具](/tools/glp1-eligibility/)看看自己符不符合適應症。
+如果你考慮使用減重藥物，歡迎到[義大醫院家醫科 / 減重中心](/conditions/)門診評估，也可以先看[減重藥物適用條件初步評估](/tools/glp1-eligibility/)，回診時再和我討論。
 
 ---
 

@@ -11,7 +11,7 @@ const faqs = [
  ['公司滿 100 人，先查什麼？','先核對事業類別與特別危害健康作業人數。若有 100–299 名勞工，從事特別危害健康作業者未滿 50 人，一般可對照附表四查醫師與護理人員的臨場頻率。多據點或管理方式不同時，先釐清人數如何計算。'],
  ['高雄、屏東的企業都能洽詢嗎？','主要洽詢地區為高雄市與屏東縣。可補充實際工作場所、交通與輪班情形。實際到場時間與費用由承辦機構確認。'],
  ['公司還沒有職護，能一起洽詢嗎？','可以一起提出醫師和職護的需求。陳昱彰醫師可先協助釐清需要的服務，能否同時安排醫師和護理人員、各自的場次與費用，須由承辦機構確認。'],
- ['屏東新設工廠滿 50 人，可以先找誰評估？','請先核對廠內實際作業及暴露人數。僱用 50 至 99 人且無人從事特別危害健康作業的企業，可向職災預防及重建中心洽詢免費臨場健康輔導，電話 0800-068-580。如需安排臨場訪視，可在本頁洽詢陳昱彰醫師。'],
+ ['屏東新設工廠滿 50 人，可以先找誰評估？','請先核對廠內實際作業及暴露人數。僱用 50 至 99 人且無人從事特別危害健康作業的企業，可向職災預防及重建中心洽詢免費臨場健康輔導，電話 0800-068-580。如需另行特約，可在本頁洽詢臨場服務需求。'],
  ['公司已有職護，可以只詢問醫師安排嗎？','可以。高雄、屏東企業可向陳昱彰醫師洽詢醫師到場服務。請先核對原合約及訪視紀錄，再討論醫師和職護如何分工。正式特約與人員派任由符合規定的機構辦理。'],
  ['臨場健康服務一年多少錢？','先分別估算醫師及護理人員的場次，再請機構列出每場時間、單價、交通、紀錄及額外服務費。補助須另行申請，實際費用依正式報價確認。'],
  ['第一次洽詢臨場服務，要準備哪些資料？','寫下想問的問題，留下電子郵件或電話即可。工作地點、勞工總人數和主要作業都可稍後補充。若已有職護，可一併說明希望醫師到場的月份。請勿提供員工姓名、病歷或健檢報告。'],
@@ -30,7 +30,7 @@ const topics = [
  ['臨場訪視與職場衛教',[
  ['workplace-health-guide','臨場健康服務入門'],['four-plans-occupational-health-overview','職安四大計畫總覽'],['hearing-conservation-program','聽力保護'],['overwork-prevention-plan','異常工作負荷'],['ergonomic-hazard-prevention-plan','人因性危害'],['workplace-violence-prevention-plan','職場不法侵害'],['maternity-protection-plan','母性健康保護']]],
 ] as const;
-const description='高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司或員工剛滿 50 人，可先試算到場次數，再詢問費用。已有職護的企業可單獨洽詢醫師到場，尚未安排的企業可同時洽詢醫師與職護。';
+const description='高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。公司剛成立或員工剛滿 50 人，可先試算醫師與職護的到場次數。正式特約、報價和人員派任由承辦機構確認。';
 const schema = [
  workplaceService,
  {'@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
@@ -44,9 +44,9 @@ const schema = [
         <p class="label">高雄市　／　屏東縣</p>
         <h1>企業臨場健康服務</h1>
         <h2>高雄、屏東的公司，怎麼找臨場醫師？</h2>
-        <p class="copy">公司剛成立，或員工剛滿 50 人，可以先試算醫師和職護一年各要來幾次。公司已有職護，可單獨向陳昱彰醫師洽詢到場時間與費用。若兩者都還沒安排，也可以一起詢問。</p>
+        <p class="copy">公司剛成立，或員工剛滿 50 人，可以先試算醫師和職護一年各要來幾次，也可以先跟我討論需求。正式特約、報價和人員派任由承辦機構確認。</p>
         <div class="actions">
-          <a class="action" href="#contact" data-site-target="workplace_contact">洽詢陳醫師到場及費用 <span aria-hidden="true">→</span></a>
+          <a class="action" href="#contact" data-site-target="workplace_contact">洽詢臨場服務需求 <span aria-hidden="true">→</span></a>
           <a class="action outline" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算臨場服務次數</a>
         </div>
         <div class="byline"><img src="/images/portrait.jpg" alt="" width="60" height="60"/><div><a href="/about/">陳昱彰醫師</a> · 具勞工健康服務醫師資格<small>家庭醫學科專科醫師、職業醫學科訓練醫師</small></div></div>
@@ -72,10 +72,10 @@ const schema = [
       <div>
         <h3>公司已有職護</h3>
         <p>公司自行聘用職護，或現有合約只包含護理服務，可單獨洽詢醫師到場。若有偏好的月份或時段，可在留言中說明。</p>
-        <a href="#contact-nurse" data-site-target="workplace_contact">洽詢陳昱彰醫師到場</a>
+        <a href="#contact-nurse" data-site-target="workplace_contact">洽詢醫師到場時間</a>
       </div>
       <div>
-        <h3>醫師和職護一起安排</h3>
+        <h3>同時需要醫師和職護</h3>
         <p>如果兩者都還沒安排，可一次提出需求。承辦機構會依工作地點、人數和作業內容，分別確認醫師與職護的場次和費用。</p>
         <a href="#contact-team" data-site-target="workplace_contact">洽詢醫師與職護的安排</a>
       </div>
@@ -88,7 +88,7 @@ const schema = [
     </div>
     <div class="factory" id="factory">
       <h3>屏東新廠剛滿 50 人，一定要簽約嗎？</h3>
-      <p>假設工廠直接僱用 50 人，只有一個工作場所。若無人從事特別危害健康作業，依一般規定無須配置醫護人員，仍須辦理適用的健康保護措施。可洽<a href={reference.free}>職災預防及重建中心免費臨場健康輔導</a>，電話 <a href="tel:0800068580">0800-068-580</a>。</p>
+      <p>假設工廠直接僱用 50 人，只有一個工作場所。若無人從事特別危害健康作業，依一般規定無須配置醫護人員，仍須辦理適用的健康保護措施。可向<a href="https://www.coapre.org.tw/tw/prevention-register/4180a56563b7-coun1321Sel">職災預防及重建中心</a>詢問免費輔導資格，電話 <a href="tel:0800068580">0800-068-580</a>。</p>
       <p>若其中 8 人從事特別危害健康作業，依<a href={reference.table}>附表四</a>，原則上醫師每年到場 1 次，職護每月 1 次。若從事這類作業的人數達 50 人，須另查附表二、三的配置規定。</p>
       <p><a href="/blog/new-factory-health-service/">第一次到廠訪視前要準備什麼？</a>　<a href="/blog/workplace-health-100/">員工滿 100 人後怎麼算？</a></p>
     </div>

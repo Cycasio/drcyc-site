@@ -98,7 +98,7 @@ import { PACKAGE_COUNT } from '../data/checkup';
             </div>
             <h2 class="text-3xl font-bold text-primary mb-4 font-headline">社區健康營造</h2>
             <p class="text-on-surface-variant leading-relaxed mb-6 chinese-line-height">
-              和社區居民一起規劃健康講座，提供健康諮詢與居家醫療評估。<strong class="text-primary">目前正在徵求屏東地區社區夥伴</strong>，歡迎社區發展協會、衛生所、長照 C 級據點來信討論合作。
+              我想和社區居民一起規劃健康講座，聊聊在家量血壓、預防跌倒等日常問題。<strong class="text-primary">目前正在徵求屏東地區社區夥伴</strong>，歡迎社區發展協會、衛生所、長照 C 級據點來信討論合作。
             </p>
             <div class="flex flex-wrap gap-2 items-center">
               <span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-sm font-medium">徵求屏東社區夥伴</span>
@@ -107,19 +107,19 @@ import { PACKAGE_COUNT } from '../data/checkup';
           </div>
         </div>
 
-        <!-- 骨質疏鬆門診 (col-span-6) -->
+        <!-- 骨質疏鬆評估 (col-span-6) -->
         <div class="md:col-span-6 bg-surface-container-low rounded-xl p-10 flex flex-col justify-between border border-transparent hover:border-outline-variant/20">
           <div>
             <div class="w-16 h-16 rounded-full bg-secondary-container/50 flex items-center justify-center text-on-secondary-container mb-8">
               <span class="material-symbols-outlined" aria-hidden="true" style="font-size:36px;">elderly</span>
             </div>
-            <h2 class="text-2xl font-bold text-primary mb-4 font-headline">骨質疏鬆門診</h2>
+            <h2 class="text-2xl font-bold text-primary mb-4 font-headline">骨質疏鬆評估</h2>
             <p class="text-on-surface-variant leading-relaxed mb-6 chinese-line-height">
-              骨密度（DXA）評估、骨鬆風險篩檢與治療策略。40 歲以上即應關注骨骼健康，及早預防勝過事後治療。
+              擔心骨質疏鬆，可以掛義大醫院週五上午的家醫科。我會和你討論骨折風險，評估是否需要另行安排骨密度檢查（DXA）。
             </p>
           </div>
           <a class="text-secondary font-bold inline-flex items-center gap-2 no-underline" href="/osteoporosis/">
-            檢視骨鬆門診評估內容 →
+            家醫科如何評估骨質疏鬆 →
           </a>
         </div>
 
@@ -191,7 +191,7 @@ import { PACKAGE_COUNT } from '../data/checkup';
       <div class="grid md:grid-cols-3 gap-5">
         <article class="rounded-2xl border border-slate-200 bg-white p-6">
           <h3 class="font-bold text-xl text-blue-950 mb-3">義大醫院門診</h3>
-          <p class="text-slate-600 mb-4">家醫科週五上午、減重中心週五下午，掛號請選「內科減重」。實際診次與名額請以掛號系統為準。</p>
+          <p class="text-slate-600 mb-4">週五上午看家醫科，請選「家醫科」。<br />週五下午看減重門診，請選「內科減重」。<br />實際診次與名額請看院方當週掛號頁。</p>
           <a href={EDAH.bookingUrl} target="_blank" rel="noopener" class="inline-flex items-center min-h-11 font-bold text-teal-700 underline">義大線上掛號</a>
           <p class="text-sm mt-2">燕巢院區・高雄市燕巢區義大路 1 號</p>
           <div class="flex flex-wrap gap-x-5">
@@ -250,9 +250,10 @@ import { PACKAGE_COUNT } from '../data/checkup';
       "name": "醫療服務項目",
       "itemListElement": [
         {
-          "@type": "MedicalProcedure",
-          "name": "高階健康檢查",
-          "description": "結合行為科學的個人化健檢，涵蓋血液生化分析與癌症篩檢。"
+          "@type": "WebPage",
+          "name": "義大健檢指南",
+          "url": "https://www.drcyc.io/health-checkup/",
+          "description": "高階健檢方案、費用及檢查日期請洽義大醫院健診中心。"
         },
         {
           "@type": "MedicalProcedure",
@@ -263,11 +264,11 @@ import { PACKAGE_COUNT } from '../data/checkup';
         {
           "@type": "MedicalProcedure",
           "name": "社區健康營造",
-          "description": "以居民參與為核心，推動由下而上的社區健康計畫。"
+          "description": "和居民討論健康講座的主題、參與對象與社區可運用的資源。"
         },
         {
           "@type": "MedicalProcedure",
-          "name": "骨質疏鬆門診",
+          "name": "骨質疏鬆評估",
           "url": "https://www.drcyc.io/osteoporosis/",
           "description": "骨密度評估、骨鬆風險篩檢與治療策略。"
         },

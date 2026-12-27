@@ -40,6 +40,17 @@ export function formatBmi(bmi: number): string {
   return '< ' + bmi.toFixed(1);
 }
 
+// Keep the displayed value on the same side of the cutoff as the original.
+export function formatRatio(value: number, cutoffs: readonly number[]): string {
+  if (!Number.isFinite(value)) return '—';
+  const shown = value.toFixed(2);
+  const rounded = Number(shown);
+  if (rounded !== value && cutoffs.includes(rounded)) {
+    return (value < rounded ? '< ' : '> ') + shown;
+  }
+  return shown;
+}
+
 export type BmiCategory =
   | 'underweight'
   | 'normal'
@@ -136,6 +147,11 @@ export interface CalorieDeficitPlan {
   safeTargetKcal: number;
   belowSafetyFloor: boolean;
   safetyFloorKcal: number;
+}
+
+export function canEstimateDeficit(heightCm: number, weightKg: number): boolean {
+  const bmi = calcBmi(heightCm, weightKg);
+  return Number.isFinite(bmi) && bmiCategory(bmi) !== 'underweight';
 }
 
 export function calcDeficit(
@@ -327,6 +343,10 @@ export interface WeightProgress {
   reachedGoal: boolean;
 }
 
+export function isWeightLossGoal(startKg: number, targetKg: number): boolean {
+  return targetKg > 0 && targetKg < startKg;
+}
+
 export function calcWeightProgress(
   startKg: number,
   currentKg: number,
@@ -341,7 +361,7 @@ export function calcWeightProgress(
     lostPctOfStart: startKg > 0 ? (lostKg / startKg) * 100 : 0,
     toGoalKg: currentKg - targetKg,
     goalProgressPct,
-    reachedGoal: currentKg <= targetKg,
+    reachedGoal: isWeightLossGoal(startKg, targetKg) && currentKg <= targetKg,
   };
 }
 

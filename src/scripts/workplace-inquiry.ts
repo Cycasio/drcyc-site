@@ -159,7 +159,7 @@ export function initInquiry() {
         return;
       }
       if ((res.status===200 && outcome==='delivered') || (res.status===202 && outcome==='queued')) {
-        finish('您的洽詢已送出，謝謝您的來信！陳醫師將透過您留下的電子郵件或電話與您聯絡。');
+        finish('您的洽詢已送出，謝謝您的來信。');
       } else if (res.status===403) feedback('安全驗證未通過。請重新驗證後再送出。',true,true);
       else if (res.status===400) feedback('資料格式有誤，請檢查後再送出。',true,true);
       else if (res.status===503 || outcome==='rejected') feedback(unavailable,true,true);

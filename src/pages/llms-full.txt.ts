@@ -13,11 +13,11 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - Website: https://www.drcyc.io
 - 高雄、屏東企業臨場健康服務。${employerIdentity}
 - 陳昱彰醫師企業洽詢信箱：${physicianEmail}
-- [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約由符合規定的機構辦理。
+- [高雄、屏東企業臨場健康服務洽詢表](https://www.drcyc.io/workplace-health/#contact) 由陳昱彰醫師回覆。已有職護可單獨洽詢醫師到場，尚無職護可先討論醫護需求。正式特約、報價及人員派任由承辦機構確認。
 - [已有職護，洽詢陳昱彰醫師到場](https://www.drcyc.io/workplace-health/#contact-nurse) 已有職護的企業可單獨洽詢醫師到場。實際到場時間與費用由承辦機構確認。
 - [同時洽詢醫師與職護](https://www.drcyc.io/workplace-health/#contact-team) 留言並留下電子郵件或電話即可。工作地點、人數與主要作業可選填。
 - [詢問臨場服務次數與費用](https://www.drcyc.io/workplace-health/#contact-needs) 可先試算場次，再填寫企業洽詢表。
-- 預約掛號: https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675 （限門診）
+- 預約掛號: https://webreg.edah.org.tw/Register/ChooseDoctorTime/2675 （週五上午請選「家醫科」，下午請選「內科減重」，以當週班表為準）
 - [陳昱彰醫師健康講座邀約](https://www.drcyc.io/speaking/#invitation) 與企業特約、醫院門診掛號分開辦理。
 - Facebook: https://facebook.com/lazydr
 - Instagram: @lazydr.cyc
@@ -29,13 +29,13 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - [關於陳醫師](/about/) — 完整學經歷、證照、學術發表
 - [學術論文與研究](/publications/) — 完整作者順序、出版社揭露的作者貢獻、研究摘要、DOI 與 PubMed 紀錄
 - [主治項目](/conditions/) — 三高、內分泌代謝、體重、骨骼肌肉、預防保健與一般家庭醫學的整合看診範圍
-- [服務項目](/services/) — 企業臨場健康服務、減重門診、骨鬆門診、社區營造等
+- [服務項目](/services/) — 企業臨場健康服務、減重門診、骨質疏鬆評估、社區營造等
 - [高雄減重門診](/weight-loss/) — 燕巢義大醫院週五下午請選「內科減重」，依當週班表為準。旗山大政診所週五夜診請先電話確認。可查閱[院方醫師介紹](https://www.edah.org.tw/Divisions/ED/1A)與[陳醫師的行為改變專欄](https://exdep.edah.org.tw/bmi/images/2021-09.pdf#page=19)。
-- [骨質疏鬆門診](/osteoporosis/) — DXA 骨密度、骨折風險、次發原因、用藥與跌倒預防的整合評估
+- [骨質疏鬆評估](/osteoporosis/) — 週五上午掛家醫科，評估骨折風險與是否需要安排 DXA。檢查時間另約。
 - [企業臨場健康服務](/workplace-health/) — 高雄、屏東新設工廠、擴編企業與既有職護可洽陳昱彰醫師討論需求。正式特約與派任由符合規定的機構辦理。
 - [臨場健康服務次數免費試算｜醫師和職護一年要來幾次？](https://www.drcyc.io/workplace-health/estimator/) — 依事業類別、勞工人數與特別危害健康作業人數，分別估算醫師和職護的年度到場次數。免登入，可看 50、65、100、150 人範例，或用自己的資料試算後向陳昱彰醫師洽詢。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
 - [企業年度規劃清單（PDF）](/workplace-planning.pdf) — 整理場次、預算與改善追蹤
-- [高雄健檢報告解讀與血脂評估](/checkup-report/) — 週五上午可掛陳昱彰醫師的家醫科門診追蹤異常值。
+- [高雄健檢異常追蹤與血脂評估](/checkup-report/) — 週五上午可掛陳昱彰醫師的家醫科門診追蹤異常值。
 - [義大健檢指南](/health-checkup/) — 義大醫院 ${PACKAGE_COUNT} 個參考健檢方案（公開標價核對日 ${PACKAGE_PRICE_LAST_CHECKED}；整份套餐內容前次核對日 ${PACKAGE_LAST_CHECKED}）；台灣公費篩檢、USPSTF 建議與自費套餐分開說明，實際價格、內容及供應情況請向健診中心確認。健診中心的${CHECKUP_REPORT.eligibility}${CHECKUP_REPORT.schedule}
 - [旗山大政診所夜診](/qishan-clinic/) — 週五 18:00–21:00 夜診（高雄市旗山區瑞吉里延平一路 337 號）：藥物減重、三高慢性病追蹤、家醫科，適合旗山/美濃/田寮/內門居民與下班後就診的上班族
 - [衛教演講 / 企業健康講座](/speaking/) — 曾合作中鋼、中油、國巨、李長榮、英特格、麥當勞、東海/義大/高科大/中正大學等；主題含減重、三高、骨鬆、行為科學、職場健康四大計畫；南部為主、線上可接；邀約 cyc@edfm.org
@@ -58,8 +58,8 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 1. **企業臨場健康服務** — 高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。新設公司或員工剛滿 50 人，可先試算醫師與職護的到場次數。已有職護可單獨洽詢醫師到場，也可同時洽詢醫師與職護。正式特約及人員派任由符合規定的機構辦理。
 2. **減重管理門診**（https://www.drcyc.io/weight-loss/）— 整合飲食、運動、壓力管理、睡眠調整與藥物治療（如口服 Contrave，或 GIP/GLP-1 雙受體促效劑猛健樂 Mounjaro），以行為科學方法輔助
-3. **骨質疏鬆門診**（https://www.drcyc.io/osteoporosis/）— 骨密度、骨折風險、次發原因、治療與跌倒預防策略
-4. **高階健康檢查** — 結合行為科學的個人化健檢解讀
+3. **骨質疏鬆評估**（https://www.drcyc.io/osteoporosis/）— 骨密度、骨折風險、次發原因、治療與跌倒預防策略
+4. **高階健康檢查** — 請向義大醫院健診中心洽詢健檢方案與預約方式
 5. **社區健康營造** — 以居民參與為核心的社區健康計畫，目前正在徵求屏東地區社區夥伴（社區發展協會、衛生所、長照 C 級據點）合作
 6. **運動醫學諮詢** — 個人化運動處方設計
 
@@ -104,7 +104,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 
 ## 關鍵字
 
-陳昱彰醫師， 義大醫院家庭醫學科， 減重門診高雄， 台灣肥胖醫學會認證醫師， 骨質疏鬆症學會認證醫師， 骨質疏鬆門診， 企業臨場健康服務， 職業醫學科訓練醫師， 勞工健康服務醫師， 運動處方， 行為科學減重， COM-B模型， 動機式晤談， 實證醫學銀獎， Contrave， 猛健樂 Mounjaro， 義大減重中心
+陳昱彰醫師， 義大醫院家庭醫學科， 減重門診高雄， 台灣肥胖醫學會認證醫師， 骨質疏鬆症學會認證醫師， 骨質疏鬆評估， 企業臨場健康服務， 職業醫學科訓練醫師， 勞工健康服務醫師， 運動處方， 行為科學減重， COM-B模型， 動機式晤談， 實證醫學銀獎， Contrave， 猛健樂 Mounjaro， 義大減重中心
 `;
 
 export const GET: APIRoute = async () => {

@@ -202,7 +202,8 @@ for (const route of ['/services/', '/workplace-health/', '/workplace-health/esti
   if (route==='/services/' || route==='/workplace-health/') {
     const service=nodes.find(n=>n['@id']===domain+'/workplace-health/#service');
     assert.equal(service['@type'],'Service');
-    assert.equal(service.provider['@id'],person['@id']);
+    assert.equal(service.provider, undefined);
+    assert.equal(service.serviceType, '企業臨場健康服務洽詢');
     assert.equal(service.availableChannel.serviceUrl,point.url);
     assert.equal(service.availableChannel.servicePhone,undefined);
   }

@@ -16,6 +16,8 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
     請輸入年齡、起始體重、目前體重與目標體重。
   </div>
 
+  <p data-invalid-goal role="status" class="hidden text-sm text-amber-900">減重目標要低於起始體重，請確認這兩個數字。</p>
+
   <div data-state="result" class="hidden" role="status" aria-live="polite" aria-atomic="true">
     <!-- 進度條 -->
     <div class="mb-2 flex justify-between text-xs text-slate-500">
@@ -29,14 +31,14 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
 
     <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-5">
       <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
-        <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">已減</p>
+        <p class="text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1" data-change-label>已減</p>
         <p class="text-2xl font-bold text-emerald-900 font-headline tabular-nums" data-lost-kg>—</p>
         <p class="text-xs text-emerald-700 mt-1"><span data-lost-pct>—</span> 起始體重</p>
       </div>
       <div class="rounded-xl bg-sky-50 border border-sky-200 p-4">
         <p class="text-xs font-bold text-sky-700 uppercase tracking-wider mb-1">距目標</p>
         <p class="text-2xl font-bold text-sky-900 font-headline tabular-nums" data-to-goal>—</p>
-        <p class="text-xs text-sky-700 mt-1">還需減重</p>
+        <p class="text-xs text-sky-700 mt-1" data-remaining-label>還需減重</p>
       </div>
       <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 md:col-span-1 col-span-2">
         <p class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">目前體重</p>
@@ -45,7 +47,7 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
     </div>
 
     <div class="bg-surface-container rounded-xl p-4 print:bg-slate-50 print:border print:border-slate-200">
-      <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">陳醫師臨床點評</p>
+      <p class="text-xs font-bold text-teal-700 uppercase tracking-widest mb-2">試算結果說明</p>
       <p class="text-sm text-slate-700 chinese-line-height" data-commentary>—</p>
     </div>
   </div>
@@ -53,7 +55,7 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
 
 <script>
   import { loadMetrics, onMetricsChange, type PatientMetrics } from '../../scripts/tools/metrics-store';
-  import { calcWeightProgress, fmtKg, fmtPct } from '../../scripts/tools/calculators';
+  import { calcWeightProgress, isWeightLossGoal, fmtKg, fmtPct } from '../../scripts/tools/calculators';
 
   const widgets = document.querySelectorAll('[data-progress-widget]') as NodeListOf<HTMLElement>;
   if (widgets.length > 0) {
@@ -68,8 +70,10 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
       const start = m.weightHistory.startWeightKg;
       const target = m.weightHistory.targetWeightKg;
       const current = m.weightKg;
-      if (!m.age || start == null || target == null || current == null) {
-        empty.classList.remove('hidden');
+      const invalidGoal = start != null && target != null && !isWeightLossGoal(start, target);
+      root.querySelector('[data-invalid-goal]')!.classList.toggle('hidden', !invalidGoal);
+      if (!m.age || start == null || target == null || current == null || invalidGoal) {
+        empty.classList.toggle('hidden', invalidGoal);
         result.classList.add('hidden');
         return;
       }
@@ -80,8 +84,10 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
       (root.querySelector('[data-start-label]') as HTMLElement).textContent = `起始 ${fmtKg(start)}`;
       (root.querySelector('[data-target-label]') as HTMLElement).textContent = `目標 ${fmtKg(target)}`;
       (root.querySelector('[data-current-kg]') as HTMLElement).textContent = fmtKg(current);
-      (root.querySelector('[data-lost-kg]') as HTMLElement).textContent = fmtKg(p.lostKg);
-      (root.querySelector('[data-lost-pct]') as HTMLElement).textContent = fmtPct(p.lostPctOfStart);
+      root.querySelector('[data-change-label]')!.textContent = p.lostKg < 0 ? '增加' : '已減';
+      root.querySelector('[data-remaining-label]')!.textContent = p.reachedGoal ? '已達標' : '還需減重';
+      (root.querySelector('[data-lost-kg]') as HTMLElement).textContent = fmtKg(Math.abs(p.lostKg));
+      (root.querySelector('[data-lost-pct]') as HTMLElement).textContent = fmtPct(Math.abs(p.lostPctOfStart));
       (root.querySelector('[data-to-goal]') as HTMLElement).textContent = fmtKg(Math.max(0, p.toGoalKg));
 
       const pct = Math.max(0, Math.min(100, p.goalProgressPct));
@@ -95,7 +101,7 @@ const { heading = '減重進度', showHeading = true } = Astro.props as Props;
       } else if (p.lostPctOfStart >= 5) {
         commentary.textContent = `體重已比開始時減少 ${p.lostPctOfStart.toFixed(1)}%。血壓、血糖有沒有改善，可以和先前的量測紀錄比較。`;
       } else if (p.lostKg < 0) {
-        commentary.textContent = '目前體重比起始略高。回顧最近 2 週的飲食與運動，常見原因是熱量缺口不足、睡眠品質下降、壓力性進食。若持續難以推進，建議至減重門診評估藥物或行為治療介入。';
+        commentary.textContent = '目前體重比起始體重高。每天量體重的時間、吃了多少東西、喝了多少水都會影響數字，建議固定在同一個時段量，再比較這幾週的變化。';
       } else {
         commentary.textContent = '水分會影響每天的體重。把這週和上週的平均體重拿來比，較容易看出變化。';
       }
