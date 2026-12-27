@@ -229,6 +229,17 @@ for (const html of [hub,estimator]) {
 assert.ok(estimator.includes('<title>臨場健康服務次數免費試算｜醫師和職護一年要來幾次？｜陳昱彰醫師</title>'));
 assert.ok(estimator.includes('"isAccessibleForFree":true'));
 assert.equal((estimator.match(/data-example="/g) ?? []).length,4);
+for (const [slug,example] of [['workplace-health-50','乙公司有 8 人'],['new-factory-health-service','目前僱用 38 人']]) {
+  const body=read('/blog/'+slug+'/').split('class="article-content"')[1];
+  const paragraphs=body.split(example)[1]?.split('<h2')[0] ?? '';
+  assert.match(paragraphs,/href="\/workplace-health\/estimator\/" data-site-target="workplace_estimator"/,slug);
+  assert.ok(paragraphs.includes('帶入洽詢表') && paragraphs.includes('健檢'),slug);
+}
+for (const slug of ['workplace-health-nurse','kaohsiung-pingtung-workplace-health']) {
+  const start=read('/blog/'+slug+'/').split('class="article-content"')[1].split('<h2').slice(0,2).join('');
+  assert.match(start,/href="\/workplace-health\/#contact(?:-nurse)?" data-site-target="workplace_contact">[^<]*陳昱彰醫師/,slug);
+  assert.ok(start.includes('勞工健康服務醫師資格') && !start.includes('ChooseDoctorTime'),slug);
+}
 assert.ok(estimator.includes('免登入') && estimator.includes('id="ask-only"'));
 assert.ok(read('/about/').includes('href="/workplace-health/#contact"'));
 assert.ok(hub.includes('https://exdep.edah.org.tw/bmi/') && hub.includes('實際派任人員由承辦機構確認'));
