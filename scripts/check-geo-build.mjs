@@ -263,9 +263,13 @@ for (const [slug,example] of [['workplace-health-50','乙公司有 8 人'],['new
   assert.doesNotMatch(paragraphs, /帶入洽詢表|選「65 人」|分別填入/,slug);
 }
 for (const slug of ['workplace-health-nurse','kaohsiung-pingtung-workplace-health']) {
-  const start=read('/blog/'+slug+'/').split('class="article-content"')[1].split('<h2').slice(0,2).join('');
-  assert.match(start,/href="\/workplace-health\/#contact(?:-nurse)?" data-site-target="workplace_contact">[^<]*陳昱彰醫師/,slug);
-  assert.ok(start.includes('勞工健康服務醫師資格') && !start.includes('ChooseDoctorTime'),slug);
+  const article=read('/blog/'+slug+'/');
+  const [byline,body]=article.split('class="article-content"');
+  const start=body.split('<h2').slice(0,2).join('');
+  const target=slug==='workplace-health-nurse'?'contact-nurse':'contact';
+  assert.ok(start.includes('href="/workplace-health/#'+target+'" data-site-target="workplace_contact"'),slug);
+  assert.doesNotMatch(start,/ChooseDoctorTime|陳醫師是家庭醫學科專科醫師/,slug);
+  assert.ok(byline.includes('陳昱彰醫師') && byline.includes('勞工健康服務醫師資格') && byline.includes('職業醫學科訓練醫師'),slug);
 }
 assert.ok(estimator.includes('免登入') && estimator.includes('id="ask-only"'));
 assert.ok(read('/about/').includes('href="/workplace-health/#contact"'));

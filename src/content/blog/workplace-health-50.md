@@ -2,7 +2,7 @@
 title: "公司員工滿 50 人，一定要請職護和醫師嗎？"
 description: "公司剛滿 50 人，派遣和外包人員要算進去嗎？以兩家各有 65 名員工的公司為例，說明何時需要安排醫師和職護，以及詢價前要準備的資料。"
 pubDate: 2026-12-15
-updatedDate: 2026-12-28
+updatedDate: 2027-01-02
 category: "職場健康"
 tags: ["企業實務指南","臨場健康服務","50 人","特別危害健康作業"]
 mobileToc: true
@@ -22,7 +22,7 @@ faq: [{"q":"剛設立公司就要簽臨場服務合約嗎？","a":"要看公司�
 
 如果你們廠裡的情況和乙公司類似，可以先<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師和職護的到場次數</a>。員工健檢的週期另有規定。
 
-高雄、屏東的公司也可以直接<a href="/workplace-health/#contact-needs" data-site-target="workplace_contact">向陳昱彰醫師詢問到場次數與費用</a>。像這個例子，寫「全廠 65 人，其中 8 人從事特別危害健康作業」就很清楚了。
+你們廠裡如果也有類似的情況，可以<a href="/workplace-health/#contact-needs" data-site-target="workplace_contact">直接問我到場次數和費用</a>。留言寫「全廠 65 人，其中 8 人從事特別危害健康作業」就很清楚了。
 
 ## 50 人怎麼算？派遣和外包也算嗎？
 

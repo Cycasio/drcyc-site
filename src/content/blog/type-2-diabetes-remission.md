@@ -223,7 +223,7 @@ tldr:
 
 - [猛健樂（Mounjaro）減重藥物完整指南](/blog/mounjaro-weight-loss/)
 - [吃猛健樂就不用運動了？腸泌素類減重藥與運動的真實關係](/blog/exercise-glp1-weight-loss/)
-- [為什麼你減重老是失敗？用 COM-B 模型幫你找出缺什麼](/blog/weight-loss-comb-model/)
+- [知道要少吃多動，為什麼還是做不到？從 COM-B 談減重](/blog/weight-loss-comb-model/)
 
 ---
 

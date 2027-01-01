@@ -146,7 +146,7 @@ faq:
 - **飲食**：減少含糖飲料與高果糖（對肝臟特別傷）、少精緻澱粉、地中海飲食型態、限酒
 - **運動**：規律有氧 ＋ 阻力訓練 → [FITT-VP 運動處方](/blog/fitt-vp-exercise-prescription/)
 - **控制三高與糖尿病**：它們互相牽動
-- **減重工具**：需要時搭配 GLP-1 等藥物 → [減重藥物怎麼選](/blog/glp1-medications-comparison/)、[為什麼總是減肥失敗](/blog/weight-loss-comb-model/)
+- **減重工具**：需要時搭配 GLP-1 等藥物 → [減重藥物怎麼選](/blog/glp1-medications-comparison/)、[知道要少吃多動，為什麼還是做不到？](/blog/weight-loss-comb-model/)
 
 **藥物的新進展**：
 - **GLP-1 類**（如 semaglutide）已顯示能改善 MASH，主要透過減重與代謝改善。
