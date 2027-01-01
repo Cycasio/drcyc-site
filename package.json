@@ -34,6 +34,9 @@
     },
     "satori@0.33.5": {
       "fflate": "0.7.5"
+    },
+    "miniflare": {
+      "ws": "8.23.4"
     }
   },
   "devDependencies": {
