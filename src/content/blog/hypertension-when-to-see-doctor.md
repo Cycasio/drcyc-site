@@ -152,7 +152,7 @@ faq:
 不管要不要吃藥，這些都該做（很多人光靠這些就把血壓拉回正常）：
 
 - **減鹽**：每天鈉 < 2000 mg（約一茶匙鹽）。台灣人最大鹽分來源是醬料、湯、加工食品——少喝湯、醬料分開沾、看鈉含量標示。
-- **減重**：體重每減 1 公斤，血壓約降 1 mmHg。減重是三高一起改善的源頭 → [為什麼你總是減肥失敗｜COM-B 模型](/blog/weight-loss-comb-model/)、[減重藥物怎麼選](/blog/glp1-medications-comparison/)
+- **減重**：體重每減 1 公斤，血壓約降 1 mmHg。減重是三高一起改善的源頭 → [知道要少吃多動，為什麼還是做不到？從 COM-B 談減重](/blog/weight-loss-comb-model/)、[減重藥物怎麼選](/blog/glp1-medications-comparison/)
 - **規律運動**：每週 150 分鐘中強度有氧，可降約 5–8 mmHg → [FITT-VP 運動處方](/blog/fitt-vp-exercise-prescription/)
 - **DASH 飲食**：多蔬果、全穀、低脂乳、堅果，少紅肉與甜食。
 - **限酒、戒菸、睡飽、減壓**：每一項都和血壓直接相關。

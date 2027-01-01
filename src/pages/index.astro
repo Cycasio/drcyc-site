@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: '什麼是行為科學導向的醫療？',
-    a: '結合 COM-B 模型、動機式晤談等行為改變技術，幫助病患建立能長期維持的健康習慣，而非只開藥治療。核心理念：理解（Understand）→ 溝通（Communicate）→ 改變（Transform）。',
+    a: '我會用 COM-B 模型和動機式晤談，跟你聊聊平常碰到的困難。比方說，你本來打算下班後去運動，偏偏常常加班。那麼，午休時出去走一走，會不會比較方便？',
   },
   {
     q: '減重門診的方式？',
@@ -216,8 +216,7 @@ const homepageFaqSchema = {
             </div>
             <h3 class="text-2xl font-bold text-primary mb-3 font-headline">旗山大政診所・週五夜診</h3>
             <p class="text-on-surface-variant chinese-line-height">
-              下班後 18:00–21:00 看診，不用特地請假跑義大。<strong>藥物減重（含 GLP-1）、三高慢性病追蹤、家醫科</strong>門診，
-              由陳醫師本人親自駐診。適合住在旗山、美濃、田寮、內門一帶的居民，以及白天要上班的朋友。
+              週五 18:00–21:00，我在旗山大政診所看診。住在旗山、美濃、田寮或內門，白天不方便請假，也可以晚上來看<strong>家醫科、追蹤三高或討論藥物減重（含 GLP-1）</strong>。
             </p>
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
               <span class="px-3 py-1 bg-surface-container-high rounded-full font-medium">週五 18:00–21:00</span>
@@ -264,7 +263,7 @@ const homepageFaqSchema = {
   <!-- Why Choose Section -->
   <section class="py-24 max-w-7xl mx-auto px-8">
     <div class="text-center mb-16">
-      <h2 class="text-4xl font-bold text-primary font-headline">為什麼選擇陳醫師？</h2>
+      <h2 class="text-4xl font-bold text-primary font-headline">關於我</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="text-center px-6">
@@ -279,7 +278,7 @@ const homepageFaqSchema = {
       </div>
       <div class="text-center px-6">
         <span class="material-symbols-outlined text-secondary mb-4 block mx-auto" aria-hidden="true" style="font-size:48px;">psychology</span>
-        <h3 class="text-xl font-bold text-primary mb-3 font-headline">行為科學驅動改變</h3>
+        <h3 class="text-xl font-bold text-primary mb-3 font-headline">看診時，我會問些什麼？</h3>
         <p class="text-on-surface-variant chinese-line-height">看診時，我會問你平常幾點吃飯、幾點睡，工作怎麼排，再一起找出一兩個可以先調整的習慣。</p>
       </div>
     </div>
@@ -324,7 +323,7 @@ const homepageFaqSchema = {
             <div class="px-8 pb-6">
               {f.locations ? (
                 <>
-                  <p class="text-on-surface-variant chinese-line-height mb-5">兩個地點，同一位醫師、同樣的治療邏輯，按居住地與時段方便度選擇。</p>
+                  <p class="text-on-surface-variant chinese-line-height mb-5">週五上午我在義大看家醫科，下午在減重中心。白天不方便請假的話，晚上我也在旗山大政診所看診。</p>
                   <div class="grid md:grid-cols-2 gap-4">
                     {f.locations.map((loc) => (
                       <div class="rounded-xl border border-outline-variant/30 bg-surface-container-lowest p-5">

@@ -188,7 +188,7 @@ Lp(a)、ApoB、ApoA1 的差別、單位判讀、義大加選項目與新藥研�
 **第一步：生活型態（所有人都該做）**
 - 減少**飽和脂肪與反式脂肪**（肥肉、油炸、酥皮、奶精、糕點）
 - 增加可溶性纖維（燕麥、豆類、蔬果）
-- 減重、規律運動、戒菸 → [為什麼你總是減肥失敗](/blog/weight-loss-comb-model/)、[FITT-VP 運動處方](/blog/fitt-vp-exercise-prescription/)
+- 減重、規律運動、戒菸 → [知道要少吃多動，為什麼還是做不到？](/blog/weight-loss-comb-model/)、[FITT-VP 運動處方](/blog/fitt-vp-exercise-prescription/)
 - 但要認清：飲食運動對 LDL 的降幅通常 &lt; 15%，高風險或 LDL 很高的人不夠
 
 **第二步：藥物階梯（依目標逐步加上去）**
