@@ -39,7 +39,7 @@ const HEADER = `# 陳昱彰醫師（Yu-Chang Chen, MD）
 - [高雄減重門診](/weight-loss/) — 燕巢義大醫院週五下午請選「內科減重」，依當週班表為準。旗山大政診所週五夜診請先電話確認。可查閱[院方醫師介紹](https://www.edah.org.tw/Divisions/ED/1A)與[陳醫師的行為改變專欄](https://exdep.edah.org.tw/bmi/images/2021-09.pdf#page=19)。
 - [骨質疏鬆評估](/osteoporosis/) — 週五上午掛家醫科，評估骨折風險與是否需要安排 DXA。檢查時間另約。
 - [企業臨場健康服務](/workplace-health/) — 高雄、屏東新設工廠、擴編企業與既有職護可洽陳昱彰醫師討論需求。正式特約與派任由符合規定的機構辦理。
-- [臨場健康服務次數免費試算｜醫師和職護一年要來幾次？](https://www.drcyc.io/workplace-health/estimator/) — 依事業類別、勞工人數與特別危害健康作業人數，分別估算醫師和職護的年度到場次數。免登入，可看 50、65、100、150 人範例，或用自己的資料試算後向陳昱彰醫師洽詢。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
+- [免費試算醫師、職護一年各要到廠幾次](https://www.drcyc.io/workplace-health/estimator/) — 依事業類別、勞工人數與特別危害健康作業人數，分別估算醫師和職護的年度到場次數。免登入，可看 50、65、100、150 人範例，或用自己的資料試算後向陳昱彰醫師洽詢。多據點、特別危害健康作業滿 50 人或總人數滿 300 人等需另行確認。
 - [企業年度規劃清單（PDF）](/workplace-planning.pdf) — 整理場次、預算與改善追蹤
 - [高雄健檢異常追蹤與血脂評估](/checkup-report/) — 週五上午可掛陳昱彰醫師的家醫科門診追蹤異常值。
 - [義大健檢指南](/health-checkup/) — 義大醫院 ${PACKAGE_COUNT} 個參考健檢方案（公開標價核對日 ${PACKAGE_PRICE_LAST_CHECKED}；整份套餐內容前次核對日 ${PACKAGE_LAST_CHECKED}）；台灣公費篩檢、USPSTF 建議與自費套餐分開說明，實際價格、內容及供應情況請向健診中心確認。健診中心的${CHECKUP_REPORT.eligibility}${CHECKUP_REPORT.schedule}

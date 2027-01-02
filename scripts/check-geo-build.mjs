@@ -254,11 +254,21 @@ const examplesPanel=estimator.split('id="intro"')[1]?.split('id="answer"')[0];
 assert.ok(examplesPanel?.includes('data-example='));
 assert.doesNotMatch(examplesPanel, /範例(?:只用來|僅用來|不會)|不會(?:改動|更動|帶入)|請選一個範例/, 'Keep the example choices free of redundant instructions');
 assert.equal((estimator.match(/data-example="/g) ?? []).length,4);
+const estimatorLabel='免費試算醫師、職護一年各要到廠幾次';
+const hero=hub.split('<section class="hero"')[1]?.split('</section>')[0] ?? '';
+assert.ok(hero.includes('href="#contact-nurse"') && hero.includes('href="mailto:cyc@edfm.org"') &&
+  hero.includes('陳昱彰醫師') && hero.includes('公司和符合規定的機構簽約') && hero.includes(estimatorLabel));
+assert.equal(hero.match(/href="\/blog\/([^/]+)\/"/)?.[1],'workplace-health-nurse');
+for(const page of [...workplacePosts,'/faq/','/services/','/tools/']){
+  const main=read(page).match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
+  for(const anchor of main.matchAll(/<a\b[^>]*href="\/workplace-health\/estimator\/"[^>]*>(.*?)<\/a>/g)) assert.equal(anchor[1],estimatorLabel,page);
+}
+assert.ok(read('/blog/four-plans-occupational-health-overview/').includes('href="/blog/workplace-health-nurse/">公司已經有職護，還需要另外安排醫師嗎？</a>'));
 for (const [slug,example] of [['workplace-health-50','乙公司有 8 人'],['new-factory-health-service','目前僱用 38 人']]) {
   const body=read('/blog/'+slug+'/').split('class="article-content"')[1];
   const paragraphs=body.split(example)[1]?.split('<h2')[0] ?? '';
   assert.match(paragraphs,/href="\/workplace-health\/estimator\/" data-site-target="workplace_estimator"/,slug);
-  assert.match(paragraphs, /醫師和職護(?:到廠的次數|的到場次數)/,slug);
+  assert.ok(paragraphs.includes('data-site-target="workplace_estimator">'+estimatorLabel+'</a>'),slug);
   assert.match(paragraphs, /員工健檢(?:的週期另有規定|另有週期)/,slug);
   assert.doesNotMatch(paragraphs, /帶入洽詢表|選「65 人」|分別填入/,slug);
 }

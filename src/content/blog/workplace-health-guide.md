@@ -54,7 +54,7 @@ tldr:
 
 ### 第一次詢價，怎麼比較兩份報價？
 
-先用<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">臨場服務試算器</a>估算年度場次，再依[費用與報價清單](/blog/workplace-health-cost/)核對每場時數、交通與紀錄費用。若兩份報價涵蓋不同據點或不同服務項目，請承辦機構先分項說明。
+可以先<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師、職護一年各要到廠幾次</a>，再依[費用與報價清單](/blog/workplace-health-cost/)核對每場時數、交通與紀錄費用。若兩份報價涵蓋不同據點或不同服務項目，請承辦機構先分項說明。
 
 ---
 

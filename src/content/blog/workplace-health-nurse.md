@@ -26,7 +26,7 @@ faq: [{"q":"高雄、屏東公司已有職護，可以只洽詢醫師到場嗎�
 
 以單一工作場所、150 人的第三類事業為例，若無人從事特別危害健康作業，依附表四的一般安排，醫師每 6 個月 1 次，職護每月 2 次。換算一整年，醫師是 2 次，職護是 24 次。
 
-公司人數或作業情形不同，可以用<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">臨場健康服務次數免費試算</a>分別估算醫師與職護的場次，再對照合約。
+你們公司有幾個人？可以先<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師、職護一年各要到廠幾次</a>，再對照合約。
 
 ## 訪視前，醫師和職護會先核對哪些事？
 
