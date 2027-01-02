@@ -1,6 +1,6 @@
 ---
 import { EDAH_TEAM_URL } from '../data/clinic';
-import { workplaceService } from '../data/enterprise-contact';
+import { physicianEmail, workplaceService } from '../data/enterprise-contact';
 import Layout from '../layouts/Layout.astro';
 import Inquiry from '../components/WorkplaceInquiry.astro';
 import { reference } from '../data/workplace';
@@ -17,9 +17,9 @@ const faqs = [
  ['第一次洽詢臨場服務，要準備哪些資料？','寫下想問的問題，留下電子郵件或電話即可。工作地點、勞工總人數和主要作業都可稍後補充。若已有職護，可一併說明希望醫師到場的月份。請勿提供員工姓名、病歷或健檢報告。'],
 ];
 const paths = [
+ ['公司已有職護','怎麼看合約裡有沒有醫師的場次？','workplace-health-nurse'],
  ['新公司或新設工廠','第一次安排臨場服務要準備什麼？','new-factory-health-service'],
  ['員工剛滿 50 人','公司需要安排醫師和職護嗎？','workplace-health-50'],
- ['公司已有職護','可以只安排醫師到場嗎？','workplace-health-nurse'],
  ['估算服務費用','醫師和職護的場次與費用怎麼算？','workplace-health-cost'],
 ];
 const topics = [
@@ -30,7 +30,7 @@ const topics = [
  ['臨場訪視與職場衛教',[
  ['workplace-health-guide','臨場健康服務入門'],['four-plans-occupational-health-overview','職安四大計畫總覽'],['hearing-conservation-program','聽力保護'],['overwork-prevention-plan','異常工作負荷'],['ergonomic-hazard-prevention-plan','人因性危害'],['workplace-violence-prevention-plan','職場不法侵害'],['maternity-protection-plan','母性健康保護']]],
 ] as const;
-const description='高雄、屏東企業找臨場醫師，可向陳昱彰醫師洽詢。公司剛成立或員工剛滿 50 人，可先試算醫師與職護的到場次數。正式特約、報價和人員派任由承辦機構確認。';
+const description='高雄、屏東企業已有職護，想另外找醫師到廠，可直接洽詢陳昱彰醫師。新廠或剛滿 50 人的公司也可免費試算醫師和職護的到場次數。正式特約、報價和人員派任由承辦機構確認。';
 const schema = [
  workplaceService,
  {'@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},
@@ -43,13 +43,20 @@ const schema = [
       <div>
         <p class="label">高雄市　／　屏東縣</p>
         <h1>企業臨場健康服務</h1>
-        <h2>高雄、屏東的公司，怎麼找臨場醫師？</h2>
-        <p class="copy">公司剛成立，或員工剛滿 50 人，可以先試算醫師和職護一年各要來幾次，也可以先跟我討論需求。正式特約、報價和人員派任由承辦機構確認。</p>
-        <div class="actions">
-          <a class="action" href="#contact" data-site-target="workplace_contact">洽詢臨場服務需求 <span aria-hidden="true">→</span></a>
-          <a class="action outline" href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算臨場服務次數</a>
+        <h2>公司已經有職護，想另外找醫師到廠嗎？</h2>
+        <p class="copy">可以直接跟我說廠區在哪裡、同事上什麼班，哪幾天比較方便。</p>
+        <div class="byline">
+          <img src="/images/portrait.jpg" alt="" width="60" height="60"/>
+          <div><a href="/about/">陳昱彰醫師</a>　<!--email_off--><a href={'mailto:'+physicianEmail} data-site-target="workplace_email">{physicianEmail}</a><!--/email_off-->
+            <small>具勞工健康服務醫師資格 · 家庭醫學科專科醫師、職業醫學科訓練醫師</small>
+          </div>
         </div>
-        <div class="byline"><img src="/images/portrait.jpg" alt="" width="60" height="60"/><div><a href="/about/">陳昱彰醫師</a> · 具勞工健康服務醫師資格<small>家庭醫學科專科醫師、職業醫學科訓練醫師</small></div></div>
+        <div class="actions">
+          <a class="action" href="#contact-nurse" data-site-target="workplace_contact">洽詢醫師到廠時間 <span aria-hidden="true">→</span></a>
+          <a class="action outline" href="#contact" data-site-target="workplace_contact">其他臨場服務需求</a>
+        </div>
+        <p class="hint terms">公司和符合規定的機構簽約，由承辦機構報價、安排人選和到場時間。</p>
+        <p class="estimate"><a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師、職護一年各要到廠幾次</a></p>
       </div>
       <aside>
         <h2>企業常見情況</h2>
@@ -140,6 +147,9 @@ const schema = [
   .intro aside a:hover,.guides a:hover {text-decoration:underline}
   .intro aside small {font-weight:400}
   .num {background:var(--soft);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800}
+  .terms {margin-top:12px}
+  .estimate {margin-top:16px}
+  .byline a {display:inline-block}
   .byline {display:flex;align-items:center;gap:14px;margin-top:26px;font-size:.96rem}
   .byline img {width:54px;height:54px;object-fit:cover;object-position:center 20%;border-radius:50%;flex:none}
   .three {display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:28px}

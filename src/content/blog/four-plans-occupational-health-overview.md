@@ -32,6 +32,8 @@ tldr:
 
 如果得換貨架，誰能決定？如果要調班，人資和現場主管怎麼安排？改完之後，職護再問問同事，腰痠有沒有好一點。這些事情寫在同一份計畫書裡，往往得找不同的人一起做。
 
+[公司已經有職護，還需要另外安排醫師嗎？](/blog/workplace-health-nurse/) 我會先翻一下今年的合約和訪視紀錄。若下次醫師到廠的時間已經排好了，就可以約在大家搬貨的時候，一起看看那個工作站。
+
 ## 四大計畫的法規依據
 
 《職業安全衛生法》第 6 條第 2 項要求雇主預防重複性作業引起的肌肉骨骼疾病、異常工作負荷促發的疾病與執行職務時遭受的不法侵害。針對不法侵害，還要建立申訴、調查及處理程序。
@@ -83,9 +85,8 @@ tldr:
 
 - **剛滿 50 人**　先看[哪些工作屬於特別危害健康作業](/blog/special-health-hazards/)，再用[兩間 65 人公司的例子](/blog/workplace-health-50/)核對配置。
 - **擴編到 100 人**　核對事業類別，對照[醫師與職護的臨場頻率表](/blog/workplace-health-100/)。各項預防計畫仍要逐一確認。
-- **已經有職護**　先核對[醫師和職護的分工](/blog/workplace-health-nurse/)，再用[年度費用清單](/blog/workplace-health-cost/)比較報價。
 
-確認人數與作業後，可以<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">試算醫師與職護全年到場次數</a>，再討論訪視時要優先處理的風險。
+確認人數與作業後，可以<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師、職護一年各要到廠幾次</a>，再用[年度費用清單](/blog/workplace-health-cost/)比較報價。
 
 ## 勞動檢查會看哪些資料？
 

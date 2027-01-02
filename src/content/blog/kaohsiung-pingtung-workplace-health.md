@@ -12,7 +12,9 @@ faq: [{"q":"可以請陳昱彰醫師協助嗎？","a":"可先洽詢高雄、屏�
 
 高雄、屏東的公司想找特約醫師到廠服務，可以先查職安署公布的特約機構名單。已有職護的公司可以單獨詢問醫師到場，兩者都還沒安排也可以一起詢問。
 
-你們在哪個廠區、上什麼班？可以<a href="/workplace-health/#contact" data-site-target="workplace_contact">先跟我談談到廠的時間和費用</a>。正式特約與人員派任由符合規定的機構辦理。
+你們在哪個廠區、上什麼班？可以<a href="/workplace-health/#contact" data-site-target="workplace_contact">先跟我談談到廠的時間和費用</a>。正式特約由公司和符合規定的機構簽訂，報價和人員派任由承辦機構確認。
+
+詢價前，可以先<a href="/workplace-health/estimator/" data-site-target="workplace_estimator">免費試算醫師、職護一年各要到廠幾次</a>。如果公司已經有職護，記得看看原來的合約裡有沒有醫師的場次。
 
 ## 怎麼找有提供服務的機構？
 
